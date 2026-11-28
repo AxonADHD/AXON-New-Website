@@ -1,7 +1,8 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { VideoModal } from "@/components/ui/VideoModal";
 
 const embedSrc = (id: string) => `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
 const iframeProps = { allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullScreen: true, referrerPolicy: "strict-origin-when-cross-origin" } as const;
@@ -28,6 +29,36 @@ export function VideoCardPlayer({ id, title, className, poster = "hq" }: { id: s
           </button>
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * VideoCardPlayer with the homepage's pill button over its top-right corner (top-left would cover the poster's logo).
+ * The button opens the video in the same full-screen popup as the "How we support you" cards.
+ */
+export function VideoWithFullscreen({ buttonLabel, ...player }: { buttonLabel: string; id: string; title: string; className?: string; poster?: "hq" | "maxres" }) {
+  const [open, setOpen] = useState(false);
+  /** Bumped on each open: remounting the inline player stops it, so two copies never play at once. */
+  const [run, setRun] = useState(0);
+  const close = useCallback(() => setOpen(false), []);
+  return (
+    <div className="group/full relative">
+      <VideoCardPlayer key={run} {...player} />
+      <button
+        type="button"
+        onClick={() => {
+          setRun((n) => n + 1);
+          setOpen(true);
+        }}
+        aria-haspopup="dialog"
+        aria-label={`${buttonLabel} – ${player.title}`}
+        className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-2 text-[12px] leading-none font-medium tracking-[0.02em] text-[#4B4F58] uppercase shadow-[inset_0_1px_0_rgba(255,255,255,.6)] backdrop-blur-md transition-[background,color,box-shadow] duration-300 group-hover/full:bg-[linear-gradient(90deg,#1E64AA_0%,#2578CA_45%,#5498DB_100%)] group-hover/full:text-white group-hover/full:shadow-[0_12px_28px_rgba(37,120,202,.35)] hover:brightness-110 sm:top-4 sm:right-4"
+      >
+        <Play aria-hidden className="size-3 shrink-0 fill-current" />
+        {buttonLabel}
+      </button>
+      <VideoModal video={open ? { id: player.id, title: player.title } : null} onClose={close} />
     </div>
   );
 }

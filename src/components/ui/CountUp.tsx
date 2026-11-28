@@ -8,7 +8,8 @@ const format = (n: number) => n.toLocaleString("en-US");
  * Counts from 0 up to `value` the first time it scrolls into view (ease-out, ~1.6s).
  * Server markup and the first client render show the final number, so there is no hydration mismatch and the real
  * figure is there without JS; with reduced motion it never animates. Screen readers get the final value only, and the
- * span reserves the final width (tabular figures) so surrounding text doesn't shift while counting.
+ * box is sized by an invisible copy of the final number (tabular figures), so surrounding text never shifts while
+ * counting and no extra gap is left when it finishes. Shorter in-between numbers sit against the suffix.
  */
 export function CountUp({ value, duration = 1600 }: { value: number; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -47,8 +48,9 @@ export function CountUp({ value, duration = 1600 }: { value: number; duration?: 
 
   return (
     <>
-      <span ref={ref} aria-hidden className="inline-block text-left tabular-nums" style={{ minWidth: `${format(value).length}ch` }}>
-        {format(shown)}
+      <span ref={ref} aria-hidden className="inline-grid tabular-nums">
+        <span className="invisible col-start-1 row-start-1">{format(value)}</span>
+        <span className="col-start-1 row-start-1 justify-self-end">{format(shown)}</span>
       </span>
       <span className="sr-only">{format(value)}</span>
     </>

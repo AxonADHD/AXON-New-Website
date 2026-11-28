@@ -1,6 +1,7 @@
 import { Award, CalendarClock, ClipboardList, CreditCard, LockKeyhole, ShieldCheck, type LucideIcon } from "lucide-react";
 import { careYouCanTrust } from "@/content/home";
 import { PathCard } from "@/components/sections/AdhdCareSections";
+import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 
 const icons: Record<(typeof careYouCanTrust.features)[number]["icon"], LucideIcon> = {
@@ -35,7 +36,7 @@ export function CareYouCanTrust() {
               <dt className="mt-3 text-[16px] leading-snug text-body sm:text-[18px]">{s.text}</dt>
               <dd className="font-display text-[clamp(22px,2.6vw,38px)] leading-tight font-semibold whitespace-nowrap text-primary">
                 {"prefix" in s && <>{s.prefix} </>}
-                {s.value}
+                <CountUp value={s.value} />
                 {s.suffix} {s.label}
               </dd>
             </Reveal>

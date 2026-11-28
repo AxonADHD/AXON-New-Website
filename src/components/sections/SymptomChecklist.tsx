@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowRight, HandHeart } from "lucide-react";
+import { HandHeart } from "lucide-react";
 import { symptoms } from "@/content/home";
-import { ButtonLink } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
@@ -17,7 +16,7 @@ const tones: Record<string, { card: string; disc: string }> = {
   yellow: { card: "from-[#EAB308]/[0.18] border-[#EAB308]/30 hover:border-[#EAB308]/60", disc: "from-[#FDD835] to-[#E0A800] shadow-[0_8px_20px_rgba(224,168,0,.35)]" },
 };
 
-/** "Does this sound like you?": six wide sign cards (icon + heading left, photo fading in from the right) and a reassurance CTA. */
+/** "Does this sound like you?": six wide sign cards (icon + heading left, photo fading in from the right) and a reassurance message. */
 export function SymptomChecklist() {
   return (
     <section className="relative isolate overflow-hidden bg-[linear-gradient(108deg,#dfeaf4_19.84%,hsla(0,0%,100%,0.2)_62.33%)] section-py" aria-labelledby="symptoms-title">
@@ -82,10 +81,6 @@ export function SymptomChecklist() {
             <br />
             <span className="text-brand">{symptoms.reassurance[1]}</span>
           </p>
-          <ButtonLink href={symptoms.cta.href} size="lg" className="mt-6 shadow-cta">
-            {symptoms.cta.label}
-            <ArrowRight aria-hidden className="size-4" />
-          </ButtonLink>
         </Reveal>
       </div>
       </div>

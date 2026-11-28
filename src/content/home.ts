@@ -252,9 +252,9 @@ export const careYouCanTrust = {
   subtitle: "Built on clinical standards you can rely on",
   /** Each stat headline reads `prefix value suffix label`, e.g. "Costs 90% less"; `text` is the gray line below. */
   stats: [
-    { value: "1,000", suffix: "+", label: "Clients", text: "Gained clarity" },
-    { prefix: "Costs", value: "90", suffix: "%", label: "less", text: "Than traditional testing." },
-    { value: "100", suffix: "%", label: "Online Testing", text: "No Traffic, No Hassle" },
+    { value: 1000, suffix: "+", label: "Clients", text: "Gained clarity" },
+    { prefix: "Costs", value: 90, suffix: "%", label: "less", text: "Than traditional testing." },
+    { value: 100, suffix: "%", label: "Online Testing", text: "No Traffic, No Hassle" },
   ],
   /** `icon`/`tone` are picked up by CareYouCanTrust. */
   features: [

@@ -2,7 +2,7 @@ import { ClipboardCheck, ShieldCheck, UsersRound, Wallet } from "lucide-react";
 import type { AssessmentOverviewSection } from "@/content/pages/types";
 import { Reveal } from "@/components/ui/Reveal";
 import { PathCard, pathTones } from "./AdhdCareSections";
-import { VideoCardPlayer } from "./AssessmentVideo";
+import { VideoWithFullscreen } from "./AssessmentVideo";
 
 const icons = {
   clinician: UsersRound,
@@ -15,8 +15,8 @@ const icons = {
 const cardTones: Array<keyof typeof pathTones> = ["blue", "green", "orange", "purple"];
 
 /**
- * Centred stack: heading and intro on top, then the plain video (no frame, border or shadow) centred
- * below, then four icon feature cards (the shared PathCard).
+ * Centred heading and intro on top; below, four icon feature cards (the shared PathCard) on the left and the
+ * plain video (no frame, border or shadow) on the right.
  */
 export function AssessmentOverview({ data }: { data: AssessmentOverviewSection }) {
   const { video } = data;
@@ -48,21 +48,20 @@ export function AssessmentOverview({ data }: { data: AssessmentOverviewSection }
 
       </div>
 
-      {/* Plain video, centred under the text: no laptop frame, border or shadow. At most 1440px wide and never wider than the content box (no sideways overflow); 16:9 at every size. */}
-      <div className="mx-auto mt-10 w-full max-w-[1372px] px-4">
-        <div className="mx-auto w-full max-w-[1440px]">
-          <VideoCardPlayer id={video.id} title={video.title} poster="maxres" className="[&>div]:shadow-none" />
+      {/* From lg: the four cards (2×2) on the left, the video on the right. Below lg they stack, video first. */}
+      <div className="mx-auto mt-10 grid w-full max-w-[1372px] gap-10 px-4 lg:mt-14 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-8">
+        {/* Plain video: no laptop frame, border or shadow; 16:9 at every size. */}
+        <div className="min-w-0 lg:order-2">
+          <VideoWithFullscreen buttonLabel="See All Videos" id={video.id} title={video.title} poster="maxres" className="[&>div]:shadow-none" />
         </div>
-      </div>
 
-      <div className="relative mx-auto mt-12 max-w-[1372px] px-4 lg:mt-14">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:order-1">
           {data.items.map((item, i) => {
             const Icon = icons[item.icon];
             return (
               <li key={item.title} className="flex">
                 <Reveal delay={i * 0.06} className="flex w-full">
-                  <PathCard tone={cardTones[i % cardTones.length]} icon={<Icon className="size-7" strokeWidth={1.9} aria-hidden />} title={item.title} text={item.text} />
+                  <PathCard compact tone={cardTones[i % cardTones.length]} icon={<Icon className="size-6" strokeWidth={1.9} aria-hidden />} title={item.title} text={item.text} />
                 </Reveal>
               </li>
             );

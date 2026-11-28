@@ -451,10 +451,10 @@ body {
  * ADHD myth-buster diagrams (ADHDMythBuster). Sizes inside each diagram use cqw so the composition scales as one piece.
  *
  * Journey arrows (left diagram, wrapped in <ArmOnView>): drawn in full by default. Once JS arms the diagram
- * ([data-armed]) they start hidden, and when it scrolls into view ([data-inview]) each arrow draws itself along its curve
- * in turn (--i = arrow index, 0.9s apart) and its arrowhead fades in; it holds, then retracts along the same curve and
- * draws again — a continuous 7s loop travelling around the circle. .myth-emph / .myth-halo repeat on the same cycle,
- * delayed by --k (index of the arrow that reaches that stage) so each stage reacts as its arrow finishes drawing.
+ * ([data-armed]) they start hidden, and when it scrolls into view ([data-inview]) they play strictly one at a time
+ * (--i = arrow index): an arrow draws along its curve, its arrowhead fades in, it holds, then retracts and is gone
+ * before the next one starts. Five 2s slots make a continuous 10s loop around the circle. .myth-emph / .myth-halo use
+ * the same cycle, delayed by --k (index of the arrow that reaches that stage) so each stage reacts as its arrow arrives.
  */
 .myth-diagram {
   container-type: inline-size;
@@ -463,7 +463,8 @@ body {
   opacity: 0;
 }
 /*
- * 7s loop: draw in (0–16%), hold, retract forward along the curve (75–91%), rest hidden until the next pass.
+ * 10s loop, of which each arrow only uses its own first 20% (2s): draw in (0–9%), hold, retract forward along the
+ * curve (12–19%), then rest hidden while the other four play.
  * Dash pattern is "1 2" (pathLength 1) and the hidden offsets overshoot to ±1.05, so a fully hidden arrow has no
  * zero-length dash left on the path — otherwise its round line cap would still paint a dot.
  */
@@ -471,25 +472,25 @@ body {
   0% {
     stroke-dashoffset: 1.05;
   }
-  16%,
-  75% {
+  9%,
+  12% {
     stroke-dashoffset: 0;
   }
-  91%,
+  19%,
   100% {
     stroke-dashoffset: -1.05;
   }
 }
 @keyframes myth-show {
   0%,
-  14% {
+  7.5% {
     opacity: 0;
   }
-  18%,
-  86% {
+  9%,
+  16.5% {
     opacity: 1;
   }
-  90%,
+  18.5%,
   100% {
     opacity: 0;
   }
@@ -507,32 +508,32 @@ body {
 }
 @keyframes myth-emph {
   0%,
-  10%,
+  7%,
   100% {
     scale: 1;
   }
-  4% {
+  2.8% {
     scale: 1.04;
   }
 }
 @keyframes myth-emph-lift {
   0%,
-  10%,
+  7%,
   100% {
     translate: 0 0;
   }
-  4% {
+  2.8% {
     translate: 0 -4px;
   }
 }
 @keyframes myth-halo {
   0%,
-  14%,
+  10%,
   100% {
     opacity: 0;
     scale: 0.85;
   }
-  4% {
+  2.8% {
     opacity: 1;
     scale: 1;
   }
@@ -553,21 +554,21 @@ body {
   .myth-diagram[data-armed] .myth-arrow-head {
     opacity: 0;
   }
-  /* Same 7s cycle per arrow, offset 0.9s each, so the drawing (and later the retracting) runs around the loop in order. */
+  /* Same 10s cycle per arrow, offset by one full 2s slot each, so only one arrow is ever on screen. */
   .myth-diagram[data-inview] .myth-arrow-line {
-    animation: myth-draw 7s ease-in-out calc(0.3s + var(--i) * 0.9s) infinite both;
+    animation: myth-draw 10s ease-in-out calc(0.3s + var(--i) * 2s) infinite both;
   }
   .myth-diagram[data-inview] .myth-arrow-head {
-    animation: myth-show 7s linear calc(0.3s + var(--i) * 0.9s) infinite both;
+    animation: myth-show 10s linear calc(0.3s + var(--i) * 2s) infinite both;
   }
   .myth-diagram[data-inview] .myth-emph {
-    animation: myth-emph 7s ease-in-out calc(1.4s + var(--k) * 0.9s) infinite both;
+    animation: myth-emph 10s ease-in-out calc(1.1s + var(--k) * 2s) infinite both;
   }
   .myth-diagram[data-inview] .myth-emph-lift {
     animation-name: myth-emph-lift;
   }
   .myth-diagram[data-inview] .myth-halo {
-    animation: myth-halo 7s ease-in-out calc(1.4s + var(--k) * 0.9s) infinite both;
+    animation: myth-halo 10s ease-in-out calc(1.1s + var(--k) * 2s) infinite both;
   }
   .myth-float {
     animation: myth-float 7s ease-in-out infinite;
@@ -1204,7 +1205,15 @@ main {
   .journey-card {
     max-width: none;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
+  }
+  /* Side-by-side picture and text, with the in-card button on its own row underneath. */
+  .journey-card .journey-body {
+    flex: 1 1 0;
+  }
+  .journey-card .journey-cta {
+    flex-basis: 100%;
   }
   .journey-card .journey-imgbox {
     width: 46%;

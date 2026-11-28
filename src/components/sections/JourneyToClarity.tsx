@@ -228,9 +228,16 @@ export function JourneyToClarity() {
   return (
     <section
       data-no-fx
-      className="bg-[linear-gradient(108deg,#dfeaf4_19.84%,hsla(0,0%,100%,0.2)_62.33%)] section-py"
+      className="relative isolate section-py"
       aria-labelledby="journey-title"
     >
+      {/*
+       * Background: one screen tall and sticky, so every step sees the same colours. Painted on the section itself, the
+       * gradient stretched over the whole pinned scroll height and the later steps only showed its white end.
+       */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="sticky top-0 h-dvh max-h-full bg-[linear-gradient(108deg,#dfeaf4_19.84%,hsla(0,0%,100%,0.2)_62.33%)]" />
+      </div>
       <div
         ref={root}
         className="mx-auto w-full max-w-[1372px] px-4"
@@ -450,13 +457,13 @@ export function JourneyToClarity() {
                 <div className="mt-6 lg:mt-0">
                   <article
                     aria-live="polite"
-                    className="journey-card mx-auto flex max-w-[620px] flex-col items-stretch gap-3 rounded-[20px] border border-white bg-white p-3 shadow-[0_22px_56px_-24px_rgba(25,82,140,.35)] sm:gap-5 sm:rounded-[28px] sm:p-4 lg:mx-0 lg:max-w-[min(620px,calc((min(66vh,640px)-250px)*1.78))]"
+                    className="journey-card mx-auto flex max-w-[620px] flex-col items-stretch gap-3 rounded-[16px] border border-white bg-white p-3 shadow-[0_22px_56px_-24px_rgba(25,82,140,.35)] sm:gap-5 sm:rounded-[20px] sm:p-4 lg:mx-0 lg:max-w-[min(620px,calc((min(66vh,640px)-270px)*1.78))]"
                   >
                     {/* Whole picture (the box has the photo's own 16:9 shape, so nothing is cropped), revealed through an expanding circle */}
                     <div
                       key={`img-${shown}`}
                       className={cn(
-                        "journey-imgbox relative aspect-[1672/941] w-full shrink-0 overflow-hidden rounded-[14px] sm:w-full sm:rounded-[18px]",
+                        "journey-imgbox relative aspect-[1672/941] w-full shrink-0 overflow-hidden rounded-[10px] sm:w-full sm:rounded-[12px]",
                         phase === "in" ? "journey-clip-in" : "journey-fade-out",
                       )}
                     >
@@ -471,54 +478,41 @@ export function JourneyToClarity() {
                     <div
                       key={`txt-${shown}`}
                       className={cn(
-                        "min-w-0 py-1 pr-1 sm:px-2 sm:pt-0 sm:pb-2",
+                        "journey-body min-w-0 py-1 pr-1 sm:px-2 sm:py-0",
                         phase === "in" ? "journey-text-in" : "journey-fade-out",
                       )}
                     >
-                      {/* Title first, step counter after it, on one line (the counter wraps under a long title only if it can't fit). */}
+                      {/* Title on the left, step counter at the right edge (it wraps under a long title, still right-aligned, if it can't fit). */}
                       <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-x-6">
-                        <h3 className="text-[19px] leading-tight font-bold text-navy sm:text-[30px]">
+                        <h3 className="type-h3 text-navy">
                           {step.title}
                         </h3>
-                        <p className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 font-display text-[13px] font-semibold text-primary tabular-nums sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[15px]">
+                        <p className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 font-display text-[13px] font-semibold text-primary tabular-nums sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[15px]">
                           <StepIcon aria-hidden className="size-[17px]" />
                           {pad(shown + 1)} <span aria-hidden>/</span> {pad(n)}
                         </p>
                       </div>
-                      <p className="mt-1 text-[14px] leading-[1.45] text-muted sm:mt-2 sm:text-[19px] sm:leading-[1.55]">
+                      <p className="mt-1 text-[14px] leading-[1.5] text-pretty text-body sm:mt-2 sm:text-[18px] sm:leading-[1.6]">
                         {step.text}
                       </p>
                     </div>
+                    {/* Primary action, inside the card and centred; it stays put while the step content above swaps. */}
+                    <div className="journey-cta flex justify-center pb-1">
+                      <ButtonLink
+                        href={ctas[0].href}
+                        size="lg"
+                        className="group h-auto min-h-12 w-full gap-2 bg-[#0058F0]! py-2.5 text-center font-semibold whitespace-normal shadow-[0_12px_28px_rgba(0,88,240,.4)]! hover:bg-[#004FD8]! xs:w-auto sm:min-h-14 sm:px-8"
+                      >
+                        {ctas[0].label}
+                        <ArrowRight
+                          aria-hidden
+                          className="size-[18px] shrink-0 transition-transform group-hover:translate-x-1"
+                          strokeWidth={2.5}
+                        />
+                      </ButtonLink>
+                    </div>
                   </article>
 
-                  <div className="mt-5 flex flex-col items-stretch gap-3 xs:flex-row xs:flex-wrap xs:items-center xs:justify-center sm:mt-7 sm:gap-4 lg:justify-start">
-                    {/* Same buttons as the hero (same component, variants and classes). */}
-                    <ButtonLink
-                      href={ctas[0].href}
-                      size="lg"
-                      className="group h-14 gap-2 bg-[#0058F0]! font-semibold whitespace-normal shadow-[0_12px_28px_rgba(0,88,240,.4)]! hover:bg-[#004FD8]!"
-                    >
-                      {ctas[0].label}
-                      <ArrowRight
-                        aria-hidden
-                        className="size-[18px] shrink-0 transition-transform group-hover:translate-x-1"
-                        strokeWidth={2.5}
-                      />
-                    </ButtonLink>
-                    <ButtonLink
-                      href={ctas[1].href}
-                      size="lg"
-                      variant="white"
-                      className="group h-14 gap-2 border-2 border-[#0058F0] font-semibold text-[#0058F0]! hover:bg-[#EAF2FF]!"
-                    >
-                      {ctas[1].label}
-                      <ArrowRight
-                        aria-hidden
-                        className="size-[18px] shrink-0 transition-transform group-hover:translate-x-1"
-                        strokeWidth={2.5}
-                      />
-                    </ButtonLink>
-                  </div>
                 </div>
               </div>
             </div>

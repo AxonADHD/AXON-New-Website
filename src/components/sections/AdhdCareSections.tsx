@@ -361,7 +361,7 @@ export const pathTones = {
 const pathToneOrder = ["blue", "green", "purple", "orange"] as const;
 
 /** Translucent card with a pastel icon badge and a corner curve. Also used by the home page's WhyAxon. */
-export function PathCard({ tone, icon, title, text, center, inline }: { tone: keyof typeof pathTones; icon: ReactNode; title: string; text?: string; center?: boolean; /** Icon badge sits beside the title instead of above it. */ inline?: boolean }) {
+export function PathCard({ tone, icon, title, text, center, inline, compact }: { tone: keyof typeof pathTones; icon: ReactNode; title: string; text?: string; center?: boolean; /** Icon badge sits beside the title instead of above it. */ inline?: boolean; /** Tighter padding, badge and text for side-by-side layouts. */ compact?: boolean }) {
   const t = pathTones[tone];
   if (inline) {
     return (
@@ -381,15 +381,15 @@ export function PathCard({ tone, icon, title, text, center, inline }: { tone: ke
     );
   }
   return (
-    <div className={cn("group relative isolate flex w-full flex-col overflow-hidden rounded-[24px] border border-primary-100 bg-white/70 p-7 shadow-[0_18px_40px_-24px_rgba(18,61,106,.3)] backdrop-blur-md transition-[translate,box-shadow,border-color] duration-300 ease-brand hover:-translate-y-1 hover:border-primary-200 hover:shadow-[0_28px_52px_-24px_rgba(37,120,202,.42)] sm:p-8", center && "items-center p-6 text-center sm:p-6")}>
+    <div className={cn("group relative isolate flex w-full flex-col overflow-hidden rounded-[24px] border border-primary-100 bg-white/70 shadow-[0_18px_40px_-24px_rgba(18,61,106,.3)] backdrop-blur-md transition-[translate,box-shadow,border-color] duration-300 ease-brand hover:-translate-y-1 hover:border-primary-200 hover:shadow-[0_28px_52px_-24px_rgba(37,120,202,.42)]", compact ? "p-5" : "p-7 sm:p-8", center && "items-center p-6 text-center sm:p-6")}>
       <svg aria-hidden viewBox="0 0 200 140" preserveAspectRatio="none" className="absolute right-0 bottom-0 -z-10 h-[46%] w-[62%] transition-transform duration-500 ease-brand group-hover:scale-105" style={{ transformOrigin: "100% 100%" }}>
         <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" fill={t.curve} fillOpacity=".75" />
       </svg>
-      <span aria-hidden className={cn("grid size-16 shrink-0 place-items-center rounded-full", center && "size-[72px]", t.badge)}>
+      <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-full", compact ? "size-12" : "size-16", center && "size-[72px]", t.badge)}>
         {icon}
       </span>
-      <h3 className={cn("mt-6 font-display text-[20px] leading-snug font-bold text-[#0F2F55]", center && "mt-4 text-[19px]")}>{title}</h3>
-      {text && <p className={cn("mt-3 text-[16px] leading-[1.65] text-pretty text-[#5B6B80]", center && "mt-2 max-w-[260px] text-[15px] leading-[1.55]")}>{text}</p>}
+      <h3 className={cn("font-display leading-snug font-bold text-[#0F2F55]", compact ? "mt-3 text-[18px]" : "mt-6 text-[20px]", center && "mt-4 text-[19px]")}>{title}</h3>
+      {text && <p className={cn("text-pretty text-[#5B6B80]", compact ? "mt-1.5 text-[15px] leading-[1.5]" : "mt-3 text-[16px] leading-[1.65]", center && "mt-2 max-w-[260px] text-[15px] leading-[1.55]")}>{text}</p>}
     </div>
   );
 }
