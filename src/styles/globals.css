@@ -2,18 +2,20 @@
 @config "../../tailwind.config.ts";
 
 /*
- * Site type scale (modelled on thinkitive.com): Manrope throughout, fluid sizes that scale with the viewport.
+ * Site type scale (modelled on thinkitive.com): Manrope headings and Roboto text, fluid sizes that scale with the viewport.
  * h1/h2/body are thinkitive.com's own values; h3/small its other recurring sizes; h4 and lead bridge the gaps.
  * Colour is deliberately not set — headings keep AXON navy, copy its greys, and text on dark grounds stays white.
  * Heading utilities set the weight; text utilities leave weight to the element.
  */
 @utility type-h1 {
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   font-size: calc(16.8px + 1.625vw);
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -1px;
 }
 @utility type-h2 {
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   font-size: calc(18px + 1.25vw);
   line-height: 1.3;
   font-weight: 600;
@@ -28,6 +30,7 @@
 }
 /* Font size and weight shared by every section heading (same as type-h2). Spacing and colour stay with each heading. */
 @utility type-section {
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   font-size: calc(18px + 1.25vw);
   font-weight: 600;
   @media (max-width: 767px) {
@@ -36,12 +39,14 @@
   }
 }
 @utility type-h3 {
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   font-size: calc(16px + 0.625vw);
   line-height: 1.35;
   font-weight: 600;
   letter-spacing: -0.3px;
 }
 @utility type-h4 {
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   font-size: calc(14px + 0.3125vw);
   line-height: 1.4;
   font-weight: 600;
@@ -135,11 +140,11 @@ html {
 body {
   background: #ffffff;
   color: var(--color-body);
-  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Manrope everywhere (body above, headings here); form controls inherit it via preflight. */
+/* Roboto for text (body above), Manrope for headings (here); form controls inherit Roboto via preflight. */
 @layer base {
   h1,
   h2,

@@ -22,7 +22,7 @@ function logoBox(width: number, height: number, scale = 1) {
  * duplicate is hidden from assistive tech. Pauses on hover/focus; with
  * prefers-reduced-motion it becomes a static, centred, wrapping grid (see globals.css).
  */
-export function LogoMarquee() {
+export function LogoMarquee({ tall }: { /** Slightly more space above and below (home page). */ tall?: boolean } = {}) {
   const row = (hidden: boolean) => (
     <ul className="marquee-row flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14 lg:gap-16 lg:pr-16" aria-hidden={hidden || undefined}>
       {partnerLogos.logos.map((logo) => {
@@ -48,8 +48,8 @@ export function LogoMarquee() {
   );
 
   return (
-    <section aria-labelledby="partners-title" className="border-y border-line-2 bg-[linear-gradient(249deg,#dfeaf4_24.89%,hsla(0,0%,100%,0.2)_64.07%)]! py-9 sm:py-11 lg:py-14 [--logo-s:0.8] sm:[--logo-s:0.9] lg:[--logo-s:1]">
-      <p id="partners-title" className="container-content mb-5 text-center text-[20px] leading-snug font-semibold tracking-[0.14em] text-balance text-muted sm:mb-7">
+    <section aria-labelledby="partners-title" className={`border-y border-line-2 bg-[linear-gradient(249deg,#dfeaf4_24.89%,hsla(0,0%,100%,0.2)_64.07%)]! ${tall ? "py-12 sm:py-14 lg:py-18" : "py-9 sm:py-11 lg:py-14"} [--logo-s:0.8] sm:[--logo-s:0.9] lg:[--logo-s:1]`}>
+      <p id="partners-title" className="container-content mb-5 text-center text-[20px] leading-snug font-normal tracking-[0.14em] text-balance text-muted sm:mb-7">
         {partnerLogos.title}
       </p>
       {/* Fixed-height lane so logos of different heights share one centre line. */}

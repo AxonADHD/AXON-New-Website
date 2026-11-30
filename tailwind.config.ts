@@ -48,12 +48,11 @@ const config: Config = {
         announce: { from: "#068E5A", to: "#003621" },
       },
       fontFamily: {
-        // One family site-wide (thinkitive.com type system). `display`/`geist`/`inter` are kept as aliases so existing
-        // class names resolve to Manrope instead of needing a sweep.
-        sans: ["var(--font-manrope)", "Manrope", "Arial", "sans-serif"],
+        // `display` (headings, headline figures) is Manrope; `sans` and its older aliases `geist`/`inter` (all other text) are Roboto.
+        sans: ["var(--font-roboto)", "Roboto", "Arial", "sans-serif"],
         display: ["var(--font-manrope)", "Manrope", "Arial", "sans-serif"],
-        geist: ["var(--font-manrope)", "Manrope", "Arial", "sans-serif"],
-        inter: ["var(--font-manrope)", "Manrope", "Arial", "sans-serif"],
+        geist: ["var(--font-roboto)", "Roboto", "Arial", "sans-serif"],
+        inter: ["var(--font-roboto)", "Roboto", "Arial", "sans-serif"],
       },
       maxWidth: { content: "1340px", prose: "820px" },
       borderRadius: { card: "14px", panel: "16px", xl2: "18px", pill: "50px" },

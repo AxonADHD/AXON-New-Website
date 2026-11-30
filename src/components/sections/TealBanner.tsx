@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { CtaSection } from "@/content/pages/types";
 import { ButtonLink } from "@/components/ui/Button";
+import { BannerBackdrop, bannerGradient } from "@/components/ui/BannerBackdrop";
 import { Container } from "@/components/ui/Container";
 import { ExpandOnScroll } from "@/components/ui/ExpandOnScroll";
 import { cn } from "@/lib/utils";
@@ -16,35 +17,41 @@ const tones = {
     accent: "text-[#32E6DF]",
   },
   blue: {
-    bg: "bg-[linear-gradient(91.82deg,#256ACC_23.38%,#133566_101.8%)]",
-    glowA: "bg-[#5AA8FF]/30",
-    glowB: "bg-[#2F7BE8]/30",
-    wave1: "#3F86E6",
-    wave2: "#6AA7F2",
-    line: "#9CC8FF",
+    // Same background as the other blue banners (BannerBackdrop), so no glows or waves.
+    bg: bannerGradient,
+    glowA: "",
+    glowB: "",
+    wave1: "",
+    wave2: "",
+    line: "",
     accent: "text-[#7FD6FF]",
   },
 } as const;
 
-/** Full-width banner: centered one-line title (accent highlighted), copy and a glass pill button over glowing SVG waves. Deep teal by default, or the brand blue gradient with `tone="blue"`. */
+/** Full-width banner: centered one-line title (accent highlighted), copy and a glass pill button over glowing SVG waves. Deep teal with glowing SVG waves by default, or the shared blue banner background with `tone="blue"`. */
 export function TealBanner({ data, tone = "teal" }: { data: CtaSection; tone?: keyof typeof tones }) {
   const t = tones[tone];
   const [before, after] = data.accent && data.title.includes(data.accent) ? data.title.split(data.accent) : [data.title];
-  return (
-    <ExpandOnScroll>
-    <section aria-label={data.title} className={cn("relative isolate overflow-hidden px-4 py-16 text-center sm:py-20 lg:py-24", t.bg)}>
-      <div aria-hidden className={cn("pointer-events-none absolute -top-40 -right-32 -z-10 size-[520px] rounded-full blur-[110px]", t.glowA)} />
-      <div aria-hidden className={cn("pointer-events-none absolute -bottom-48 -left-24 -z-10 size-[520px] rounded-full blur-[110px]", t.glowB)} />
-      <svg aria-hidden viewBox="0 0 600 200" fill="none" preserveAspectRatio="none" className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[55%] w-[45%] max-w-[760px]">
-        <path d="M0 70C140 70 240 150 400 185S560 200 600 200H0Z" fill={t.wave1} fillOpacity=".4" />
-        <path d="M0 120C120 120 220 170 340 192S520 200 600 200H0Z" fill={t.wave2} fillOpacity=".3" />
-        <path d="M0 70C140 70 240 150 400 185S560 200 600 200" stroke={t.line} strokeOpacity=".5" strokeWidth="1.5" />
-      </svg>
-      <svg aria-hidden viewBox="0 0 600 200" fill="none" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 -z-10 h-[55%] w-[45%] max-w-[760px] rotate-180">
-        <path d="M0 70C140 70 240 150 400 185S560 200 600 200H0Z" fill={t.wave1} fillOpacity=".4" />
-        <path d="M0 120C120 120 220 170 340 192S520 200 600 200H0Z" fill={t.wave2} fillOpacity=".3" />
-        <path d="M0 70C140 70 240 150 400 185S560 200 600 200" stroke={t.line} strokeOpacity=".5" strokeWidth="1.5" />
-      </svg>
+  const band = (
+    <section aria-label={data.title} data-no-fx={tone === "blue" ? true : undefined} className={cn("relative isolate overflow-hidden px-4 py-16 text-center sm:py-20 lg:py-24", t.bg)}>
+      {tone === "blue" ? (
+        <BannerBackdrop />
+      ) : (
+        <>
+          <div aria-hidden className={cn("pointer-events-none absolute -top-40 -right-32 -z-10 size-[520px] rounded-full blur-[110px]", t.glowA)} />
+          <div aria-hidden className={cn("pointer-events-none absolute -bottom-48 -left-24 -z-10 size-[520px] rounded-full blur-[110px]", t.glowB)} />
+          <svg aria-hidden viewBox="0 0 600 200" fill="none" preserveAspectRatio="none" className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[55%] w-[45%] max-w-[760px]">
+            <path d="M0 70C140 70 240 150 400 185S560 200 600 200H0Z" fill={t.wave1} fillOpacity=".4" />
+            <path d="M0 120C120 120 220 170 340 192S520 200 600 200H0Z" fill={t.wave2} fillOpacity=".3" />
+            <path d="M0 70C140 70 240 150 400 185S560 200 600 200" stroke={t.line} strokeOpacity=".5" strokeWidth="1.5" />
+          </svg>
+          <svg aria-hidden viewBox="0 0 600 200" fill="none" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 -z-10 h-[55%] w-[45%] max-w-[760px] rotate-180">
+            <path d="M0 70C140 70 240 150 400 185S560 200 600 200H0Z" fill={t.wave1} fillOpacity=".4" />
+            <path d="M0 120C120 120 220 170 340 192S520 200 600 200H0Z" fill={t.wave2} fillOpacity=".3" />
+            <path d="M0 70C140 70 240 150 400 185S560 200 600 200" stroke={t.line} strokeOpacity=".5" strokeWidth="1.5" />
+          </svg>
+        </>
+      )}
       <Container>
         <h2 className="type-h2 text-balance text-white lg:text-nowrap">
           {before}
@@ -76,6 +83,7 @@ export function TealBanner({ data, tone = "teal" }: { data: CtaSection; tone?: k
         </div>
       </Container>
     </section>
-    </ExpandOnScroll>
   );
+  // The blue banner is static; only the teal one widens as it scrolls into view.
+  return tone === "blue" ? band : <ExpandOnScroll>{band}</ExpandOnScroll>;
 }

@@ -25,8 +25,8 @@ export function PageIntro({ title, path, width = "max-w-[1340px]", children }: {
 const sectionProse = [
   "font-sans text-[15px] leading-[1.75] text-[#4B5563] break-words sm:text-[16px]",
   "[&_p]:my-2.5 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-  "[&_h3]:mt-5 [&_h3]:mb-1.5 [&_h3]:font-sans [&_h3]:text-[15.5px] [&_h3]:font-bold [&_h3]:text-[#111827] sm:[&_h3]:text-[16.5px]",
-  "[&_h4]:mt-4 [&_h4]:mb-1 [&_h4]:font-sans [&_h4]:text-[15px] [&_h4]:font-bold [&_h4]:text-[#111827] sm:[&_h4]:text-[16px]",
+  "[&_h3]:mt-5 [&_h3]:mb-1.5 [&_h3]:font-display [&_h3]:text-[15.5px] [&_h3]:font-bold [&_h3]:text-[#111827] sm:[&_h3]:text-[16.5px]",
+  "[&_h4]:mt-4 [&_h4]:mb-1 [&_h4]:font-display [&_h4]:text-[15px] [&_h4]:font-bold [&_h4]:text-[#111827] sm:[&_h4]:text-[16px]",
   "[&_ul]:my-2.5 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&_ul]:marker:text-primary",
   "[&_ol]:my-2.5 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_ol]:marker:font-semibold [&_ol]:marker:text-primary",
   "[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-primary-hover",
@@ -71,7 +71,7 @@ export function LegalPage({ title, path, blocks }: { title: string; path: string
         <div className="mx-auto w-full max-w-[1340px] space-y-3.5 sm:space-y-4">
           {sections.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="rounded-[14px] bg-white px-5 shadow-[0_2px_10px_rgba(15,27,46,.05)] sm:px-7 section-py">
-              <h2 id={`${s.id}-title`} className="flex items-start gap-2.5 font-sans text-[17px] leading-snug font-bold text-[#163E78] sm:text-[18px]">
+              <h2 id={`${s.id}-title`} className="flex items-start gap-2.5 font-display text-[17px] leading-snug font-bold text-[#163E78] sm:text-[18px]">
                 <span aria-hidden className="mt-[0.5em] size-[7px] shrink-0 rounded-full bg-primary" />
                 <span>
                   <Inline text={s.title} />

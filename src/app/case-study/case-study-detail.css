@@ -39,7 +39,7 @@
   --cs-copy-dark: #1F1F1F;
 
   --cs-font-head: var(--font-manrope), 'Manrope', 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-  --cs-font-body: 'Roboto', var(--font-manrope), 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --cs-font-body: var(--font-roboto), 'Roboto', 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 
   --cs-max: 1340px;
   --cs-pad-x: clamp(20px, 5vw, 40px);
@@ -673,7 +673,7 @@
 }
 
 .case-study__card-title {
-  font-family: var(--cs-font-body);
+  font-family: var(--cs-font-head);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.4;

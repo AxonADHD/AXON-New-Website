@@ -26,7 +26,7 @@
   background:
     radial-gradient(ellipse 110% 80% at 50% -10%, #1a6be0 0%, #0c43ab 35%, #052673 70%, #021442 100%),
     linear-gradient(180deg, #1355c4 0%, #093388 50%, #021442 100%);
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   color: #ffffff;
   overflow: hidden;
   isolation: isolate;
@@ -123,7 +123,7 @@
   gap: 12px;
   margin-bottom: 14px;
   color: var(--neon-cyan);
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 3px;
@@ -167,7 +167,7 @@
   margin: 0 auto;
   padding: 0;
   color: #ffffff;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: clamp(15.5px, 1.35vw, 17.5px);
   line-height: 1.65;
   font-weight: 400;
@@ -262,7 +262,7 @@
   border-radius: 9999px;
   background: var(--neon-cyan);
   color: #01142f;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 11.5px;
   line-height: 1;
   font-weight: 800;
@@ -291,7 +291,7 @@
   background: #2578ca;
   border: 1.5px solid rgba(147, 197, 253, 0.65);
   color: #ffffff;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 22px;
   line-height: 1;
   font-weight: 800;
@@ -326,7 +326,7 @@
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.4);
   color: #ffffff;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: 12px;
   line-height: 1;
   font-weight: 700;
@@ -357,7 +357,7 @@
 .axon-price-description {
   margin: 0;
   color: #e2e8f0;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: 14.5px;
   line-height: 1.5;
   font-weight: 500;
@@ -374,7 +374,7 @@
 
 .axon-old-price {
   color: #94a3b8;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 20px;
   line-height: 1;
   font-weight: 600;
@@ -400,7 +400,7 @@
   background: rgba(0, 240, 255, 0.15);
   border: 1.5px solid rgba(0, 240, 255, 0.6);
   color: var(--neon-cyan);
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   line-height: 1.2;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
@@ -421,7 +421,7 @@
 .axon-package-breakdown {
   margin: -4px 0 16px;
   color: #cbd5e1;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 12.5px;
   line-height: 1.4;
   font-weight: 500;
@@ -457,7 +457,7 @@
   margin: 0;
   padding: 0;
   color: #ffffff;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: 12.5px;
   line-height: 1.48;
 }
@@ -492,7 +492,7 @@
   margin: 0;
   padding: 0;
   color: #ffffff;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: 13.5px;
   line-height: 1.45;
   font-weight: 500;
@@ -545,7 +545,7 @@
   padding: 10px 16px;
   box-sizing: border-box;
   border-radius: 50px;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: 14px;
   line-height: 1.2;
   font-weight: 800;
@@ -609,7 +609,7 @@
   display: block;
   margin-top: 12px;
   color: #cbd5e1;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: 12px;
   line-height: 1.4;
   font-weight: 500;
@@ -678,7 +678,7 @@
   margin: 0;
   padding: 0;
   color: #e2e8f0;
-  font-family: var(--font-manrope, "Manrope"), Arial, sans-serif !important;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
   font-size: 12.5px;
   line-height: 1.5;
   font-weight: 500;

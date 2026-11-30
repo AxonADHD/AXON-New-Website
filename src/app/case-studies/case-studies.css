@@ -40,7 +40,7 @@
   width: 100%;
   max-width: 100%;
 
-  font-family: var(--font-manrope), "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -134,7 +134,7 @@
 .cs-hero-sub {
   margin-top: 10px;
   margin-bottom: 0;
-  font-family: var(--font-manrope), "Roboto", sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-weight: 400;
   color: #465066;
   font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.05rem);
@@ -185,7 +185,7 @@
   flex: 1;
   min-width: 0;
   background: transparent;
-  font-family: var(--font-manrope), "Roboto", sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 16px;
   color: #33405a;
   border: 0;
@@ -266,7 +266,7 @@
 /* No results message */
 .cs-empty {
   text-align: center;
-  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-weight: 700;
   color: var(--muted);
   font-size: 1.05rem;
@@ -364,7 +364,7 @@
 }
 
 .cs-card-meta {
-  font-family: var(--font-manrope), "Roboto", sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 12.5px;
   color: var(--muted);
   margin-top: 0;
@@ -372,7 +372,7 @@
 }
 
 .cs-card-excerpt {
-  font-family: var(--font-manrope), "Roboto", sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 14px;
   color: var(--text);
   line-height: 1.58;
@@ -394,7 +394,7 @@
 }
 
 .cs-tags span {
-  font-family: var(--font-manrope), "Roboto", sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: 12px;
   font-weight: 400;
   color: var(--tag-text);
@@ -416,7 +416,7 @@
   padding: 10px 16px;
   min-height: 44px;
 
-  font-family: var(--font-manrope), "Roboto", sans-serif;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
   font-size: clamp(13.5px, 13px + 0.15vw, 14.5px);
   font-weight: 500;
   line-height: 1;

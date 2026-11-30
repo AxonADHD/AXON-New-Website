@@ -296,7 +296,7 @@ export function AdhdCareSpecialized({ data }: { data: FeaturesSection }) {
 
 /** Same banner as the Comprehensive ADHD Assessment page's "Ready for an Official Diagnosis?": gradient with the ADHD doodle pattern and AXON ADHD logos, 20px intro, homepage buttons. */
 export function AdhdCareStartCta({ data }: { data: CtaSection }) {
-  return <GradientCtaBanner data={data} accent="Started Yet?" titleId="start-title" plain scrim />;
+  return <GradientCtaBanner data={data} accent="Started Yet?" titleId="start-title" plain />;
 }
 
 /* ------------------------------------------------ Closing CTA ("You don't have to manage ADHD alone.") */

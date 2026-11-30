@@ -8,7 +8,7 @@ const points: Array<{ label: string; Icon: LucideIcon }> = [
   { label: "Coordinate care without adding staff burden", Icon: Handshake },
 ];
 
-/** Left half of the Referral ADHD Partners contact section: left-aligned headline and intro, three icon rows, and the clinician photo in its pill shape, blended into the background. */
+/** Left half of the Referral ADHD Partners contact section: left-aligned headline and intro, three icon rows, and the clinician photo softly blended into the background. */
 export function PcpContactLeft() {
   return (
     <Reveal>
@@ -36,14 +36,21 @@ export function PcpContactLeft() {
             </li>
           ))}
         </ul>
-        <div className="mt-6 -ml-2 sm:-ml-4">
+        {/*
+          The university contact section's shape (curved bottom edge, blended edges), but the photo is kept clear: both heads
+          reach the top of this picture, so only a thin strip fades there and at the sides, with no colour filter or veil.
+        */}
+        <div
+          className="relative mt-6 -ml-2 overflow-hidden sm:-ml-4 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_6%,#000_100%),linear-gradient(to_right,transparent_0%,#000_5%,#000_95%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
+          style={{ borderRadius: "28px 28px 50% 50% / 28px 28px 20% 20%" }}
+        >
           <Image
-            src="/images/referral-for-pcp/pcp-referral-contact-doctor-and-patient.webp"
+            src="/images/referral-for-pcp/pcp-referral-contact-doctor-and-patient-soft.webp"
             alt="A smiling doctor speaking with a patient in a bright clinic"
-            width={1949}
-            height={807}
-            sizes="(max-width: 767px) 94vw, 640px"
-            className="h-auto w-full mix-blend-multiply"
+            width={1650}
+            height={698}
+            sizes="(max-width: 767px) 94vw, 660px"
+            className="h-auto w-full"
           />
         </div>
       </div>

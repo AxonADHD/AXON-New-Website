@@ -115,8 +115,9 @@ function BannerHero({ data }: { data: PageHeroData }) {
 function PhotoHero({ data }: { data: PageHeroData }) {
   const [before, after] = data.accent ? data.title.split(data.accent) : [data.title];
   const [helpedLead, helpedTail] = trustBar.helped.split(/(?<=Helped) /);
-  // Exactly-two-line heading: split `title` after `breakAfter`, colouring the accent text across the break.
-  const breakAt = data.breakAfter && data.title.includes(data.breakAfter) ? data.title.indexOf(data.breakAfter) + data.breakAfter.length : -1;
+  // Fixed-line heading: split `title` after each `breakAfter` phrase, colouring the accent text across the breaks.
+  const breaks = (data.breakAfter ?? []).filter((t) => data.title.includes(t)).map((t) => data.title.indexOf(t) + t.length);
+  const lines = breaks.length ? [0, ...breaks].map((from, i) => [from + (data.title[from] === " " ? 1 : 0), breaks[i] ?? data.title.length] as const) : [];
   // Highlighted (blue) range of the title: `accent`.
   const ranges = [data.accent]
     .filter((t): t is string => Boolean(t) && data.title.includes(t as string))
@@ -152,13 +153,14 @@ function PhotoHero({ data }: { data: PageHeroData }) {
         <div className={cn("min-w-0", data.alignTop && "lg:pt-[7px]")}>
           <h1
             id="page-title"
-            className={cn("text-navy", breakAt > 0 ? "text-[clamp(20px,3.7vw,40px)] leading-[1.3] font-semibold tracking-[-1px] lg:text-[clamp(22px,2.7vw,40px)]" : "type-h1 max-w-[760px] text-balance")}
+            className={cn("text-navy", lines.length ? "text-[clamp(22px,6.2vw,44px)] leading-[1.2] font-bold tracking-[-1px] lg:text-[clamp(30px,3.2vw,46px)]" : "type-h1 max-w-[760px] text-balance")}
           >
-            {breakAt > 0 ? (
-              <>
-                <span className="block whitespace-nowrap">{titleLine(0, breakAt)}</span>
-                <span className="block whitespace-nowrap">{titleLine(breakAt + (data.title[breakAt] === " " ? 1 : 0), data.title.length)}</span>
-              </>
+            {lines.length ? (
+              lines.map(([from, to]) => (
+                <span key={from} className="block whitespace-nowrap">
+                  {titleLine(from, to)}
+                </span>
+              ))
             ) : after !== undefined ? (
               <>
                 {before}
@@ -300,7 +302,7 @@ function NetworkHub({ label, className, glow, large }: { label: string; classNam
   }
   return (
     <div className={cn("@container relative flex items-center justify-center rounded-full border-[1.5px] border-white bg-white/10 text-center", large && "border-2 bg-white/20", className)}>
-      <span className={cn("max-w-[78%] font-serif leading-[1.3] font-bold tracking-[0.01em] text-[#1B2B5C]", large ? "text-[clamp(8px,9.6cqw,24px)]" : "text-[clamp(6px,7.4cqw,22px)]")}>{label}</span>
+      <span className={cn("max-w-[78%] font-display leading-[1.3] font-bold tracking-[0.01em] text-[#1B2B5C]", large ? "text-[clamp(8px,9.6cqw,24px)]" : "text-[clamp(6px,7.4cqw,22px)]")}>{label}</span>
     </div>
   );
 }
@@ -1261,6 +1263,7 @@ function Quotes({ data }: { data: QuotesSection }) {
   );
 }
 
+/** Rounded pale-blue panel: certification orbit on the left, divider, then pill / accented heading / copy / note bar. */
 /** Ring node angles (deg) for the compliance orbit. */
 const COMPLIANCE_NODES = [-118, -62, 0, 180, 112, 68];
 
@@ -1404,7 +1407,7 @@ function Badges({ data }: { data: BadgesSection }) {
 /** Left offsets (percent of the stat column) that cascade the three equal-width, equal-height cards: second one far right, third one back near the left. */
 const screeningOffsets = ["ml-0", "ml-[36%]", "ml-[6%]"] as const;
 
-/** "Proactive, Free Screening…": the ADHD Care banner (blue gradient, doodle pattern, logos, darker wash behind the copy, outlined blue pill) with the three statistics as overlapping frosted-glass cards on the right, at every screen size. */
+/** "Proactive, Free Screening…": the ADHD Care banner (shared blue banner background, outlined blue pill) with the three statistics as overlapping clear frosted-glass cards (pale tint, light blue edge) on the right, at every screen size. */
 function ScreeningBanner({ data }: { data: CtaSection }) {
   return (
     <GradientCtaBanner
@@ -1412,18 +1415,17 @@ function ScreeningBanner({ data }: { data: CtaSection }) {
       accent={data.accent ?? ""}
       titleId="screening-title"
       plain
-      scrim
       actionsWithAside
       aside={
         <ul className="mx-auto grid w-full max-w-[600px] auto-rows-fr py-2 lg:ml-auto">
           {(data.stats ?? []).map((st, i) => (
             <li key={st.value} className={cn("relative flex w-[64%]", screeningOffsets[i % screeningOffsets.length])} style={{ zIndex: i + 1, transform: `translateY(${-i * 12}px)` }}>
-              <Reveal delay={i * 0.1} className="flex w-full">
-                <div className="flex w-full flex-col justify-center rounded-[10px] border border-white/45 bg-[#0B2F6B]/85 px-3 py-3.5 text-center text-balance text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_14px_30px_-12px_rgba(3,14,45,.8)] backdrop-blur-xl sm:px-4 sm:py-4">
+              <div className="flex w-full">
+                <div className="flex w-full flex-col justify-center rounded-[10px] border border-[#8DBBF2]/50 bg-[linear-gradient(145deg,rgba(235,242,255,.1),rgba(235,242,255,.065))] px-3 py-3.5 text-center text-balance text-white shadow-[inset_1px_1px_0_rgba(200,225,255,.35),0_16px_34px_-20px_rgba(3,14,45,.55)] backdrop-blur-xl sm:px-4 sm:py-4">
                   <p className="text-[clamp(24px,2.4vw,34px)] leading-none font-medium">{st.value}</p>
                   <p className="mt-2 text-[13px] leading-snug text-white/95 sm:text-[14.5px]">{st.label}</p>
                 </div>
-              </Reveal>
+              </div>
             </li>
           ))}
         </ul>
@@ -1436,7 +1438,7 @@ function Cta({ data }: { data: CtaSection }) {
   if (data.variant === "teal") return <TealBanner data={data} />;
   if (data.variant === "blue") return <TealBanner data={data} tone="blue" />;
   if (data.variant === "screening") return <ScreeningBanner data={data} />;
-  if (data.variant === "plain") return <GradientCtaBanner data={data} accent={data.accent ?? ""} titleId={`cta-${data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} plain scrim />;
+  if (data.variant === "plain") return <GradientCtaBanner data={data} accent={data.accent ?? ""} titleId={`cta-${data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} plain />;
   return (
     <>
       <CTABand title={data.title} subtitle={data.subtitle} primary={data.primary} secondary={data.secondary} />

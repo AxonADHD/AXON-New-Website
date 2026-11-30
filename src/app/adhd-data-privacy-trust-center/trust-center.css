@@ -25,8 +25,9 @@
   --axtc-gut: 40px;
   --axtc-r: 16px;
   --axtc-btn-r: 50px;
+  --axtc-body: var(--font-roboto), Roboto, Arial, sans-serif;
   --axtc-font: var(--font-manrope), Manrope, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-family: var(--axtc-body);
   color: var(--axtc-text);
   font-size: 16px;
   line-height: 1.6;
@@ -119,7 +120,7 @@ body:has(.axtc) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-family: Roboto, system-ui, sans-serif;
+  font-family: var(--axtc-body);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
@@ -176,7 +177,7 @@ body:has(.axtc) {
   padding: 14px 24px;
   border: 1px solid var(--axtc-blue);
   border-radius: var(--axtc-btn-r);
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 17px;
   font-weight: 600;
   line-height: 1.2;
@@ -340,7 +341,7 @@ body:has(.axtc) {
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   border: 1px solid rgba(13, 124, 102, 0.22);
   box-shadow: 0 2px 8px rgba(13, 124, 102, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -478,7 +479,7 @@ body:has(.axtc) {
 }
 
 .axtc-hero__status-desc {
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 13.5px;
   color: #4A5C78;
   margin-top: 2px;
@@ -586,7 +587,7 @@ body:has(.axtc) {
   align-self: flex-start;
   padding: 5px 12px;
   border-radius: 999px;
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
@@ -645,7 +646,7 @@ body:has(.axtc) {
   border-radius: 999px;
   background: #fff;
   border: 1px solid var(--axtc-line);
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 14px;
   font-weight: 800;
   line-height: 1;
@@ -726,7 +727,7 @@ body:has(.axtc) {
 #axtc-assessments .axtc-status {
   padding: 6px 14px;
   border-radius: 999px;
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -862,7 +863,7 @@ body:has(.axtc) {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(23, 105, 210, 0.15);
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 14px;
   font-weight: 600;
   color: var(--axtc-navy, #0B254B);
@@ -1197,7 +1198,7 @@ body:has(.axtc) {
 }
 
 #axtc-hipaa .axtc-dl dd {
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 15.5px;
   font-weight: 800;
   color: #0B254B;
@@ -1461,7 +1462,7 @@ body:has(.axtc) {
 .axtc-stat span {
   display: block;
   margin-top: 10px;
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
@@ -1607,7 +1608,7 @@ body:has(.axtc) {
 }
 
 #axtc-docs .axtc-doc p {
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 15px;
   line-height: 1.55;
   color: #4B5563;
@@ -1758,7 +1759,7 @@ body:has(.axtc) {
   border-radius: 9999px;
   background: linear-gradient(180deg, #5498DB 0%, #2578CA 55%, #1E64AA 100%);
   color: #fff;
-  font-family: var(--axtc-font);
+  font-family: var(--axtc-body);
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;

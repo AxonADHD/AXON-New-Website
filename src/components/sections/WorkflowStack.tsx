@@ -1,105 +1,13 @@
-"use client";
-
 import Image from "next/image";
 import { Building2, ClipboardCheck, Handshake, Link2, Share2, Stethoscope, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { StepsSection } from "@/content/pages/types";
+import { ArmOnView } from "@/components/ui/ArmOnView";
 import { Container } from "@/components/ui/Container";
-import { Phone, PhoneOff, User } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
-type Step = StepsSection["items"][number];
-
-const tints = [
-  { bg: "#EAF3FF", ring: "#CFE2FA", num: "#BCD6F6" },
-  { bg: "#F3EDFF", ring: "#E0D3FA", num: "#D3C2F6" },
-  { bg: "#EAF8F0", ring: "#CDEBDA", num: "#B9E2CB" },
-  { bg: "#EAF8FC", ring: "#CBECF4", num: "#B5E3EF" },
-  { bg: "#FFF0F5", ring: "#F8D9E4", num: "#F4C5D7" },
-  { bg: "#EDF3FF", ring: "#D2E0FA", num: "#C0D3F6" },
-] as const;
-
-/** Gradient mode (`deepBg`): one gradient per step (blue, purple, teal, peach, sky blue, green), dark text throughout. */
-const gradientThemes = [
-  "linear-gradient(135deg, #C5D9F2, #8FB5E2)", // blue
-  "linear-gradient(135deg, #D5C6F2, #B39AE0)", // purple
-  "linear-gradient(135deg, #B8E1D9, #83C8B9)", // teal
-  "linear-gradient(135deg, #F5D2BA, #E9AD8D)", // peach
-  "linear-gradient(135deg, #B8DDEE, #83BBD9)", // sky blue
-  "linear-gradient(135deg, #C8DDBD, #9DBE8C)", // green
-] as const;
-/** Step-number colour per card: a deep shade of that card's own hue, for strong contrast on its gradient. */
-const gradientNumbers = ["#1F4E8C", "#5233A0", "#16695C", "#A5441B", "#17658F", "#3A6529"] as const;
-const gradientLook = { label: "text-[#0F2F6B]", track: "tracking-[0.14em]", title: "text-[#0B1F4D]", text: "text-[#26384F]", shadow: "rgba(16,41,77,.28)" } as const;
-/** Gradient mode: the small icon beside each step number, chosen for what that step is about (partner, university details, magic link, screening, results shared, consultation). */
+/** The small icon beside each step number, chosen for what that step is about (partner, details, magic link, screening, results shared, consultation). */
 const stepIcons: LucideIcon[] = [Handshake, Building2, Link2, ClipboardCheck, Share2, Stethoscope];
-
-/** Look of a step that carries a portrait: white fading to blue from left to right, deep navy type. */
-const portraitLook = { bg: "linear-gradient(90deg, #FFFFFF 0%, #E6F0FE 28%, #BCD7FB 52%, #93BDFA 78%, #78A9F7 100%)", num: "#0B2F7A", title: "text-[#0B2A6B]", text: "text-[#1B3A6B]", shadow: "rgba(37,106,204,.4)" } as const;
-
-/** Bleed, corner, arc and overlay-card classes for a panel on the right (default) or the left of its card; written out in full so Tailwind sees every class. */
-const panelSide = (left: boolean) =>
-  left
-    ? {
-        wrap: "sm:-mt-7 sm:-ml-7 sm:-mb-7 sm:mr-0 lg:-mt-9 lg:-ml-9 lg:-mb-9",
-        clip: "sm:rounded-r-[0] sm:rounded-tr-[90px] sm:rounded-l-[38px] lg:rounded-l-[42px]",
-        arc: "right-0 translate-x-1/2",
-        calling: "left-[5%]",
-        pill: "right-3 sm:-right-[7%]",
-      }
-    : {
-        wrap: "sm:-mt-7 sm:-mr-7 sm:-mb-7 sm:ml-0 lg:-mt-9 lg:-mr-9 lg:-mb-9",
-        clip: "sm:rounded-l-[0] sm:rounded-tl-[90px] sm:rounded-r-[38px] lg:rounded-r-[42px]",
-        arc: "left-0 -translate-x-1/2",
-        calling: "right-[5%]",
-        pill: "left-3 sm:-left-[7%]",
-      };
-
-/** Right half of the portrait step: the photo (blended into a soft blurred copy of itself and cut by a curved edge), two faint arcs, the call card and the number pill. */
-function PortraitPanel({ image, left = false, framed = false }: { image: NonNullable<Step["image"]>; left?: boolean; framed?: boolean }) {
-  const side = framed ? { ...panelSide(left), wrap: "", arc: "hidden", clip: "", pill: "left-3" } : panelSide(left);
-  // The wrapper bleeds to the card's top, right and bottom edges (cancelling its padding). The photo fills it; the arcs and the number pill are
-  // drawn outside the photo's clip so they can overlap its left edge, as in the design.
-  return (
-    <div className={framed ? "absolute inset-0" : cn("relative -mx-1 h-[320px] sm:h-[380px] lg:h-[440px]", side.wrap)}>
-      <span aria-hidden className={cn("pointer-events-none absolute top-1/2 size-[112%] -translate-y-1/2 rounded-full border border-white/70 max-sm:hidden", side.arc)} />
-      <span aria-hidden className={cn("pointer-events-none absolute top-1/2 size-[92%] -translate-y-1/2 rounded-full border border-white/60 max-sm:hidden", side.arc)} />
-      <div className={cn("absolute inset-0 overflow-hidden rounded-[22px]", side.clip)}>
-        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 767px) 92vw, 760px" className="size-full object-cover object-[28%_35%]" />
-      </div>
-      {/* Framed below md (phones and small tablets, where the frame is narrow): a compact card (no number or hang-up button) so it clears the pill below. */}
-      <div className={cn("absolute top-[12%] w-[min(38%,270px)] rounded-[20px] bg-white px-4 py-5 text-center shadow-[0_20px_44px_-18px_rgba(10,40,110,.55)] max-sm:w-[46%]", framed && "max-md:top-[6%] max-md:rounded-[14px] max-md:px-2 max-md:py-2.5", side.calling)}>
-        <p className={cn("text-[13px] font-semibold text-[#6B7280]", framed && "max-md:text-[11px]")}>Calling......</p>
-        <span aria-hidden className={cn("mx-auto mt-2 grid size-14 place-items-center rounded-full bg-[linear-gradient(160deg,#4DB0F7,#1E6FD9)] text-white sm:size-16", framed && "max-md:mt-1.5 max-md:size-9")}>
-          <User className={cn("size-7 fill-white sm:size-8", framed && "max-md:size-5")} strokeWidth={1.5} />
-        </span>
-        <p className={cn("mt-2.5 text-[16px] leading-tight font-bold text-[#1F2937] sm:text-[19px]", framed && "max-md:mt-1.5 max-md:text-[12.5px]")}>Dr. Aaron Dodini</p>
-        <p className={cn("mt-0.5 text-[13px] text-[#8A8F98]", framed && "max-md:hidden")}>(703) 909-5101</p>
-        <span aria-hidden className={cn("mx-auto mt-3.5 grid size-11 place-items-center rounded-full bg-[#E5323B] text-white sm:size-12", framed && "max-md:hidden")}>
-          <PhoneOff className="size-5" strokeWidth={2} />
-        </span>
-      </div>
-      <div className={cn("absolute bottom-[9%] flex items-center gap-3.5 rounded-[18px] bg-white px-5 py-3.5 shadow-[0_18px_38px_-16px_rgba(10,40,110,.5)]", framed && "max-md:bottom-[6%] max-md:gap-2 max-md:rounded-[12px] max-md:px-2.5 max-md:py-2", side.pill)}>
-        <Phone aria-hidden className={cn("size-7 shrink-0 text-[#0F766E]", framed && "max-md:size-4")} strokeWidth={1.8} />
-        <div className="leading-tight">
-          <p className={cn("text-[13px] text-[#374151] sm:text-[14px]", framed && "max-md:text-[10.5px]")}>Dr. Aaron Dodini</p>
-          <p className={cn("mt-0.5 text-[16px] font-medium text-[#1F2937] sm:text-[20px]", framed && "max-md:text-[12.5px]")}>(703) 909-5101</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** A step whose picture is drawn in code: the drawing sits inside a frosted-glass frame inset in the card (not full bleed), as in the design. */
-function MockPanel({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("relative mx-auto aspect-[609/346] w-full lg:h-[368px] lg:w-auto lg:max-w-full", className)}>
-      <span aria-hidden className="absolute inset-0 rounded-[26px] border border-white/80 bg-white/40 shadow-[0_34px_70px_-34px_rgba(120,80,220,.4),inset_0_1px_0_rgba(255,255,255,.95)] backdrop-blur-md sm:rounded-[36px]" />
-      <div className="absolute inset-[1.2%] overflow-hidden rounded-[20px] sm:rounded-[28px]">{children}</div>
-    </div>
-  );
-}
 
 /**
  * The "Add New Provider Group" form, drawn in HTML/CSS instead of an image. It is laid out on the 609 × 346 canvas of the original picture: every
@@ -174,171 +82,118 @@ function FormMock() {
   );
 }
 
-/** Soft, faded version of a step's own gradient: white on the left melting into its two colours, like the first card. */
-const fadedBg = (gradient: string) => {
-  const [a, b] = gradient.match(/#[0-9A-Fa-f]{6}/g) ?? ["#DCEAFD", "#93BDFA"];
-  return `linear-gradient(90deg, #FFFFFF 0%, ${a} 42%, ${b} 100%)`;
-};
+/*
+ * The two connector curves, traced from the design reference (1440px frame; sizes are in its pixels). They are not mirror
+ * images: the one running right is a wide sweep, the one running back left is shorter and steeper.
+ * `left` / `width` are shares of the 1340px row, `top` is how far above the row's edge the line starts, and `head` places
+ * the arrowhead on the curve, rotated to its direction there.
+ */
+const CONNECTORS = {
+  right: { w: 319, h: 261, path: "M0 0C57.4 130.5 165.9 248 319 261", head: { x: 114.1, y: 165.8, angle: 43.5 }, box: "-top-[75px] left-[28.3%] w-[23.8%]" },
+  left: { w: 177, h: 204, path: "M177 0C138.1 75.5 74.3 163.2 0 204", head: { x: 105.3, y: 110.6, angle: 129 }, box: "-top-[90px] left-[47.7%] w-[13.2%]" },
+} as const;
 
-/** The drawn-picture step: pale blue melting through lavender into near-white, built from the purple and blue already used on these cards. */
-const mockBg = "linear-gradient(90deg, #E6EFFD 0%, #E3DCFB 30%, #D9CAF7 58%, #F4EEFD 100%)";
-
-const deepThemeFor = (i: number) => ({ ...gradientLook, bg: gradientThemes[i % gradientThemes.length], num: gradientNumbers[i % gradientNumbers.length] });
-
-/** Offset between the stuck edges of neighbouring cards. 0: every card lands exactly over the previous one, hiding it. */
-const STAGGER = 0;
-const SCALE_DOWN = 0.03;
-
-/** The screenshot exactly as supplied: no frame, border or backing, so nothing white is added around it. */
-function StepImage({ image, className }: { image: NonNullable<Step["image"]>; className?: string }) {
+/**
+ * Dashed curve from under the previous step's picture to the side of this one, with a hollow arrowhead partway along.
+ * `fromLeft`: the previous picture is on the left, so the curve runs down to the right; otherwise it runs back to the left.
+ * Desktop only, where the pictures sit on alternating sides. The text columns are pushed to the outer edges (below), so
+ * the line and arrowhead never cross a number or title.
+ */
+function Connector({ fromLeft, id }: { fromLeft: boolean; id: string }) {
+  const c = CONNECTORS[fromLeft ? "right" : "left"];
+  const at = `translate(${c.head.x} ${c.head.y}) rotate(${c.head.angle})`;
   return (
-    <div className={className}>
-      <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 767px) 92vw, (max-width: 1280px) 56vw, 760px" className="block h-auto w-full" />
-    </div>
+    <svg aria-hidden data-connector viewBox={`0 0 ${c.w} ${c.h}`} fill="none" stroke="#E1E5EF" className={cn("pointer-events-none absolute hidden h-auto overflow-visible lg:block", c.box)}>
+      {/* The dashes break around the arrowhead. */}
+      <mask id={id} maskUnits="userSpaceOnUse" x="-20" y="-20" width={c.w + 40} height={c.h + 40}>
+        <rect x="-20" y="-20" width={c.w + 40} height={c.h + 40} fill="#fff" />
+        <ellipse transform={at} rx="17" ry="11" fill="#000" />
+      </mask>
+      <path d={c.path} strokeWidth="2" strokeDasharray="8 8" mask={`url(#${id})`} />
+      {/* Hollow triangle (19 wide, 23.5 long) with the line's last dash just inside its back edge. */}
+      <g transform={at} strokeLinejoin="round" strokeLinecap="round">
+        <path d="M12 0-11.5-9.6V9.6Z" strokeWidth="2.75" />
+        <path d="M-11.5 0H-4.5" strokeWidth="2.5" />
+      </g>
+    </svg>
   );
 }
 
+/*
+ * Scroll entrance, per row (ArmOnView): once armed, the two halves wait off to their own sides, then glide in when the
+ * row scrolls into view. Without JavaScript, or with reduced motion, the row is never armed and simply shows in place.
+ * The transition exists only in the "in view" state, so arming a row never animates it away.
+ */
+const slideBase =
+  "group-data-[armed]/row:opacity-0 group-data-[inview]/row:opacity-100! group-data-[inview]/row:translate-x-0! group-data-[inview]/row:transition-[opacity,translate] group-data-[inview]/row:duration-[1100ms] group-data-[inview]/row:ease-[cubic-bezier(0.22,1,0.36,1)]";
+const slideFrom = {
+  left: cn(slideBase, "group-data-[armed]/row:-translate-x-10 lg:group-data-[armed]/row:-translate-x-24"),
+  right: cn(slideBase, "group-data-[armed]/row:translate-x-10 lg:group-data-[armed]/row:translate-x-24"),
+};
+
 /**
- * Pastel cards (one per workflow step) that stick near the top as you scroll; each next card rises over the previous one, which scales down
- * slightly and dims. Pure `position: sticky` for the stacking, plus a scroll-linked scale. From 768px up only: phones get
- * a normal vertical list. Needs no `overflow` on any ancestor.
+ * "How Our Referral Workflow Works": one row per step, with the picture and the text swapping sides from row to row on
+ * alternating pale and white bands. Each row has a large soft number with an icon, the title and the text, and dashed
+ * arrows lead from step to step. As a row scrolls into view, its picture and text slide in from their own sides. Below lg
+ * every row stacks (picture, then text).
  */
 export function WorkflowStack({ data }: { data: StepsSection }) {
-  const cards = useRef<Array<HTMLLIElement | null>>([]);
-  const inner = useRef<Array<HTMLDivElement | null>>([]);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const active = desktop.matches && !reduce.matches;
-      cards.current.forEach((li, i) => {
-        const el = inner.current[i];
-        const next = cards.current[i + 1];
-        if (!li || !el) return;
-        if (!active || !next) {
-          el.style.transform = "";
-          el.style.filter = "";
-          return;
-        }
-        // How far the next card has risen over this one: 0 while it is still below, 1 once it sits at its own stuck position.
-        const stuckTop = parseFloat(getComputedStyle(li).top) || 0;
-        const height = li.offsetHeight;
-        const gap = next.getBoundingClientRect().top - (stuckTop + STAGGER);
-        const progress = Math.min(1, Math.max(0, 1 - gap / height));
-        el.style.transform = `scale(${1 - SCALE_DOWN * progress})`;
-        el.style.filter = progress > 0 ? `brightness(${1 - 0.05 * progress})` : "";
-      });
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    desktop.addEventListener("change", onScroll);
-    reduce.addEventListener("change", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      desktop.removeEventListener("change", onScroll);
-      reduce.removeEventListener("change", onScroll);
-    };
-  }, []);
-
+  const titleId = `${data.id ?? "workflow"}-title`;
   return (
-    <section id={data.id} className={cn("scroll-mt-[var(--header-offset)] bg-white", data.compact ? "py-10 sm:py-12 lg:py-14" : "section-py")} aria-labelledby={`${data.id ?? "workflow"}-title`}>
+    <section id={data.id} className="scroll-mt-[var(--header-offset)] bg-white section-py pb-0!" aria-labelledby={titleId}>
       <Container>
-        <SectionHeading title={data.title} subtitle={data.subtitle} id={`${data.id ?? "workflow"}-title`} />
-        <ol className={cn("mt-8 sm:mt-10", data.compact && "sm:mt-8")}>
-          {data.items.map((step, i) => {
-            const t = tints[i % tints.length];
-            // Cards alternate image-right / image-left, starting with the first card's image on the right.
-            const flip = i % 2 === 1;
-            const n = String(i + 1).padStart(2, "0");
-            const base = deepThemeFor(i);
-            // The white end of the fade sits behind the text, so it flips with the image.
-            const mirror = (g: string) => (flip ? g.replace("90deg", "270deg") : g);
-            const dt = step.portrait ? { ...base, ...portraitLook, bg: mirror(portraitLook.bg) } : step.mock ? { ...base, bg: mockBg } : data.deepBg && data.compact ? { ...base, bg: mirror(fadedBg(base.bg)) } : base;
-            return (
-              <li
-                key={step.title}
-                ref={(el) => {
-                  cards.current[i] = el;
-                }}
-                className={cn("mb-6 last:mb-0 sm:sticky sm:mb-10", data.compact && "!mb-5 sm:!mb-7")}
-                style={{ top: `calc(var(--header-offset) + ${i * STAGGER}px)`, zIndex: i + 1 }}
-              >
-                <div
-                  ref={(el) => {
-                    inner.current[i] = el;
-                  }}
-                  className={cn(step.mock && "relative overflow-hidden", "origin-top rounded-[26px] border p-6 shadow-[0_30px_30px_-30px_rgba(16,41,77,.3)] will-change-transform sm:min-h-[460px] sm:rounded-[30px] sm:p-9 lg:min-h-[500px] lg:p-12", data.deepBg && "rounded-[30px] sm:rounded-[38px] lg:rounded-[42px]", data.compact && "!p-5 sm:!min-h-[380px] sm:!p-7 lg:!min-h-[440px] lg:!p-9")}
-                  style={
-                    data.deepBg
-                      ? ({ background: dt.bg, backgroundOrigin: "border-box", borderWidth: 0, borderColor: "transparent", boxShadow: `0 30px 50px -28px ${dt.shadow}` } as CSSProperties)
-                      : { backgroundColor: t.bg, borderColor: t.ring }
-                  }
-                >
-                  <div className={cn("grid h-full items-center gap-6 sm:gap-8 lg:gap-12", data.compact && "!gap-5 sm:!gap-6 lg:!gap-8", flip ? "sm:grid-cols-[1.2fr_0.8fr]" : "sm:grid-cols-[0.8fr_1.2fr]")}>
-                    <div className={cn(flip && "sm:order-2")}>
-                      <div className="flex items-end gap-4">
-                        <span aria-hidden className={cn("leading-[0.85] font-extrabold tracking-[-0.04em]", data.deepBg ? (data.compact ? "text-[56px] sm:text-[72px] lg:text-[84px]" : "text-[72px] sm:text-[96px] lg:text-[112px]") : "text-[64px] sm:text-[84px]")} style={{ color: data.deepBg ? dt.num : t.num }}>
-                          {n}
-                        </span>
-                        {data.deepBg ? (
-                          <>
-                            <span className="sr-only">Step {n}</span>
-                            <span aria-hidden className={cn("mb-1.5 grid size-11 shrink-0 place-items-center rounded-[14px] bg-[#EDE5FD] text-[#7C3AED] shadow-[0_6px_14px_-8px_rgba(124,58,237,.5)] sm:mb-2 sm:size-12", data.compact && "!size-9 !rounded-[12px] sm:!mb-1.5 sm:!size-10")}>
-                              {(() => {
-                                const Icon = stepIcons[i % stepIcons.length];
-                                return <Icon className={data.compact ? "size-4 sm:size-5" : "size-5 sm:size-6"} strokeWidth={1.9} />;
-                              })()}
-                            </span>
-                          </>
-                        ) : (
-                          <span className={cn("uppercase", data.deepBg ? cn("pb-2 text-[16px] font-semibold sm:text-[18px]", dt.label, dt.track) : "pb-1 text-[13px] font-bold tracking-[0.16em] text-primary")}>Step {n}</span>
-                        )}
-                      </div>
-                      <h3 className={cn("mt-5 text-[clamp(22px,2.2vw,32px)] leading-[1.2] font-bold tracking-[-0.01em]", data.deepBg ? cn(dt.title, "lg:text-[clamp(28px,2.4vw,38px)]") : "text-navy", data.compact && "!mt-3 !text-[clamp(20px,1.9vw,26px)] lg:!text-[clamp(23px,2vw,30px)]")}>{step.title}</h3>
-                      <p className={cn("type-body mt-3 text-pretty", data.deepBg ? dt.text : "text-body", data.compact && "mt-2 !text-[15px] !leading-[1.6] sm:!text-[16px]")}>{step.text}</p>
-                      {step.details?.map((d) => (
-                        <div key={d.title} className="mt-5 rounded-[14px] border border-white/80 bg-white/60 px-4 py-3.5">
-                          <p className="text-[15px] font-bold text-navy">{d.title}</p>
-                          <p className="mt-1 text-[14.5px] leading-relaxed text-body">{d.text}</p>
-                        </div>
-                      ))}
-                    </div>
-                    {step.portrait && (
-                      // Taller frame below lg (phones and tablets), so the call card and number pill both fit over the portrait.
-                      <MockPanel className="max-lg:aspect-[5/4]">
-                        <PortraitPanel image={step.portrait} left={flip} framed />
-                      </MockPanel>
-                    )}
-                    {step.mock === "form" && (
-                      <MockPanel>
+        <SectionHeading title={data.title} subtitle={data.subtitle} id={titleId} />
+      </Container>
+
+      <ol className="mt-8 overflow-x-clip sm:mt-10" data-no-fx>
+        {data.items.map((step, i) => {
+          // Rows alternate picture-left / picture-right, starting on the left.
+          const flip = i % 2 === 1;
+          const Icon = stepIcons[i % stepIcons.length];
+          return (
+            <li key={step.title} className={cn("relative", i % 2 === 0 ? "bg-[#F8FBFF]" : "bg-white")}>
+              <ArmOnView className="group/row relative mx-auto grid w-full max-w-[1340px] items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-24 lg:py-16">
+                {i > 0 && <Connector fromLeft={(i - 1) % 2 === 0} id={`${titleId}-gap-${i}`} />}
+
+                <div className={cn("relative z-10 mx-auto w-full max-w-[580px]", flip && "lg:order-2")}>
+                  <div className={slideFrom[flip ? "right" : "left"]}>
+                    {step.mock === "form" ? (
+                      <div className="relative aspect-[609/346] w-full">
                         <FormMock />
-                      </MockPanel>
+                      </div>
+                    ) : (
+                      step.image && <Image src={step.image.src} alt={step.image.alt} width={step.image.width} height={step.image.height} sizes="(max-width: 1023px) 92vw, 580px" className="mx-auto h-auto max-h-[440px] w-full object-contain" />
                     )}
-                    {!step.portrait && !step.mock && step.image && (step.framed || (data.deepBg && data.compact)) && (
-                      <MockPanel>
-                        <Image src={step.image.src} alt={step.image.alt} width={step.image.width} height={step.image.height} sizes="(max-width: 767px) 92vw, 700px" className="size-full object-cover object-center" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                      </MockPanel>
-                    )}
-                    
-                    {!step.portrait && !step.mock && step.image && !step.framed && !(data.deepBg && data.compact) && <StepImage image={step.image} className={cn(flip && "sm:order-1", data.compact && "mx-auto flex w-full max-w-[420px] justify-center [&_img]:max-h-[320px] [&_img]:w-auto [&_img]:max-w-full [&_img]:object-contain sm:h-[300px] sm:max-w-none sm:items-center sm:[&_img]:h-full sm:[&_img]:max-h-none sm:[&_img]:w-full lg:h-[360px]")} />}
                   </div>
                 </div>
-              </li>
-            );
-          })}
-        </ol>
-      </Container>
+
+                {/* Text hugs the outer edge of its column, leaving the middle free for the connector. */}
+                <div className={cn("mx-auto w-full max-w-[580px] lg:mx-0 lg:max-w-[440px]", flip ? "lg:order-1 lg:justify-self-start" : "lg:justify-self-end")}>
+                  <div className={cn(slideFrom[flip ? "left" : "right"], "group-data-[inview]/row:delay-150")}>
+                    <p aria-hidden className="flex items-center gap-1">
+                      <span className="font-display text-[64px] leading-none font-extrabold text-[#E7D9FB] lg:text-[80px]">{i + 1}</span>
+                      <span className="grid size-10 place-items-center rounded-[10px] bg-[#F3ECFD] text-[#8B5CF6]">
+                        <Icon className="size-5" strokeWidth={1.9} />
+                      </span>
+                    </p>
+                    <h3 className="type-h3 mt-3 text-balance text-navy">
+                      <span className="sr-only">Step {i + 1}: </span>
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-[16px] leading-[1.7] text-pretty text-body sm:text-[18px]">{step.text}</p>
+                    {step.details?.map((d) => (
+                      <div key={d.title} className="mt-5 rounded-[14px] border border-primary-100 bg-white/70 px-4 py-3.5">
+                        <p className="text-[15px] font-bold text-navy">{d.title}</p>
+                        <p className="mt-1 text-[14.5px] leading-relaxed text-body">{d.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </ArmOnView>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

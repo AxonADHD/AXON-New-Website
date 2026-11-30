@@ -7,7 +7,7 @@ import { links } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { h2, wrap } from "./AccommodationSections";
 import { PathCard } from "./AdhdCareSections";
-import { AssessmentPath } from "./AssessmentPath";
+import { AssessmentSteps } from "./AssessmentSteps";
 import { GradientCtaBanner } from "./GradientCtaBanner";
 import { earlyAccents } from "./PageSections";
 import { TealBanner } from "./TealBanner";
@@ -182,7 +182,7 @@ export function AssessmentLearn({ data }: { data: SplitSection }) {
 /* ------------------------------------------------ Mid-page CTA (blue banner) */
 
 export function AssessmentBannerCta({ data }: { data: CtaSection }) {
-  return <GradientCtaBanner data={data} accent="Official Diagnosis?" titleId="official-title" plain />;
+  return <GradientCtaBanner data={data} accent="Official Diagnosis?" titleId="official-title" plain wide />;
 }
 
 /* ------------------------------------------------ Understanding ADHD with Confidence */
@@ -274,25 +274,21 @@ export function AssessmentOpensDoors({ data }: { data: FeaturesSection }) {
   );
 }
 
-/* ------------------------------------------------ Step-by-step assessment (alternating rows) */
+/* ------------------------------------------------ Step-by-step assessment (vertical timeline) */
 
 export function AssessmentProcess({ data }: { data: StepsSection }) {
   return (
     <section className="bg-[linear-gradient(140deg,#dfeaf4_13.61%,hsla(0,0%,100%,0.2)_45.13%)] section-py" aria-labelledby="process-title">
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        {/* Steps on a winding path with the selected step's card beside it; the section pins while scrolling walks through them. */}
-        <AssessmentPath
-          items={data.items}
-          heading={
-            <Reveal className="mx-auto max-w-[900px] text-center">
-              <h2 id="process-title" className={h2}>
-                {data.title.replace(/ADHD Assessment in Arlington, VA$/, "")}
-                <span className="text-[#2578CA]">ADHD Assessment in Arlington, VA</span>
-              </h2>
-              {data.subtitle && <p className={cn("text-[16px] leading-[1.7] sm:text-[20px] text-pretty", "mt-5")}>{data.subtitle}</p>}
-            </Reveal>
-          }
-        />
+      <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-10">
+        <Reveal className="mx-auto max-w-[900px] text-center">
+          <h2 id="process-title" className={h2}>
+            {data.title.replace(/ADHD Assessment in Arlington, VA$/, "")}
+            <span className="text-[#2578CA]">ADHD Assessment in Arlington, VA</span>
+          </h2>
+          {data.subtitle && <p className={cn("text-[16px] leading-[1.7] sm:text-[20px] text-pretty", "mt-5")}>{data.subtitle}</p>}
+        </Reveal>
+        {/* Vertical timeline: picture beside number, title and text for each step. */}
+        <AssessmentSteps items={data.items} />
       </div>
     </section>
   );

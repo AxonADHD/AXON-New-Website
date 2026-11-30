@@ -27,7 +27,7 @@ export const comprehensiveAssessmentPage: PageContent = {
       videoFrame: false,
       videoAspect: "16 / 9.6",
       videoDevice: "desktop",
-      breakAfter: "Comprehensive ADHD Assessment &",
+      breakAfter: ["Comprehensive ADHD", "Assessment & Evaluation"],
       alignTop: true,
       ctaStyle: "homepage",
       homeType: true,

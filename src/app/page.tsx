@@ -10,12 +10,12 @@ import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { PricingCards } from "@/components/sections/PricingCards";
 import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { SymptomChecklist } from "@/components/sections/SymptomChecklist";
-import { TestimonialArc } from "@/components/sections/TestimonialArc";
+import { HomeTestimonials } from "@/components/sections/HomeTestimonials";
 import { WeSeeYou } from "@/components/sections/WeSeeYou";
 import { WhyAxon } from "@/components/sections/WhyAxon";
 import { homeFaqs } from "@/content/faqs";
-import { faqSection, testimonialsSection } from "@/content/home";
-import { googleRating, reviews } from "@/content/trust";
+import { faqSection } from "@/content/home";
+import { reviews } from "@/content/trust";
 import { pageMetadata } from "@/lib/seo";
 import { SeoJsonLd } from "@/components/ui/SeoJsonLd";
 
@@ -31,7 +31,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <LogoMarquee />
+      <LogoMarquee tall />
       <SymptomChecklist />
       <ServicesOverview />
       <JourneyToClarity />
@@ -40,7 +40,7 @@ export default function HomePage() {
       <WeSeeYou />
       <WhyAxon />
       <CareYouCanTrust />
-      <TestimonialArc {...testimonialsSection} reviews={reviews} rating={googleRating} />
+      <HomeTestimonials reviews={reviews} />
       <LatestBlogs />
       <FinalCTA />
       {/* Background matches the Latest Blogs section. */}

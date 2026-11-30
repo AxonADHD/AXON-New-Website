@@ -341,7 +341,7 @@ const whyBanner: CtaSection = {
   primary: { label: ctaLabel, href: checkout },
 };
 
-/** Same banner as the ADHD Care page's "Haven't Started Yet?" (blue gradient, doodle pattern, logos, darker wash behind the copy) with the add-on card on the right. */
+/** Same banner as the ADHD Care page's "Haven't Started Yet?" (shared blue banner background) with the add-on card on the right. */
 export function AccommodationFeatureBanner() {
   return (
     <GradientCtaBanner
@@ -349,7 +349,6 @@ export function AccommodationFeatureBanner() {
       accent="Accommodation Support?"
       titleId="why-title"
       plain
-      scrim
       aside={
         <div className="rounded-[24px] border border-white/25 bg-[#123F83]/55 p-8 backdrop-blur-md sm:p-10">
           <p className="text-[20px] leading-[1.7] text-white/92">Prepared by the psychologist who completed your Comprehensive ADHD Evaluation.</p>

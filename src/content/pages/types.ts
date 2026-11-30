@@ -34,7 +34,7 @@ export type PageHero = {
   /** photo variant: show the video on the screen of a drawn desktop monitor (bezel, chin, stand and base). */
   videoDevice?: "desktop";
   /** photo variant: set the heading in exactly two lines, breaking after this text (a substring of `title`). The type size is fitted so line 1 never wraps. */
-  breakAfter?: string;
+  breakAfter?: string[];
   /** photo variant, desktop: align the top of the heading with the top of the video instead of centring the copy beside it. */
   alignTop?: boolean;
   /** photo variant, with `trust`: `homepage` = the homepage hero's Google Reviews + adults helped row (dark text for this light hero). */

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -9,8 +10,10 @@ import { ScrollEffects } from "@/components/ui/ScrollEffects";
 import { site } from "@/content/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
-// Manrope is the only family (headings, body, nav, buttons, footer) — variable font includes all weights (200-800).
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+// Two families: Manrope for headings and display figures, Roboto for all other text (body, nav, buttons, forms, footer). Both are variable fonts.
+// Manrope is served from the project (src/fonts, SIL Open Font License): a failed Google Fonts download can't swap headings to the Arial fallback.
+const manrope = localFont({ src: "../fonts/manrope-latin-variable.woff2", weight: "200 800", variable: "--font-manrope", display: "swap" });
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-roboto", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -34,7 +37,7 @@ export const viewport: Viewport = { themeColor: "#2578CA", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={manrope.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${roboto.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#content"

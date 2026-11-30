@@ -55,7 +55,7 @@ const styles: Record<
         "flex w-full items-center gap-4 rounded-[10px] px-4 py-[18px] text-left transition-colors duration-200 sm:px-5",
         open ? "pb-2.5 text-[#111827]" : "text-[#111827] hover:text-primary",
       ),
-    title: "min-w-0 flex-1 font-sans text-[15px] leading-snug font-semibold sm:text-[16px]",
+    title: "min-w-0 flex-1 font-display text-[15px] leading-snug font-semibold sm:text-[16px]",
     // Same text styling as the Privacy Policy body: site font, grey copy, blue list markers and links.
     body: cn(
       "mx-4 mb-5 border-l-2 border-primary pl-3.5 font-sans text-[14px] leading-[1.75] break-words text-[#4B5563] sm:mx-5 sm:pl-4 sm:text-[15px]",

@@ -29,7 +29,7 @@
   --alp-soft-line:#E3EBF5;
   --alp-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D7C66' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   --alp-h:var(--font-manrope),'Manrope','Raleway',Arial,sans-serif;
-  --alp-b:var(--font-manrope),'Manrope','Raleway',Arial,sans-serif;
+  --alp-b:var(--font-roboto),'Roboto',Arial,sans-serif;
   font-family:var(--alp-b);
   font-size:16px;
   line-height:1.5;
@@ -1528,7 +1528,7 @@
    --------------------------------------------------------------------- */
 .alp{
   --alp-h:var(--font-manrope),'Manrope','Raleway',Arial,sans-serif;
-  --alp-b:var(--font-manrope),'Manrope','Raleway',Arial,sans-serif;
+  --alp-b:var(--font-roboto),'Roboto',Arial,sans-serif;
   font-family:var(--alp-b);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -1980,7 +1980,7 @@
    AXON brand colours are kept. Placed last + extra-specific so it wins
    over every earlier size rule and media query.
    ===================================================================== */
-.alp{font-family:var(--font-manrope),'Manrope','Raleway',Arial,sans-serif;font-size:calc(13.2px + .25vw);line-height:1.7}
+.alp{font-family:var(--alp-b);font-size:calc(13.2px + .25vw);line-height:1.7}
 .alp.alp.alp.alp .alp-dhero__h1,
 .alp.alp.alp.alp .alp-h1{font-size:clamp(32px,calc(22px + 2.6vw),68px);font-weight:700;line-height:1.15;letter-spacing:-1px}
 .alp.alp.alp.alp .alp-h2,
