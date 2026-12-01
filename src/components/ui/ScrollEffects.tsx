@@ -9,6 +9,8 @@ import { useEffect } from "react";
  *  1. Entrance reveals: every `.reveal` block (the site's existing Reveal wrapper) and every section heading outside one eases up and fades in
  *     once, when it scrolls into view. Blocks that enter together (a row of cards, a list) are staggered. A long ease-out curve gives the
  *     smooth, soft landing.
+ *      The text that goes with a heading (eyebrow, subtitle, body copy, lists) gets exactly the same entrance: same movement, duration
+ *      and easing, starting just after its heading when both come into view together.
  *  1b. Cards that share a row enter from their own side (left card from the left, right card from the right, the middle ones rise); a single
  *     card or a stacked mobile column just rises. Photographs below the fold fade and settle (scale 1.06 → 1) as they scroll in.
  *  2. Gentle parallax: large in-flow photographs drift a few pixels against the scroll.
@@ -21,6 +23,29 @@ const MAX_STAGGER = 6;
 const PARALLAX_PX = 16;
 
 const REVEAL_SELECTOR = ".reveal, main section h2, [data-fx-item]";
+/** Elements that count as a heading's text when they sit beside it. */
+const TEXT_SELECTOR = "p, span, a, small, blockquote, ul, ol";
+/** Left alone even then: parts that run their own animation or layout, or that already reveal themselves. */
+const TEXT_SKIP = "[data-no-fx], .reveal, .marquee, .myth-diagram, .qb-stage, .sr-only, [aria-hidden='true'], [aria-roledescription='carousel']";
+
+/** The text siblings just before a heading (eyebrow) and after it, up to the next heading. */
+function headingText(h2: Element) {
+  const found: HTMLElement[] = [];
+  const take = (el: Element) => {
+    if (!(el instanceof HTMLElement) || !el.matches(TEXT_SELECTOR)) return;
+    if (el.closest(TEXT_SKIP) || el.querySelector(".reveal, [data-fx-item], [data-no-fx], h2, h3, h4")) return;
+    const cs = getComputedStyle(el);
+    // Positioned or already-animated elements are decoration or have their own motion.
+    if (cs.position === "absolute" || cs.position === "fixed" || cs.position === "sticky" || cs.animationName !== "none") return;
+    found.push(el);
+  };
+  for (let el = h2.previousElementSibling; el?.matches("p, span, small"); el = el.previousElementSibling) take(el);
+  // A heading wrapped on its own (e.g. with an icon) has its text next to the wrapper instead.
+  let next = h2.nextElementSibling ?? h2.parentElement?.nextElementSibling ?? null;
+  for (; next && !next.matches("h1, h2, h3, h4"); next = next.nextElementSibling) take(next);
+  return found;
+}
+
 const PARALLAX_SKIP = "[data-no-fx], .marquee, ol, [aria-roledescription='carousel'], .myth-diagram, .qb-stage, [data-no-parallax], header, footer, nav";
 
 export function ScrollEffects() {
@@ -66,7 +91,8 @@ export function ScrollEffects() {
     );
 
     /* ---------- Directional cards + image reveals ---------- */
-    const isCard = (el: HTMLElement, r: DOMRect) => el.tagName !== "H2" && r.width >= 180 && r.width <= 640 && r.height >= 100;
+    // A heading's text never counts as a card: like the heading, it only rises (no sideways entrance).
+    const isCard = (el: HTMLElement, r: DOMRect) => el.tagName !== "H2" && !el.dataset.fxText && r.width >= 180 && r.width <= 640 && r.height >= 100;
     const markDirections = (items: HTMLElement[]) => {
       if (window.innerWidth < 640) return; // stacked column: every card simply rises
       const rows = new Map<number, HTMLElement[]>();
@@ -119,8 +145,18 @@ export function ScrollEffects() {
 
     const prepare = (root: ParentNode) => {
       const fresh: HTMLElement[] = [];
-      root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((el) => {
+      const targets = new Set(root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR));
+      root.querySelectorAll("main section h2").forEach((h2) => {
+        // A heading inside a Reveal or a self-animated section brings its text along already.
+        if (h2.closest(".reveal, [data-no-fx]")) return;
+        headingText(h2).forEach((el) => {
+          if (!el.dataset.fx) el.dataset.fxText = "true";
+          targets.add(el);
+        });
+      });
+      targets.forEach((el) => {
         if (el.dataset.fx) return;
+        if (el.parentElement?.closest("[data-fx='hidden']")) return; // rides with a block that is still waiting
         if (el.closest("[data-no-fx]")) return; // sections that run their own entrance (e.g. the journey heading)
         // An h2 inside a Reveal (or any block already revealing) rides with its parent.
         if (el.tagName === "H2" && el.closest(".reveal")) return;
