@@ -24,7 +24,7 @@ export const symptoms = {
       title: "I start tasks but don’t finish",
       icon: "todo",
       tone: "green",
-      image: signImage("task-initiation-2", "Woman in a green sweater resting her chin on her hand, lost in thought", 1536, 1024),
+      image: { ...signImage("task-initiation-3", "Woman with curly hair in a green sweater, one finger on her cheek, deep in thought", 1553, 1013), position: "90% 20%" },
     },
     {
       title: "My mind feels constantly busy",

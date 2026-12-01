@@ -19,11 +19,11 @@ type Props = {
 };
 
 /** A review that fits the card is shown this long. A longer one waits `READ_START`, scrolls to its end, then waits `READ_END`. */
-const INTERVAL = 6000;
-const READ_START = 3000;
-const READ_END = 3000;
-/** Auto-scroll speed of a long review, px per second (about one line every two seconds). */
-const SCROLL_SPEED = 18;
+const INTERVAL = 4000;
+const READ_START = 1500;
+const READ_END = 2000;
+/** Auto-scroll speed of a long review, px per second (about one line every 1.1 seconds). */
+const SCROLL_SPEED = 32;
 const ARC = "#256ACC";
 const STAR = "#F6B300";
 /** Arc spans ±SWEEP degrees; reviewers sit STEP degrees apart on it. The circle's centre is at x = 0. */
@@ -49,7 +49,7 @@ function Avatar({ review, size, active }: { review: Review; size: number; active
     <span
       style={{ width: size, height: size, borderColor: ARC }}
       className={cn(
-        "relative block shrink-0 overflow-hidden rounded-full border-[3px] bg-white p-[2px] transition-[width,height] duration-500 ease-out",
+        "relative block shrink-0 overflow-hidden rounded-full border-[3px] bg-white p-[2px] transition-[width,height] duration-[350ms] ease-[cubic-bezier(.22,1,.36,1)]",
         active ? "shadow-[0_10px_24px_-8px_rgba(37,106,204,.55)]" : "shadow-[0_6px_14px_-6px_rgba(37,106,204,.4)]",
       )}
     >
@@ -116,7 +116,8 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
   // Pausing (hover or keyboard focus) keeps the reading position; scrolling by hand is picked up from where you leave it.
   useEffect(() => {
     const el = quote.current;
-    if (!el || paused || reduced || !onScreen) return;
+    const text = el?.firstElementChild as HTMLElement | null | undefined;
+    if (!el || !text || paused || reduced || !onScreen) return;
     let frame = 0;
     let last = 0;
     let pos = el.scrollTop;
@@ -138,8 +139,10 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
       } else {
         held = 0;
         pos = Math.min(end, pos + (SCROLL_SPEED * dt) / 1000);
-        el.scrollTop = pos;
+        el.scrollTop = Math.floor(pos);
         written = el.scrollTop;
+        // `scrollTop` snaps to whole pixels, which looks steppy at reading speed; the transform carries the fraction.
+        text.style.transform = `translate3d(0, ${written - pos}px, 0)`;
       }
       frame = requestAnimationFrame(step);
     };
@@ -249,18 +252,17 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
                   disabled={!visible}
                   onClick={() => setActive(i)}
                   style={{
-                    left: x - arcStart.x - size / 2,
-                    top: y,
+                    // Position through `transform` (not left/top) so the browser can animate it without re-laying out.
+                    transform: `translate3d(${x - arcStart.x - size / 2}px, calc(${y}px - 50%), 0)`,
                     opacity: visible ? 1 : 0,
-                    transform: "translateY(-50%)",
                   }}
-                  className="absolute flex max-w-[calc(100%-1rem)] items-center gap-3 text-left transition-[left,top,opacity] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:gap-4"
+                  className="absolute top-0 left-0 flex max-w-[calc(100%-1rem)] items-center gap-3 text-left transition-[transform,opacity] duration-[350ms] ease-[cubic-bezier(.22,1,.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:gap-4"
                 >
                   <Avatar review={review} size={size} active={isActive} />
                   <span className="min-w-0">
                     <span
                       className={cn(
-                        "block truncate leading-tight font-medium text-navy transition-[font-size] duration-500",
+                        "block truncate leading-tight font-medium text-navy transition-[font-size] duration-[350ms]",
                         isActive ? "text-[18px] sm:text-[22px]" : "text-[15px] sm:text-[18px]",
                       )}
                     >
@@ -294,7 +296,7 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
             <blockquote
               ref={quote}
               key={active}
-              className="mt-3 max-h-[300px] animate-[fadeIn_.5s_ease-out] overflow-y-auto pr-2 pl-0 [scrollbar-width:thin] sm:pl-4"
+              className="mt-3 max-h-[300px] animate-[fadeIn_.35s_cubic-bezier(.22,1,.36,1)] overflow-y-auto pr-2 pl-0 [scrollbar-width:thin] sm:pl-4"
             >
               <p className="text-[20px] leading-[1.7] text-white/90 italic">{current.text}</p>
             </blockquote>
