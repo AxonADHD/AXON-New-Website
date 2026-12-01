@@ -33,7 +33,7 @@ const ctaButton =
  * Video behaviour: every card shows its thumbnail until someone interacts; nothing autoplays or loops.
  * - Hovering a video panel with a mouse plays that video with sound; leaving pauses it, rewinds it and shows the thumbnail again.
  * - "See Video" opens the complete video (YouTube, with full playback controls) in a full-screen popup; the card's own
- *   clip is only a ~5s preview. Closing the popup stops the video.
+ *   clip is a short preview. Closing the popup stops the video.
  * - Browsers block sound until the visitor has clicked, tapped or pressed a key on the page. A hover before that plays muted,
  *   and sound switches on at that first interaction.
  */

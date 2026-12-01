@@ -6,12 +6,13 @@ import { ctas, site } from "@/content/site";
 import { trustBar } from "@/content/trust";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { HeroCaption } from "@/components/sections/HeroCaption";
 
 // Condensed face for the Psychology Today wordmark only; next/font preloads it just where this hero renders.
 const condensed = Oswald({ subsets: ["latin"], weight: "600", display: "swap" });
 
 /**
- * Full-bleed hero: muted looping video on ≥768px (poster image on mobile) under a deep navy wash that is solid behind
+ * Full-bleed hero: muted looping video at every width (poster image while loading or with reduced motion) under a deep navy wash that is solid behind
  * the copy on the left and fades out before the person; white copy, light-blue accent line, two pill CTAs, trust row.
  */
 export function Hero() {
@@ -20,10 +21,10 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate -mt-[var(--header-height)] flex min-h-[600px] items-center overflow-hidden section-hero-py text-white sm:min-h-[660px] lg:min-h-[calc(100svh-41px)]"
     >
-      {/* Media anchored right of centre so the person stays in frame as the viewport narrows. */}
-      <Image src={hero.poster.src} alt="" fill priority sizes="100vw" className="-z-30 object-cover object-[68%_center]" />
+      {/* Media anchored right of centre so the person stays in frame; further right below lg, where more of the sides is cropped. */}
+      <Image src={hero.poster.src} alt="" fill priority sizes="100vw" className="-z-30 object-cover object-[90%_center] lg:object-[68%_center]" />
       <video
-        className="absolute inset-0 -z-20 hidden h-full w-full object-cover object-[68%_center] motion-reduce:hidden sm:block"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[90%_center] lg:object-[68%_center] motion-reduce:hidden"
         autoPlay
         muted
         loop
@@ -32,7 +33,7 @@ export function Hero() {
         poster={hero.poster.src}
         aria-hidden
       >
-        <source src={hero.video} type="video/webm" />
+        <source src={hero.video} type="video/mp4" />
       </video>
       {/* Navy wash: even over the whole frame on mobile (copy overlays the person), a left-to-right fade from sm. */}
       <div
@@ -117,14 +118,14 @@ export function Hero() {
             <li aria-hidden className="hidden h-16 w-px bg-white/30 sm:block" />
             <li>
               {/* "Verified by Psychology Today" drawn for the dark hero: open white ring, green check breaking out of it. */}
-              <a href={site.psychologyTodayUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition-opacity hover:opacity-85">
-                <svg aria-hidden viewBox="0 0 64 64" fill="none" className="size-14 shrink-0 lg:size-16">
+              <a href={site.psychologyTodayUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 transition-opacity hover:opacity-85">
+                <svg aria-hidden viewBox="0 0 64 64" fill="none" className="size-12 shrink-0 lg:size-[54px]">
                   <path d="M50.5 21.5A23 23 0 1 1 41 12.6" stroke="#E8E8E8" strokeWidth="3.5" strokeLinecap="round" />
                   <path d="M17 34l10 10 25-29" stroke="#30C810" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <span className="flex flex-col leading-none">
-                  <span className="text-[13px] font-bold tracking-[0.08em] text-[#E8E8E8] lg:text-[15px]">VERIFIED BY</span>
-                  <span className={cn(condensed.className, "mt-1 text-[28px] font-semibold tracking-[-0.01em] text-[#44A0E8] lg:text-[32px]")}>Psychology Today</span>
+                  <span className="text-[12px] font-bold tracking-[0.08em] text-[#E8E8E8] lg:text-[13px]">VERIFIED BY</span>
+                  <span className={cn(condensed.className, "mt-1 text-[24px] font-semibold tracking-[-0.01em] text-[#44A0E8] lg:text-[27px]")}>Psychology Today</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </span>
               </a>
@@ -132,6 +133,8 @@ export function Hero() {
           </ul>
         </div>
       </div>
+
+      <HeroCaption />
     </section>
   );
 }

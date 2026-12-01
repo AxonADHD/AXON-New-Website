@@ -8,8 +8,9 @@ export const hero = {
   /** Each entry is its own line from sm up. */
   subtitleLines: ["You’re exhausted, but you’re not broken.", "We can prove it."],
   trust: { label: "Google Reviews", rating: "4.9", reviews: "(100+ reviews)" },
-  video: "/videos/home-hero-background.webm",
-  poster: { src: "/images/hero/home-hero-video-poster.webp", alt: "", width: 1710, height: 926 },
+  video: "/videos/axon_adhd_hero_section_video.mp4",
+  /** First frame of `video`: shown while it loads and to visitors who prefer reduced motion. */
+  poster: { src: "/images/hero/home-hero-video-poster-v2.webp", alt: "", width: 1920, height: 1080 },
 };
 
 const signImage = (name: string, alt: string, width = 1672, height = 941) => ({ src: `/images/homepage/adhd-signs/home-adhd-signs-${name}.webp`, alt, width, height });
@@ -73,9 +74,9 @@ export const services = {
       text: "A quick online screener to help identify if your symptoms may be ADHD-related.",
       href: "/adult-adhd-assessment/",
       icon: "screening",
-      video: "/videos/home-support-behavioral-health-screening.mp4",
+      video: "/videos/home-support-behavioral-health-screening-intro.mp4",
       thumbnail: "/images/homepage/how-we-support-you/home-support-behavioral-health-screening-student.webp",
-      /** Full-length YouTube video opened by "See Video" (the `video` file above is only a ~5s hover preview). */
+      /** Full-length YouTube video opened by "See Video" (the `video` file above is only the hover clip). */
       fullVideo: { id: "esUAxx-UXCM", title: "Could You Have Undiagnosed ADHD?" },
       tone: "blue",
     },
@@ -85,7 +86,7 @@ export const services = {
       text: "A clinical evaluation with certified professionals for clear diagnosis and tailored treatment.",
       href: "/adult-adhd-assessment/",
       icon: "assessment",
-      video: "/videos/home-support-comprehensive-assessment.mp4",
+      video: "/videos/home-support-comprehensive-assessment-intro.mp4",
       thumbnail: "/images/homepage/how-we-support-you/home-support-comprehensive-assessment.webp",
       fullVideo: { id: "DY1l9JxNwms", title: "AXON ADHD Comprehensive Assessment Video" },
       tone: "teal",
