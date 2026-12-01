@@ -10,14 +10,15 @@ import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { PricingCards } from "@/components/sections/PricingCards";
 import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { SymptomChecklist } from "@/components/sections/SymptomChecklist";
-import { HomeTestimonials } from "@/components/sections/HomeTestimonials";
+import { TestimonialArc } from "@/components/sections/TestimonialArc";
 import { WeSeeYou } from "@/components/sections/WeSeeYou";
 import { WhyAxon } from "@/components/sections/WhyAxon";
 import { homeFaqs } from "@/content/faqs";
-import { faqSection } from "@/content/home";
-import { reviews } from "@/content/trust";
+import { faqSection, testimonialsSection } from "@/content/home";
+import { googleRating, reviews } from "@/content/trust";
 import { pageMetadata } from "@/lib/seo";
 import { SeoJsonLd } from "@/components/ui/SeoJsonLd";
+import "./home-typography.css";
 
 export const metadata = pageMetadata({
   title: "Online ADHD Testing for Adults | Diagnosis in Days | AXON",
@@ -29,7 +30,8 @@ export const metadata = pageMetadata({
 
 export default function HomePage() {
   return (
-    <>
+    // `home-type`: the type scale shared with the Online ADHD Evaluation page (home-typography.css).
+    <div className="home-type">
       <Hero />
       <LogoMarquee tall />
       <SymptomChecklist />
@@ -40,7 +42,7 @@ export default function HomePage() {
       <WeSeeYou />
       <WhyAxon />
       <CareYouCanTrust />
-      <HomeTestimonials reviews={reviews} />
+      <TestimonialArc {...testimonialsSection} reviews={reviews} rating={googleRating} />
       <LatestBlogs />
       <FinalCTA />
       {/* Background matches the Latest Blogs section. */}
@@ -56,6 +58,6 @@ export default function HomePage() {
       />
       <CoverageContact />
       <SeoJsonLd path="/" />
-    </>
+    </div>
   );
 }

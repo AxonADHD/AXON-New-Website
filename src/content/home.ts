@@ -268,9 +268,9 @@ export const careYouCanTrust = {
 } as const;
 
 export const testimonialsSection = {
-  eyebrow: "Real People. Real Relief",
-  title: "What Our Patients Say",
-  subtitle: "Thousands of individuals trust AXON for accurate ADHD assessment and care.",
+  title: "Real People.",
+  titleAccent: "Real Relief.",
+  subtitle: "Real stories. Real diagnoses. Real clarity.",
 };
 
 export const latestBlogs = {

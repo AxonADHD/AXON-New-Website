@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Quote, Star } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 import { ReviewDate, type Review } from "./Testimonials";
@@ -18,7 +18,12 @@ type Props = {
   rating: Rating;
 };
 
+/** A review that fits the card is shown this long. A longer one waits `READ_START`, scrolls to its end, then waits `READ_END`. */
 const INTERVAL = 6000;
+const READ_START = 3000;
+const READ_END = 3000;
+/** Auto-scroll speed of a long review, px per second (about one line every two seconds). */
+const SCROLL_SPEED = 18;
 const ARC = "#256ACC";
 const STAR = "#F6B300";
 /** Arc spans ±SWEEP degrees; reviewers sit STEP degrees apart on it. The circle's centre is at x = 0. */
@@ -95,13 +100,52 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
     return () => [motion, small].forEach((q) => q.removeEventListener("change", sync));
   }, []);
 
+  /** The auto-play only runs while the reviews are on screen, so a long review starts from the top when it is first seen. */
+  const [onScreen, setOnScreen] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const quote = useRef<HTMLQuoteElement>(null);
+
   useEffect(() => {
-    if (paused || reduced) return;
-    const id = window.setInterval(() => {
-      if (!document.hidden) setActive((a) => mod(a + 1, n));
-    }, INTERVAL);
-    return () => window.clearInterval(id);
-  }, [paused, reduced, n]);
+    if (!stage.current) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.35 });
+    io.observe(stage.current);
+    return () => io.disconnect();
+  }, []);
+
+  // Auto-play: scroll the current review to its end (if it is longer than the card), then move to the next reviewer.
+  // Pausing (hover or keyboard focus) keeps the reading position; scrolling by hand is picked up from where you leave it.
+  useEffect(() => {
+    const el = quote.current;
+    if (!el || paused || reduced || !onScreen) return;
+    let frame = 0;
+    let last = 0;
+    let pos = el.scrollTop;
+    let written = el.scrollTop;
+    let held = 0; // time spent waiting at the top or the end, ms
+    const step = (now: number) => {
+      const dt = last ? Math.min(now - last, 100) : 0;
+      last = now;
+      const end = el.scrollHeight - el.clientHeight;
+      if (Math.abs(el.scrollTop - written) > 2) pos = el.scrollTop;
+      if (end <= 2) {
+        held += dt;
+        if (held >= INTERVAL) return setActive((a) => mod(a + 1, n));
+      } else if (pos >= end - 0.5) {
+        held += dt;
+        if (held >= READ_END) return setActive((a) => mod(a + 1, n));
+      } else if (pos === 0 && held < READ_START) {
+        held += dt;
+      } else {
+        held = 0;
+        pos = Math.min(end, pos + (SCROLL_SPEED * dt) / 1000);
+        el.scrollTop = pos;
+        written = el.scrollTop;
+      }
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [active, paused, reduced, onScreen, n]);
 
   const current = reviews[active];
   const g = compact ? GEO.compact : GEO.full;
@@ -148,6 +192,7 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
         </div>
 
         <div
+          ref={stage}
           className="mt-10 grid items-center gap-8 lg:mt-12 lg:grid-cols-[minmax(0,430px)_minmax(0,1fr)] lg:gap-x-8 xl:gap-x-10"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -247,6 +292,7 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
           >
             <Quote aria-hidden className="size-9 fill-current sm:size-11" style={{ color: "#8482B8" }} />
             <blockquote
+              ref={quote}
               key={active}
               className="mt-3 max-h-[300px] animate-[fadeIn_.5s_ease-out] overflow-y-auto pr-2 pl-0 [scrollbar-width:thin] sm:pl-4"
             >
