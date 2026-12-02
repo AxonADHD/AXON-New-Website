@@ -47,6 +47,10 @@ const nextConfig: NextConfig = {
       { source: "/adult-adhd-assessment", destination: "/comprehensive-adhd-assessment/", permanent: true },
       { source: "/adhd-accommodations-documentation", destination: "/accommodation-documentation-advocacy/", permanent: true },
       { source: "/adhd-referral-for-primary-care", destination: "/referral-adhd-partners/", permanent: true },
+      // Case-study addresses the live site 301-redirects to the case studies' real URLs (kept so old links and search results still land).
+      { source: "/case-study/diagnosed-in-days-after-20-years-of-waiting", destination: "/case-study/undiagnosed-adult-adhd-diagnosis/", statusCode: 301 },
+      { source: "/case-study/from-army-mechanic-to-entrepreneur-a-veterans-undiagnosed-adhd-story", destination: "/case-study/veteran-adhd-army-mechanic-entrepreneur/", statusCode: 301 },
+      { source: "/case-study/army-mechanic-to-entrepreneur", destination: "/case-study/veteran-adhd-army-mechanic-entrepreneur/", statusCode: 301 },
       // Sitemap addresses the live (Yoast) site publishes; Search Console and crawlers may still request them.
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },

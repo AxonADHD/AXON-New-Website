@@ -22,7 +22,11 @@ export type Plan = {
   cta: { label: string; href: string };
   footnote: string;
   highlight?: boolean;
-  
+  /** Price after the offer, when it is not simply `price - EARLY_DISCOUNT` (e.g. a percentage offer on /payment). */
+  finalPrice?: number;
+  /** Replaces the default "SAVE $50" badge text, with an optional smaller second line. */
+  saveLabel?: string;
+  saveNote?: string;
 };
 
 export const pricing = {

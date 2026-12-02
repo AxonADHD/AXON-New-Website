@@ -26,9 +26,9 @@ const accent = {
   },
 };
 
-/** Emphasise the offer fragments ("within 10 minutes", "save $50", "$50 off") in bold accent colour. */
+/** Emphasise the offer fragments ("within 10 minutes", "within 24 hours", "save $50", "$50 off", "10% off") in bold accent colour. */
 function emphasise(text: string, cls: string): ReactNode {
-  const parts = text.split(/(within 10 minutes|save \$50|\$50 off)/);
+  const parts = text.split(/(within 10 minutes|within 24 hours|save \$50|\$50 off|10% off)/);
   return parts.map((p, i) => (i % 2 ? <strong key={i} className={cn("font-semibold", cls)}>{p}</strong> : <Fragment key={i}>{p}</Fragment>));
 }
 
@@ -44,7 +44,7 @@ const glassInner = "border border-white/80 bg-white/55 backdrop-blur-md shadow-[
 function PlanCard({ plan }: { plan: Plan }) {
   const a = plan.id === "package" ? accent.violet : accent.blue;
   // Flat early-payment discount on the evaluation (also applied to the package total).
-  const final = plan.price - EARLY_DISCOUNT;
+  const final = plan.finalPrice ?? plan.price - EARLY_DISCOUNT;
   return (
     <article
       aria-labelledby={`plan-${plan.id}`}
@@ -82,7 +82,9 @@ function PlanCard({ plan }: { plan: Plan }) {
           <h3 id={`plan-${plan.id}`} className="text-[21px] leading-[1.2] font-bold text-navy lg:text-[22px]">
             {plan.name}
           </h3>
-          <p className="mt-2 text-[14px] leading-snug text-[#4B5B73]">{plan.discounted ? plan.summary : plan.description}</p>
+          {(plan.discounted ? plan.summary : plan.description) && (
+            <p className="mt-2 text-[14px] leading-snug text-[#4B5B73]">{plan.discounted ? plan.summary : plan.description}</p>
+          )}
         </div>
       </div>
 
@@ -94,7 +96,8 @@ function PlanCard({ plan }: { plan: Plan }) {
             </span>
             <span className={cn("text-[34px] leading-none font-extrabold tracking-[-0.02em] lg:text-[38px] xl:text-[42px]", a.price)}>{formatPrice(final)}</span>
             <span className={cn("rounded-2xl px-3.5 py-1.5 text-center leading-tight", glassInner, a.text)}>
-              <span className="block text-[14px] font-bold">{saveLabel}</span>
+              <span className="block text-[14px] font-bold">{plan.saveLabel ?? saveLabel}</span>
+              {plan.saveNote && <span className="block text-[12px] font-medium opacity-80">{plan.saveNote}</span>}
             </span>
           </div>
           {plan.breakdown && (
@@ -152,27 +155,73 @@ function PlanCard({ plan }: { plan: Plan }) {
   );
 }
 
+type PricingCardsProps = {
+  plans?: Plan[];
+  /** Section heading; the homepage's "Choose Your Next Step" by default. */
+  heading?: ReactNode;
+  intro?: string;
+  /** `h1` for a page of its own (same look as the homepage's `h2`). */
+  headingAs?: "h1" | "h2";
+  id?: string;
+  /** Rendered under the cards, inside the section. */
+  children?: ReactNode;
+};
+
 /** "Choose Your Next Step": two-tone heading, three glass plan cards (middle highlighted). */
-export function PricingCards() {
+export function PricingCards({
+  plans = pricing.plans,
+  heading = (
+    <>
+      Choose Your <span className="text-primary">Next Step</span>
+    </>
+  ),
+  intro = pricing.intro,
+  headingAs: Heading = "h2",
+  id = "pricing",
+  children,
+}: PricingCardsProps = {}) {
   return (
-    <section id="pricing" className="relative isolate overflow-hidden bg-[linear-gradient(249deg,#dfeaf4_24.89%,hsla(0,0%,100%,0.2)_64.07%)]! section-py" aria-labelledby="pricing-title">
+    <section id={id} className="relative isolate overflow-hidden bg-[linear-gradient(249deg,#dfeaf4_24.89%,hsla(0,0%,100%,0.2)_64.07%)]! section-py" aria-labelledby="pricing-title">
       <div className="mx-auto w-full max-w-[1372px] px-4">
         <div className="mx-auto max-w-[820px] text-center">
-          <h2 id="pricing-title" className="type-h2 text-navy">
-            Choose Your <span className="text-primary">Next Step</span>
-          </h2>
-          <p className="mx-auto mt-4 text-[20px] leading-[1.65] max-w-[760px] text-pretty text-[#4B5B73]">{emphasise(pricing.intro, "text-primary")}</p>
+          <Heading id="pricing-title" className="type-h2 text-navy">
+            {heading}
+          </Heading>
+          <p className="mx-auto mt-4 text-[20px] leading-[1.65] max-w-[760px] text-pretty text-[#4B5B73]">{emphasise(intro, "text-primary")}</p>
         </div>
 
         <div className="mx-auto mt-14 grid max-w-[560px] items-stretch gap-10 md:max-w-none md:grid-cols-3 md:gap-5 lg:gap-7">
-          {pricing.plans.map((plan, i) => (
+          {plans.map((plan, i) => (
             // The highlighted card starts a little higher on desktop, as in the reference.
             <Reveal key={plan.id} delay={i * 0.08} className={cn("flex min-w-0", plan.highlight && "md:-mt-2")}>
               <PlanCard plan={plan} />
             </Reveal>
           ))}
         </div>
+        {children}
       </div>
     </section>
+  );
+}
+
+/** Numbered steps in the same frosted glass as the cards (used on /payment). */
+export function PricingSteps({ steps }: { steps: Array<{ title: string; text: string }> }) {
+  return (
+    <ol aria-label={`${steps.length}-step process`} className={cn("mx-auto mt-12 grid max-w-[560px] gap-5 rounded-[28px] p-6 md:max-w-none md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center md:gap-4 lg:p-8", glass)}>
+      {steps.map((step, i) => (
+        <Fragment key={step.title}>
+          <li className="flex items-start gap-4">
+            <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(180deg,#5498DB_0%,#2578CA_55%,#1E64AA_100%)] text-[18px] font-bold text-white shadow-[0_8px_20px_rgba(37,120,202,.35)]">
+              {i + 1}
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-[17px] leading-[1.3] font-bold text-navy">{step.title}</h3>
+              <p className="mt-1 text-[14px] leading-snug text-[#4B5B73]">{emphasise(step.text, "text-primary")}</p>
+            </div>
+          </li>
+          {i < steps.length - 1 && <ArrowRight aria-hidden className="hidden size-6 text-primary md:block" strokeWidth={2.5} />}
+        </Fragment>
+      ))}
+    </ol>
   );
 }
