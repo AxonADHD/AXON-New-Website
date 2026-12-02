@@ -29,7 +29,7 @@ export default function Page() {
       <AccommodationCTA />
       <LatestBlogs />
       <CoverageContact />
-      <SeoJsonLd path="/adhd-accommodations-documentation/" />
+      <SeoJsonLd path="/accommodation-documentation-advocacy/" />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

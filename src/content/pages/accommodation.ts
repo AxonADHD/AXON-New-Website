@@ -4,7 +4,7 @@ import type { PageContent } from "./types";
 const checkout = (label: string) => ({ label, href: links.accommodationCheckout });
 
 export const accommodationPage: PageContent = {
-  path: "/adhd-accommodations-documentation/",
+  path: "/accommodation-documentation-advocacy/",
   breadcrumb: "Accommodation & Advocacy",
   meta: {
     title: "Accommodation Documentation & Advocacy",

@@ -42,7 +42,7 @@ export default function Page() {
       <LatestBlogs />
       <CoverageContact />
 
-      <SeoJsonLd path="/adult-adhd-assessment/" />
+      <SeoJsonLd path="/comprehensive-adhd-assessment/" />
 
       <JsonLd
         data={breadcrumbJsonLd([

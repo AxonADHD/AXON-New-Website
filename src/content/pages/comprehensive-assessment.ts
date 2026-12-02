@@ -2,7 +2,7 @@ import { ctas, links } from "../site";
 import type { PageContent } from "./types";
 
 export const comprehensiveAssessmentPage: PageContent = {
-  path: "/adult-adhd-assessment/",
+  path: "/comprehensive-adhd-assessment/",
   breadcrumb: "ADHD Assessments",
   meta: {
     title: "Comprehensive ADHD Assessment & Evaluation in Arlington, VA",

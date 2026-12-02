@@ -213,7 +213,7 @@ export const universityReferralPage: PageContent = {
 };
 
 export const pcpReferralPage: PageContent = {
-  path: "/adhd-referral-for-primary-care/",
+  path: "/referral-adhd-partners/",
   breadcrumb: "Referral PCP",
   meta: {
     title: "ADHD Referral Partner Program for Primary Care Providers",

@@ -47,7 +47,7 @@ export default function NotFound() {
                 <ArrowRight aria-hidden className="size-5" />
               </Link>
               <Link
-                href="/adult-adhd-assessment/"
+                href="/comprehensive-adhd-assessment/"
                 className={`group inline-flex items-center gap-3 text-[16px] font-semibold sm:text-[18px] ${NAVY} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#015EA7]`}
               >
                 <span className="border-b-2 border-[#0A2A5E] pb-1">Browse Our Services</span>

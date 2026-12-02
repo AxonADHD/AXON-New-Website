@@ -9,12 +9,12 @@ import { getPosts } from "@/lib/wordpress";
  */
 const staticPages: Array<[path: string, lastModified: string]> = [
   ["/", "2026-11-05"],
-  ["/adult-adhd-assessment/", "2026-11-05"],
+  ["/comprehensive-adhd-assessment/", "2026-11-05"],
   ["/online-adhd-evaluation/", "2026-11-05"],
   ["/adhd-care/", "2026-11-05"],
-  ["/adhd-accommodations-documentation/", "2026-11-05"],
+  ["/accommodation-documentation-advocacy/", "2026-11-05"],
   ["/adhd-referral-for-universities/", "2026-11-05"],
-  ["/adhd-referral-for-primary-care/", "2026-11-05"],
+  ["/referral-adhd-partners/", "2026-11-05"],
   ["/about-adhd-evaluation/", "2026-11-02"],
   ["/adhd-faqs/", "2026-11-02"],
   ["/case-studies/", "2026-10-27"],

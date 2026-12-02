@@ -22,7 +22,7 @@ export const pageSeo: Record<string, PageSeo> = {
     primary: "online adhd testing for adults",
     secondary: ["online adhd diagnosis", "adult adhd screening test", "adhd evaluation for adults", "get diagnosed with adhd online"],
   },
-  "/adult-adhd-assessment/": {
+  "/comprehensive-adhd-assessment/": {
     title: "Adult ADHD Assessment Online | QbCheck Evaluation | AXON",
     description: "Comprehensive adult ADHD assessment online with FDA-cleared QbCheck testing, clinical interview and full report. Results in days. Superbills provided.",
     schemaType: "MedicalWebPage",
@@ -38,7 +38,7 @@ export const pageSeo: Record<string, PageSeo> = {
     primary: "adult adhd coach",
     secondary: ["adhd coaching online", "treatment options for adhd in adults", "cbt for adhd", "adhd support for adults"],
   },
-  "/adhd-accommodations-documentation/": {
+  "/accommodation-documentation-advocacy/": {
     title: "ADHD Accommodations Documentation | ADA & 504 | AXON",
     description: "Get ADHD documentation that meets ADA and Section 504 standards for school, college and workplace accommodations like extended time. Learn more.",
     service: { name: "ADHD accommodations documentation and advocacy", serviceType: "ADHD accommodations documentation" },
@@ -51,7 +51,7 @@ export const pageSeo: Record<string, PageSeo> = {
     primary: "adhd testing for college students",
     secondary: ["university adhd", "college students with adhd", "adhd documentation for college", "adhd referral"],
   },
-  "/adhd-referral-for-primary-care/": {
+  "/referral-adhd-partners/": {
     title: "ADHD Referral for Providers | PCP Partner | AXON ADHD",
     description: "Refer patients for objective adult ADHD testing. AXON gives primary care providers fast evaluations, clear reports and shared care coordination.",
     primary: "adhd assessment referral",

@@ -17,7 +17,7 @@ export default function Page() {
     <>
       <UniversityReferralHero data={hero} />
       <PageSections sections={rest} />
-      <SeoJsonLd path="/adhd-referral-for-primary-care/" />
+      <SeoJsonLd path="/referral-adhd-partners/" />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

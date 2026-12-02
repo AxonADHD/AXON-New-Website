@@ -43,10 +43,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/blog/author/:slug*", destination: "/blog/", permanent: true },
-      // Keyword-optimised URLs (SEO sheet): the previous paths redirect permanently to the new ones.
-      { source: "/comprehensive-adhd-assessment", destination: "/adult-adhd-assessment/", permanent: true },
-      { source: "/accommodation-documentation-advocacy", destination: "/adhd-accommodations-documentation/", permanent: true },
-      { source: "/referral-adhd-partners", destination: "/adhd-referral-for-primary-care/", permanent: true },
+      // The live site's page URLs are kept exactly as they are. Only the shorter keyword spellings (never live) point to them.
+      { source: "/adult-adhd-assessment", destination: "/comprehensive-adhd-assessment/", permanent: true },
+      { source: "/adhd-accommodations-documentation", destination: "/accommodation-documentation-advocacy/", permanent: true },
+      { source: "/adhd-referral-for-primary-care", destination: "/referral-adhd-partners/", permanent: true },
+      // Sitemap addresses the live (Yoast) site publishes; Search Console and crawlers may still request them.
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/page-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/post-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/case-study-sitemap.xml", destination: "/sitemap.xml", permanent: true },
       // Renamed brand/hero images (logo, social-share and hero images may be cached or linked from outside the site).
       { source: "/images/brand/Axon-Digital-Health-Ek-Mukta-font-ADHD.webp", destination: "/images/brand/axon-adhd-logo.webp", permanent: true },
       { source: "/images/brand/Understand-ADHD-Find-Your-Next-Step.webp", destination: "/images/brand/axon-adhd-social-share-default.webp", permanent: true },

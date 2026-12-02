@@ -20,10 +20,10 @@ export const mainNav: NavItem[] = [
   {
     kind: "mega",
     label: "Services",
-    href: "/adult-adhd-assessment/",
+    href: "/comprehensive-adhd-assessment/",
     eyebrow: "Our Services",
     links: [
-      { label: "ADHD Assessments", description: "Comprehensive evaluations for accurate ADHD diagnosis.", href: "/adult-adhd-assessment/", icon: "assessment" },
+      { label: "ADHD Assessments", description: "Comprehensive evaluations for accurate ADHD diagnosis.", href: "/comprehensive-adhd-assessment/", icon: "assessment" },
       {
         label: "ADHD Care",
         description: "Personalized treatment and ongoing support for lasting success.",
@@ -39,13 +39,13 @@ export const mainNav: NavItem[] = [
       {
         label: "Accommodation & Advocacy",
         description: "Reports that meet ADA & Section 504 standards.",
-        href: "/adhd-accommodations-documentation/",
+        href: "/accommodation-documentation-advocacy/",
         icon: "advocacy",
         featured: {
           image: { src: "/images/header/nav-mega-menu-adhd-academic-support-study-scene.webp", alt: "ADHD accommodations: academic support, workplace accommodations and personalized recommendations", width: 1672, height: 941 },
           title: "Accommodation & Advocacy",
           text: "Reports that meet ADA & Section 504 standards, with documentation and advocacy for school and work accommodations.",
-          cta: { label: "View Accommodation & Advocacy", href: "/adhd-accommodations-documentation/" },
+          cta: { label: "View Accommodation & Advocacy", href: "/accommodation-documentation-advocacy/" },
         },
       },
     ],
@@ -53,7 +53,7 @@ export const mainNav: NavItem[] = [
       image: { src: "/images/header/nav-mega-menu-comprehensive-adhd-support-student-success.webp", alt: "Comprehensive ADHD Assessment: in-depth evaluation, personalized plan and ongoing support", width: 1536, height: 1024 },
       title: "Comprehensive ADHD Assessment",
       text: "A clinical evaluation with certified professionals for a clear diagnosis, tailored treatment, and accommodation support.",
-      cta: { label: "View ADHD Assessment", href: "/adult-adhd-assessment/" },
+      cta: { label: "View ADHD Assessment", href: "/comprehensive-adhd-assessment/" },
     },
   },
   {
@@ -77,13 +77,13 @@ export const mainNav: NavItem[] = [
       {
         label: "Referral PCP",
         description: "Resources and guidance for primary care providers.",
-        href: "/adhd-referral-for-primary-care/",
+        href: "/referral-adhd-partners/",
         icon: "pcp",
         featured: {
           image: { src: "/images/referral-for-pcp/pcp-referral-trusted-partner-primary-care-providers.webp", alt: "Referral PCP", width: 1533, height: 1026 },
           title: "Referral PCP",
           text: "Resources and guidance for primary care providers, giving patients a fast, reliable ADHD pathway to evaluation and care.",
-          cta: { label: "Learn More About Referral PCP", href: "/adhd-referral-for-primary-care/" },
+          cta: { label: "Learn More About Referral PCP", href: "/referral-adhd-partners/" },
         },
       },
     ],
@@ -138,10 +138,10 @@ export const mainNav: NavItem[] = [
 export const footerNav = {
   quickLinks: [
     { label: "Home", href: "/" },
-    { label: "ADHD Assessments", href: "/adult-adhd-assessment/" },
+    { label: "ADHD Assessments", href: "/comprehensive-adhd-assessment/" },
     { label: "ADHD Care", href: "/adhd-care/" },
     { label: "Referral University", href: "/adhd-referral-for-universities/" },
-    { label: "Referral PCP", href: "/adhd-referral-for-primary-care/" },
+    { label: "Referral PCP", href: "/referral-adhd-partners/" },
   ],
   company: [
     { label: "About", href: "/about-adhd-evaluation/" },
