@@ -1,0 +1,66 @@
+# Deploy to AWS (S3 + Lambda behind CloudFront, built with OpenNext) on every push to main.
+# AWS access: OIDC role (AWS_ROLE_ARN below) that trusts only this repo's main branch; no AWS keys stored.
+# Runtime secrets (Resend / SMTP / Mailchimp / Make webhook) live in AWS SSM, not here.
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # AWS resources (Terraform outputs of the web-axonadhd-website root, account 891731363783). Not secrets.
+      AWS_REGION: us-east-1
+      AWS_ROLE_ARN: arn:aws:iam::891731363783:role/axonadhd-website-github-deploy
+      ASSETS_BUCKET: axonadhd.com-891731363783
+      SERVER_FUNCTION: axonadhd-website-server
+      REVALIDATION_FUNCTION: axonadhd-website-revalidation
+      TAG_TABLE: axonadhd-website-tags
+      CLOUDFRONT_DISTRIBUTION_ID: E3SKFG1BHEBDF3
+      NEXT_PUBLIC_SITE_URL: https://www.axonadhd.com
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Build (Next.js + OpenNext)
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npx -y @opennextjs/aws@4.2.2 build
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy
+        run: ./scripts/deploy-aws.sh
+
+      - name: Smoke test
+        run: |
+          url="https://$(aws cloudfront get-distribution --id "$CLOUDFRONT_DISTRIBUTION_ID" --query 'Distribution.DomainName' --output text)/"
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url" || true)
+            echo "attempt $i: $url -> $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1

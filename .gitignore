@@ -51,3 +51,6 @@ next-env.d.ts
 
 # Local tooling metrics (were being served from /public)
 public/videos/.rune/
+
+# OpenNext (AWS deploy) build output
+.open-next/
