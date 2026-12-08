@@ -9,9 +9,13 @@ import { slugify } from "@/lib/utils";
  * local content. Results are cached ("use cache", 5 minutes, tag `wordpress`) and revalidate automatically; if the API
  * is unreachable the local posts in `content/blogs.ts` are served instead, so the blog never goes blank.
  */
-const API_URL = (process.env.WORDPRESS_API_URL || "https://www.axonadhd.com/wp-json/wp/v2").replace(/\/$/, "");
+const API_URL = (process.env.WORDPRESS_API_URL || "https://www.axonadhd.com/blog/wp-json/wp/v2").replace(/\/$/, "");
 const TIMEOUT_MS = 10_000;
 const PER_PAGE = 100;
+/** WordPress's sample post; never shown on the site. */
+const PLACEHOLDER_SLUG = "hello-world";
+/** Login name of the WordPress account that owns the posts; readers see the real author instead. */
+const ADMIN_ACCOUNT = "axonadhd-admin";
 
 type WpTerm = { id: number; name: string; slug: string; parent?: number; taxonomy?: string; count?: number };
 type WpMedia = { source_url?: string; alt_text?: string; media_details?: { width?: number; height?: number } };
@@ -58,9 +62,9 @@ const excerptText = (html: string) => stripTags(html).replace(/\s*\[…\]$|\s*�
 
 /* ── article HTML clean-up ────────────────────────────────────────────────── */
 
-/** Same-site links stay inside the app (`https://www.axonadhd.com/x/` → `/x/`); uploads and WordPress internals do not. */
+/** Same-site links stay inside the app (`https://www.axonadhd.com/x/` → `/x/`); uploads and WordPress internals (at the root or under `/blog/`) do not. */
 function localiseLinks(html: string) {
-  return html.replace(/href="https?:\/\/(?:www\.)?axonadhd\.com(\/(?!wp-)[^"]*)?"/gi, (_m, path?: string) => `href="${path || "/"}"`);
+  return html.replace(/href="https?:\/\/(?:www\.)?axonadhd\.com(\/(?!(?:blog\/)?wp-)[^"]*)?"/gi, (_m, path?: string) => `href="${path || "/"}"`);
 }
 
 const fileName = (src: string) => decodeURIComponent(src.split("?")[0].split("/").pop() ?? "").toLowerCase();
@@ -171,6 +175,7 @@ function toPost(p: WpPost): BlogPost {
   const terms = (p._embedded?.["wp:term"] ?? []).flat();
   const categories: BlogCategory[] = terms.filter((t) => t.taxonomy === "category").map((t) => ({ id: t.id, name: decodeEntities(t.name), slug: t.slug }));
   const wpTags = terms.filter((t) => t.taxonomy === "post_tag").map((t) => decodeEntities(t.name));
+  const wpAuthor = p._embedded?.author?.[0]?.name;
   const image = toImage(p._embedded?.["wp:featuredmedia"]?.[0], title);
 
   let postTags: string[] = [];
@@ -186,7 +191,7 @@ function toPost(p: WpPost): BlogPost {
     slug: p.slug,
     title,
     date: `${p.date_gmt}Z`,
-    author: p._embedded?.author?.[0]?.name ?? author.shortName,
+    author: wpAuthor && wpAuthor !== ADMIN_ACCOUNT ? wpAuthor : author.shortName,
     excerpt: truncate(excerpt, 180),
     description: truncate(excerpt, 160),
     image,
@@ -246,7 +251,7 @@ export async function getPosts(): Promise<BlogPost[]> {
     for (let page = 1; page <= totalPages && page <= 10; page++) {
       const res = await wpFetch("/posts", { page: String(page), per_page: String(PER_PAGE), status: "publish", orderby: "date", order: "desc", _embed: EMBED, _fields: LIST_FIELDS });
       if (!Array.isArray(res.data)) throw new Error("unexpected payload");
-      posts.push(...(res.data as WpPost[]));
+      posts.push(...(res.data as WpPost[]).filter((p) => p.slug !== PLACEHOLDER_SLUG));
       totalPages = res.totalPages;
     }
     if (!posts.length) throw new Error("no posts returned");
@@ -269,7 +274,7 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
   try {
     const res = await wpFetch("/posts", { slug, status: "publish", _embed: EMBED, _fields: `${LIST_FIELDS},content` });
     if (!Array.isArray(res.data)) throw new Error("unexpected payload");
-    const post = (res.data as WpPost[])[0];
+    const post = (res.data as WpPost[]).find((p) => p.slug !== PLACEHOLDER_SLUG);
     cacheLife(LIVE);
     return post ? (await withViews([toPost(post)]))[0] : null;
   } catch (error) {
