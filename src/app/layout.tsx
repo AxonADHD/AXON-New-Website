@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
+import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileStickyCta } from "@/components/layout/MobileStickyCta";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <div data-site-header className="sticky top-0 z-40">
+          <AnnouncementBar />
           <Header />
         </div>
         <main id="content" tabIndex={-1} className="flex-1 focus:outline-none">

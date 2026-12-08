@@ -47,3 +47,9 @@ export const ctas = {
   evaluation: { label: "Take Comprehensive ADHD Evaluation", href: links.comprehensive },
   screening: { label: "Start Free ADHD Screening", href: links.freeScreening },
 } satisfies Record<string, Cta>;
+
+/** Top bar above the site header. */
+export const announcement = {
+  text: "Take the First Step Toward Better Brain Health",
+  cta: ctas.screening,
+};

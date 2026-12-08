@@ -109,8 +109,13 @@
   --content-width: 1340px;
   /* Header flow height (12px gap + 64px pill + 4px); page heroes use -mt-[var(--header-height)] to sit behind it. */
   --header-height: 80px;
-  /* Sticky header height plus breathing room, for anchor scrolling. */
-  --header-offset: 92px;
+  /* Announcement bar above the header (two lines on phones). */
+  --announce-bg: radial-gradient(48.02% 406.67% at 51.08% 60%, #068e5a 0%, #003621 100%);
+  --announce-height: 60px;
+  /* Where pinned content starts: announcement bar + header. */
+  --sticky-top: calc(var(--header-height) + var(--announce-height));
+  /* Sticky stack plus breathing room, for anchor scrolling. */
+  --header-offset: calc(var(--sticky-top) + 12px);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   /* Consistent section vertical padding: Mobile 45px, Tablet 60px, Desktop 80px */
   --section-py: 45px;
@@ -128,6 +133,33 @@
   :root {
     --section-py: 80px;
     --section-hero-pt: calc(var(--header-height) + 80px);
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --announce-height: 41px;
+  }
+}
+
+/* Landing pages hide the site header (and the bar with it), so nothing extra is pinned there. */
+:root:has(.alp-lp-header, .axn-lp-header) {
+  --announce-height: 0px;
+}
+
+/* Announcement bar CTA: gentle zoom pulse. */
+@keyframes announce-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .announce-pulse {
+    animation: announce-pulse 2s ease-in-out infinite;
   }
 }
 
@@ -1031,12 +1063,12 @@ body {
 /* "Your Journey to Clarity": on screens tall enough (and without reduced motion) the section pins while the scroll picks the steps; it then releases. */
 @media (min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   .journey-pin {
-    height: calc(100dvh - var(--header-height) + var(--journey-scroll, 275vh));
+    height: calc(100dvh - var(--sticky-top) + var(--journey-scroll, 275vh));
   }
   .journey-stick {
     position: sticky;
-    top: var(--header-height);
-    height: calc(100dvh - var(--header-height));
+    top: var(--sticky-top);
+    height: calc(100dvh - var(--sticky-top));
     display: flex;
     align-items: center;
   }
@@ -1053,14 +1085,14 @@ main {
 /* Phones: leave room for the fixed bottom "Start Free Assessment" bar (72px + safe area) so the pinned journey never hides behind it. */
 @media (max-width: 767px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
   .journey-pin {
-    height: calc(100dvh - var(--header-height) - 76px + var(--journey-scroll, 275vh));
+    height: calc(100dvh - var(--sticky-top) - 76px + var(--journey-scroll, 275vh));
   }
   .journey-stick {
     position: sticky;
-    top: var(--header-height);
+    top: var(--sticky-top);
     display: flex;
     align-items: center;
-    height: calc(100dvh - var(--header-height) - 76px);
+    height: calc(100dvh - var(--sticky-top) - 76px);
   }
 }
 /* phone pin */
