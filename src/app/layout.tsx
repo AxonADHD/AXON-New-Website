@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
+import { GoogleTracking } from "@/components/analytics/GoogleTracking";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { ElfsightChatbot } from "@/components/layout/ElfsightChatbot";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileStickyCta } from "@/components/layout/MobileStickyCta";
@@ -58,6 +60,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollEffects />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
+        <GoogleTracking />
+        <ElfsightChatbot />
       </body>
     </html>
   );
