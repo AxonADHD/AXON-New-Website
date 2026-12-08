@@ -5,7 +5,10 @@
     python3 route-blog-to-website.py --apply           # back up the config, change it, invalidate /blog*
     python3 route-blog-to-website.py --restore FILE    # put a backup back
 
-Needs the AWS CLI signed in to the AXON account (AWS CloudShell already is).
+Needs the AWS CLI signed in to the AXON account (AWS CloudShell already is), or the manual
+GitHub Actions workflow .github/workflows/route-blog-cloudfront.yml.
+The backup holds only the cache behaviors (the only part this script changes), so it contains no
+origin secrets; restoring puts those behaviors back into the distribution's current config.
 The distribution is managed with Terraform: make the same change there, or the next apply undoes this one.
 """
 import copy
@@ -76,7 +79,12 @@ def main():
     if args[:1] == ["--restore"] and len(args) == 2:
         with open(args[1]) as f:
             saved = json.load(f)
-        update(saved, current()[1])
+        config, etag = current()
+        print("Behaviors now:     ", [b["PathPattern"] for b in config["CacheBehaviors"]["Items"]])
+        # older backups were the whole config; new ones are {"CacheBehaviors": ...}
+        config["CacheBehaviors"] = saved["CacheBehaviors"]
+        print("Behaviors restored:", [b["PathPattern"] for b in config["CacheBehaviors"]["Items"]])
+        update(config, etag)
         print("Restored.")
         return
     if args not in ([], ["--apply"]):
@@ -93,8 +101,8 @@ def main():
 
     backup = f"cloudfront-backup-{int(time.time())}.json"
     with open(os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
-        json.dump(config, f, indent=2)
-    print(f"Backup saved to {backup} (may contain origin secrets: do not share or commit it)")
+        json.dump({"DistributionId": DISTRIBUTION, "ETag": etag, "CacheBehaviors": config["CacheBehaviors"]}, f, indent=2)
+    print(f"Backup of the cache behaviors saved to {backup}")
     update(new, etag)
     print(f"Done. To undo: python3 {sys.argv[0]} --restore {backup}")
 

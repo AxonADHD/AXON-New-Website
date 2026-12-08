@@ -1,0 +1,120 @@
+# Manual only: switch the CloudFront routing of /blog so the Next.js app serves the blog pages and
+# only /blog/wp-* (wp-admin, wp-login.php, wp-json, wp-content uploads, wp-includes) stays on WordPress.
+# Runs scripts/route-blog-to-website.py. Never runs on push.
+#
+#   preview  - prints the behaviors before/after, changes nothing (default)
+#   apply    - backs up the cache behaviors (artifact), updates the distribution, waits, invalidates /blog*
+#   restore  - puts back the behaviors saved by an earlier "apply" run (give its run ID)
+#
+# AWS access: same OIDC role as deploy-aws.yml (trusts only this repo's main branch; run it from main).
+name: Route blog to Next.js (CloudFront)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "preview, apply, or restore"
+        type: choice
+        options: [preview, apply, restore]
+        default: preview
+      confirm:
+        description: 'For apply/restore: type the distribution ID (E3SKFG1BHEBDF3) to confirm'
+        type: string
+        default: ""
+      backup_run_id:
+        description: "For restore: run ID of the apply run whose backup to put back"
+        type: string
+        default: ""
+
+permissions:
+  id-token: write
+  contents: read
+  actions: read # download the backup artifact of an earlier run (restore)
+
+# never at the same time as a deploy (both touch the same distribution)
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: false
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60 # CloudFront rollout usually takes 5-15 min; the AWS waiter gives up after ~35
+    env:
+      AWS_REGION: us-east-1
+      AWS_ROLE_ARN: arn:aws:iam::891731363783:role/axonadhd-website-github-deploy
+      DISTRIBUTION_ID: E3SKFG1BHEBDF3
+      SITE: https://www.axonadhd.com
+      ACTION: ${{ inputs.action }}
+      CONFIRM: ${{ inputs.confirm }}
+      BACKUP_RUN_ID: ${{ inputs.backup_run_id }}
+    steps:
+      - name: Check inputs
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "Run this from the main branch."; exit 1; }
+          if [ "$ACTION" != "preview" ] && [ "$CONFIRM" != "$DISTRIBUTION_ID" ]; then
+            echo "For $ACTION, type $DISTRIBUTION_ID in the confirm box."; exit 1
+          fi
+          if [ "$ACTION" = "restore" ] && ! [[ "$BACKUP_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "For restore, give the numeric run ID of the apply run."; exit 1
+          fi
+
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Preview
+        if: env.ACTION != 'restore'
+        run: python3 scripts/route-blog-to-website.py
+
+      - name: Apply
+        if: env.ACTION == 'apply'
+        run: python3 scripts/route-blog-to-website.py --apply
+
+      # cache behaviors only (no origins, so no origin secrets); kept 90 days
+      - name: Save backup
+        if: always() && env.ACTION == 'apply'
+        uses: actions/upload-artifact@v7
+        with:
+          name: cloudfront-behaviors-backup
+          path: cloudfront-backup-*.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Get backup
+        if: env.ACTION == 'restore'
+        uses: actions/download-artifact@v8
+        with:
+          name: cloudfront-behaviors-backup
+          run-id: ${{ inputs.backup_run_id }}
+          github-token: ${{ github.token }}
+          path: backup
+
+      - name: Restore
+        if: env.ACTION == 'restore'
+        run: python3 scripts/route-blog-to-website.py --restore "$(ls backup/cloudfront-backup-*.json | head -n1)"
+
+      - name: Check the live site
+        if: env.ACTION != 'preview'
+        run: |
+          check() { # url, text expected in the response
+            for i in 1 2 3 4 5 6; do
+              body=$(curl -sS -L "$1" || true)
+              if grep -q "$2" <<<"$body"; then echo "ok: $1 contains $2"; return 0; fi
+              echo "attempt $i: $1 does not contain $2 yet"; sleep 20
+            done
+            return 1
+          }
+          fail=0
+          if [ "$ACTION" = "apply" ]; then
+            check "$SITE/blog/" "/_next/static" || fail=1                       # Next.js blog
+          else
+            check "$SITE/blog/" "wp-json" || fail=1                             # WordPress again
+          fi
+          check "$SITE/blog/wp-json/wp/v2/posts?per_page=1" '"slug"' || fail=1  # REST API for Next.js
+          check "$SITE/blog/wp-login.php" "user_login" || fail=1                # admin login
+          check "$SITE/" "/_next/static" || fail=1                              # main site unchanged
+          exit $fail
