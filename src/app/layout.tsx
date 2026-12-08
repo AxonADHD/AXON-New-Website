@@ -3,6 +3,7 @@ import { Roboto } from "next/font/google";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { GoogleTracking } from "@/components/analytics/GoogleTracking";
+import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { ElfsightChatbot } from "@/components/layout/ElfsightChatbot";
 import { Footer } from "@/components/layout/Footer";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <GoogleTracking />
+        <MicrosoftClarity />
         <ElfsightChatbot />
       </body>
     </html>
