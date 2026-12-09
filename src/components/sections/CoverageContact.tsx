@@ -121,7 +121,6 @@ export function StateCoverage() {
                 <path
                   key={st.name}
                   d={st.d}
-                  aria-label={st.name}
                   onClick={() => setSelected(st.name)}
                   onMouseMove={(e) => {
                     const box = mapRef.current?.getBoundingClientRect();

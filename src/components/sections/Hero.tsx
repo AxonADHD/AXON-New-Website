@@ -4,6 +4,7 @@ import { ArrowRight, Star } from "lucide-react";
 import { hero } from "@/content/home";
 import { ctas, site } from "@/content/site";
 import { trustBar } from "@/content/trust";
+import { HeroVideo } from "@/components/sections/HeroVideo";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -22,18 +23,11 @@ export function Hero() {
     >
       {/* Media anchored right of centre so the person stays in frame; further right below lg, where more of the sides is cropped. */}
       <Image src={hero.poster.src} alt="" fill priority sizes="100vw" className="-z-30 object-cover object-[90%_center] lg:object-[68%_center]" />
-      <video
+      <HeroVideo
+        src={hero.video}
+        mobileSrc={hero.mobileVideo}
         className="absolute inset-0 -z-20 h-full w-full object-cover object-[90%_center] lg:object-[68%_center] motion-reduce:hidden"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster={hero.poster.src}
-        aria-hidden
-      >
-        <source src={hero.video} type="video/mp4" />
-      </video>
+      />
       {/* Navy wash: even over the whole frame on mobile (copy overlays the person), a left-to-right fade from sm. */}
       <div
         aria-hidden

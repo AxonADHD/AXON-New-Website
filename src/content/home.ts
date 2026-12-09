@@ -9,6 +9,8 @@ export const hero = {
   subtitleLines: ["You’re exhausted, but you’re not broken.", "We can prove it."],
   trust: { label: "Google Reviews", rating: "4.9", reviews: "(100+ reviews)" },
   video: "/videos/axon_adhd_hero_section_video.mp4",
+  /** Smaller encode of `video` for phones. Re-create it whenever `video` changes. */
+  mobileVideo: "/videos/axon_adhd_hero_section_video-mobile.mp4",
   /** First frame of `video`: shown while it loads and to visitors who prefer reduced motion. */
   poster: { src: "/images/hero/home-hero-video-poster-v2.webp", alt: "", width: 1920, height: 1080 },
 };

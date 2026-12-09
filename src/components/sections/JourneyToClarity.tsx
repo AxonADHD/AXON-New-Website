@@ -412,7 +412,6 @@ export function JourneyToClarity() {
                         >
                           <button
                             type="button"
-                            aria-label={`Step ${i + 1}: ${s.title}`}
                             aria-current={on ? "step" : undefined}
                             onClick={() => goTo(i)}
                             onKeyDown={(e) => {
@@ -434,11 +433,12 @@ export function JourneyToClarity() {
                                   : "border-[#B9D3EE] bg-white text-primary group-hover:border-[#7FAEDF]",
                               )}
                             >
+                              <span className="sr-only">Step </span>
                               {i + 1}
                             </span>
                             <span
                               className={cn(
-                                "absolute top-1/2 left-full ml-4 hidden w-max -translate-y-1/2 text-left leading-[1.3] transition-colors duration-300 lg:block",
+                                "absolute top-1/2 left-full ml-4 w-max -translate-y-1/2 text-left leading-[1.3] transition-colors duration-300 max-lg:sr-only",
                                 on
                                   ? "text-[22px] font-bold text-navy"
                                   : "text-[20px] font-medium text-muted group-hover:text-navy",
@@ -487,7 +487,7 @@ export function JourneyToClarity() {
                         <h3 className="type-h3 text-navy">
                           {step.title}
                         </h3>
-                        <p className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 font-display text-[13px] font-semibold text-primary tabular-nums sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[15px]">
+                        <p className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 font-display text-[13px] font-semibold text-primary-600 tabular-nums sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[15px]">
                           <StepIcon aria-hidden className="size-[17px]" />
                           {pad(shown + 1)} <span aria-hidden>/</span> {pad(n)}
                         </p>
