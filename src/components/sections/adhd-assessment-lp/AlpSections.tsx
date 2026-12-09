@@ -23,6 +23,16 @@ import { ReviewsCarousel } from "./ReviewsCarousel";
 import { ButtonLink } from "@/components/ui/Button";
 
 
+/** Heading whose last `tail` words use the accent colour (the homepage's two-colour heading style). The text itself is unchanged. */
+function AccentTail({ text, tail, cls }: { text: string; tail: number; cls: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.slice(0, -tail).join(" ")} <span className={cls}>{words.slice(-tail).join(" ")}</span>
+    </>
+  );
+}
+
 export function EvalHero() {
   return (
     <section id="alp-top" className="alp-dhero">
@@ -190,7 +200,7 @@ export function HowItWorks() {
     <section id="alp-how" className="alp-sec alp-sec--white alp-sec--ref">
       <div className="alp-wrap alp-wrap--d alp-stack alp-reveal" style={{ gap: 64 }}>
         <div className="alp-head alp-head--wide">
-          <h2 className="alp-h2 alp-h2--ref">Four steps. No waiting room.</h2>
+          <h2 className="alp-h2 alp-h2--ref">Four steps. <span className="alp-h2__ac">No waiting room.</span></h2>
           <p className="alp-body">Book today, and most people have their report within days of the Zoom visit.</p>
         </div>
         <div className="alp-flow__wrap">
@@ -229,7 +239,7 @@ export function Compare() {
     <section id="alp-compare" className="alp-sec alp-sec--soft alp-sec--bd alp-sec--ref">
       <div className="alp-wrap alp-wrap--d alp-stack alp-reveal" style={{ gap: 56 }}>
         <div className="alp-head alp-head--wide">
-          <h2 className="alp-h2 alp-h2--ref">Online quizzes can&apos;t diagnose ADHD. This can.</h2>
+          <h2 className="alp-h2 alp-h2--ref">Online quizzes can&apos;t diagnose ADHD. <span className="alp-h2__ac">This can.</span></h2>
           <p className="alp-body">
             A free screener tells you whether to look closer. An evaluation gives you an answer you can act on with your doctor, school or employer.
           </p>
@@ -307,7 +317,7 @@ export function Pricing() {
       <div className="alp-wrap alp-wrap--d alp-pc-wrap alp-reveal">
         <div className="alp-head alp-head--wide alp-pc-head">
           <h2 className="alp-h2 alp-h2--ref" id="alp-pc-h">
-            Choose Your Next Step
+            Choose Your <span className="alp-h2__ac">Next Step</span>
           </h2>
           <p className="alp-body">
             Start with a free screening to get clarity. If you complete the comprehensive evaluation payment <strong>within 10 minutes</strong>, you&apos;ll
@@ -428,7 +438,7 @@ export function Specialist() {
         </div>
         <div className="alp-spec__body">
           <div className="alp-spec__id">
-            <h2 className="alp-spec__name">{doctor.name}</h2>
+            <h2 className="alp-spec__name"><AccentTail text={doctor.name} tail={2} cls="alp-h2__ac" /></h2>
             <div className="alp-spec__creds">{doctor.creds}</div>
           </div>
           <blockquote className="alp-spec__bio">
@@ -478,7 +488,7 @@ export function StatesCovered() {
   return (
     <div className="alp-states">
       <div className="alp-states__head">
-        <h2 className="alp-states__h">{statesCovered.heading}</h2>
+        <h2 className="alp-states__h"><AccentTail text={statesCovered.heading} tail={4} cls="alp-h2__ac" /></h2>
         <p className="alp-states__sub">{statesCovered.sub}</p>
       </div>
       {/* Split into five even groups (9 states each) so every column is the same length. */}

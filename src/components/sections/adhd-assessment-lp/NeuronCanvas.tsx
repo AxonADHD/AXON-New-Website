@@ -182,7 +182,7 @@ function layout(small: boolean): [number, number, boolean][] {
   return [...left, ...left.map(([x, y, n]): [number, number, boolean] => [1 - x, 1 - y + (n ? 0.06 : -0.04), n])];
 }
 
-export function NeuronCanvas() {
+export function NeuronCanvas({ className = "alp-cta__neurons" }: { className?: string } = {}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -443,7 +443,7 @@ export function NeuronCanvas() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="alp-cta__neurons">
+    <div aria-hidden="true" className={className}>
       <canvas ref={ref} />
     </div>
   );

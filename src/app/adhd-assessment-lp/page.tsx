@@ -17,8 +17,7 @@ import { LpFooter } from "@/components/layout/LpFooter";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { bookingHref, faqs, onlineEval } from "@/content/adhd-assessment-lp";
-import { testimonialsSection } from "@/content/home";
-import { googleRating, reviews as homeReviews } from "@/content/trust";
+import { reviews as homeReviews } from "@/content/trust";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import "./adhd-assessment-lp.css";
 
@@ -44,7 +43,12 @@ export default function AdhdAssessmentLpPage() {
       </div>
       {/* Identical to the home page Google Reviews section: same component, heading, review photos and rating. Outside `.alp` so the landing-page CSS can't restyle it. */}
       <div id="alp-reviews">
-        <TestimonialArc {...testimonialsSection} reviews={homeReviews} rating={{ ...googleRating, count: "100+" }} hideRating />
+        <TestimonialArc
+          title="4.9 out of 5"
+          titleAccent="from 100+ reviews"
+          reviews={homeReviews}
+          rating={{ score: 4.9, outOf: 5, count: "100+" }}
+        />
       </div>
       {/* Coverage: this page's state list beside the homepage Contact-section map (StateCoverage). The map card sits outside `.alp` so the landing-page CSS can't restyle it. */}
       <section id="alp-states" className="alp-cov">

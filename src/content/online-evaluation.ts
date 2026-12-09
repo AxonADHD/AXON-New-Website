@@ -22,8 +22,11 @@ export const onlineEval = {
 /** Links in the landing-page header, in order; each target is a section id on this page. */
 export const headerNav = [
   { label: "How it works", href: "#axn-how" },
+  { label: "Compare", href: "#axn-compare" },
   { label: "Pricing", href: "#axn-pricing" },
   { label: "Dr. Dodini", href: "#axn-doctor" },
+  { label: "Reviews", href: "#axn-reviews" },
+  { label: "Coverage", href: "#axn-states" },
   { label: "FAQ", href: "#axn-faq" },
 ];
 
@@ -77,9 +80,9 @@ export const evalCard = {
 export const evaluationPlan = {
   name: "Comprehensive ADHD Evaluation",
   was: "$577",
-  now: "$519.30",
-  saveText: "(Save $57.70)",
-  offer: "Get 10% off when you complete the evaluation payment",
+  now: "$527",
+  saveText: "",
+  offer: "Get $50 off when you complete the evaluation payment",
   features: [
     "Comprehensive ADHD evaluation",
     "FDA-cleared QbCheck objective testing",
@@ -96,10 +99,11 @@ export const packagePlan = {
   name: "Evaluation + Accommodation Package",
   tag: "For students & professionals",
   was: "$827",
-  now: "$744.30",
-  saveText: "(Save $82.70)",
-  breakdown: "$577 (Evaluation) + $250 (Accommodation Support)",
-  offer: "Get 10% off when you complete the package payment",
+  now: "$777",
+  saveText: "",
+  breakdown: "$527 (Evaluation) + $250 (Accommodation Support)",
+  total: "Total: $777",
+  offer: "Complete your payment",
   features: [
     "Accommodation documentation & advocacy package",
     "Written to ADA, Section 504 and higher-education disability office standards",
@@ -113,6 +117,10 @@ export const doctor = {
   creds: "Licensed Clinical Psychologist · Founder, AXON ADHD",
   quote:
     "I love being able to help adults who may never have been assessed for ADHD finally get the definitive answers they seek, with data they can trust.",
+  bio: [
+    "Dr. Aaron Dodini is a licensed clinical psychologist and marriage and family therapist who founded Dodini Behavioral Health in 2001. Drawing from his clinical expertise and personal family experience, he founded AXON Digital Health & Diagnosis (AXON ADHD) to make ADHD evaluations faster, more affordable, and more accurate through innovative digital tools.",
+    "Through AXON, he connects behavioral health, primary care, and higher education, helping individuals, healthcare providers, and universities move from confusion to clarity and achieve meaningful results.",
+  ],
   stats: [
     { v: "PhD", l: "Catholic University of America" },
     { v: "Member", l: "ADHD Expert Consortium" },

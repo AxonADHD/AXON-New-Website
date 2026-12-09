@@ -932,10 +932,7 @@
 .axn :where(.axn-statband__n,.axn-vs__big,.axn-flow__num,.axn-plan__amt,.axn-sticky__amt,.axn-spec__num,.axn-spec__stat,.axn-spec__name){font-family:var(--axn-h)}
 
 /* ---------- Light hero ---------- */
-.axn .axn-dhero{position:relative;z-index:auto;color:var(--axn-ink);background:
-  radial-gradient(900px 520px at 90% -10%,rgba(37,106,204,.16) 0%,rgba(37,106,204,0) 62%),
-  radial-gradient(700px 460px at -8% 105%,rgba(13,124,102,.12) 0%,rgba(13,124,102,0) 62%),
-  linear-gradient(180deg,var(--axn-hero-bg) 0%,#F4F8FE 100%)}
+.axn .axn-dhero{position:relative;z-index:auto;color:var(--axn-ink);background:#E8F2FF}
 .axn .axn-dhero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(16,69,141,.12) 1px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 80%);mask-image:linear-gradient(180deg,#000 0%,transparent 80%)}
 .axn .axn-dhero__badge{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:#fff;border:1px solid #CFE0F7;box-shadow:0 8px 24px -16px rgba(16,69,141,.45);font-size:14px;color:var(--axn-ink)}
 .axn .axn-dhero__badge-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--axn-green)}
@@ -1252,7 +1249,6 @@
   .axn .axn-dhero__copy{max-width:760px}
   .axn .axn-dhero__lead{font-size:19px;max-width:36em}
   .axn .axn-dhero__side{max-width:680px;margin-inline:auto;width:100%}
-  .axn .axn-dhero__float{display:none} /* floating badge would sit off-screen when stacked */
 
   /* stat band */
   .axn .axn-statband__c{padding:22px 20px}
@@ -2318,6 +2314,18 @@
 /* Landing-page header replaces the site header on this route only (the selector needs the new header to be mounted) */
 body:has(.axn-lp-header) [data-site-header]{display:none}
 
+/* ---------- Hero pricing card (replaces the state map in the hero side column) ---------- */
+.axn .axn-hero-pc{width:100%;max-width:560px;margin-inline:auto}
+.axn .axn-hero-pc:hover{transform:none}
+
+/* Hero: slightly less space above the content */
+@media (min-width:1181px){
+  .axn .axn-dhero__grid{padding-top:168px}
+}
+@media (max-width:1180px){
+  .axn .axn-dhero__grid{padding-top:calc(var(--header-height) + 24px)}
+}
+
 /* Consistent section vertical padding: Mobile 45px, Tablet 60px, Desktop 80px */
 .axn.axn.axn .axn-sec,
 .axn.axn.axn .axn-sec--64,
@@ -2325,9 +2333,6 @@ body:has(.axn-lp-header) [data-site-header]{display:none}
 .axn.axn.axn .axn-sec--80,
 .axn.axn.axn .axn-sec--88,
 .axn.axn.axn .axn-sec--ref,
-.axn.axn.axn .axn-reviews,
-.axn.axn.axn .axn-ready,
-.axn.axn.axn .axn-spec,
 .axn.axn.axn .axn-rvw,
 .axn.axn.axn .axn-fin {
   padding-top: 80px;
@@ -2340,9 +2345,6 @@ body:has(.axn-lp-header) [data-site-header]{display:none}
   .axn.axn.axn .axn-sec--80,
   .axn.axn.axn .axn-sec--88,
   .axn.axn.axn .axn-sec--ref,
-  .axn.axn.axn .axn-reviews,
-  .axn.axn.axn .axn-ready,
-  .axn.axn.axn .axn-spec,
   .axn.axn.axn .axn-rvw,
   .axn.axn.axn .axn-fin {
     padding-top: 60px;
@@ -2356,9 +2358,6 @@ body:has(.axn-lp-header) [data-site-header]{display:none}
   .axn.axn.axn .axn-sec--80,
   .axn.axn.axn .axn-sec--88,
   .axn.axn.axn .axn-sec--ref,
-  .axn.axn.axn .axn-reviews,
-  .axn.axn.axn .axn-ready,
-  .axn.axn.axn .axn-spec,
   .axn.axn.axn .axn-rvw,
   .axn.axn.axn .axn-fin {
     padding-top: 45px;
@@ -2387,5 +2386,624 @@ body:has(.axn-lp-header) [data-site-header]{display:none}
 /* Phones (<768px): Thinkitive's mobile page-title size (matches the site-wide phone scale in globals.css). */
 @media (max-width:767px){.axn.axn.axn.axn .axn-dhero__h1,.axn.axn.axn.axn .axn-h1{font-size:calc(18px + 1.8vw);line-height:1.3}}
 
-/* Desktop hero top: header + shared page gap (matches the other inner pages). */
-@media (min-width:1181px){.axn.axn .axn-dhero__grid{padding-top:calc(var(--header-height) + var(--page-hero-gap, 56px))}}
+/* =====================================================================
+   HERO (this page only): homepage heading + homepage Google rating block,
+   and a desktop layout sized to the viewport height so the hero and the
+   stat band sit on one screen. Everything is scoped to .axn-dhero / .axn-hero-pc.
+   ===================================================================== */
+/* Heading: same size curve, weight, leading and tracking as the homepage h1 (phones keep the shared phone rule above). */
+@media (min-width:768px){
+  .axn.axn.axn.axn.axn .axn-dhero__h1{font-size:clamp(34px,4.6vw,64px);font-weight:700;line-height:1.15;letter-spacing:-1px}
+}
+
+/* Google rating: homepage layout and type, in the page's dark ink instead of the homepage's white-on-video. */
+.axn.axn.axn.axn.axn .axn-dhero__rating{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.axn.axn.axn.axn.axn .axn-dhero__proof .axn-dhero__glogo{width:40px;height:40px;flex:none}
+.axn.axn.axn.axn.axn .axn-dhero__rating-body{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}
+.axn.axn.axn.axn.axn .axn-dhero__rating-label{font-size:16px;font-weight:600;color:var(--axn-ink)}
+.axn.axn.axn.axn.axn .axn-dhero__rating-row{display:flex;align-items:center;gap:8px}
+.axn.axn.axn.axn.axn .axn-dhero__rating-row strong{font-size:17px;font-weight:600;color:var(--axn-ink)}
+.axn.axn.axn.axn.axn .axn-dhero__gstars{display:flex;gap:2px;color:#F0B800}
+.axn.axn.axn.axn.axn .axn-dhero__proof .axn-dhero__gstars svg{width:15px;height:15px}
+.axn.axn.axn.axn.axn .axn-dhero__rating-n{font-size:14px;color:var(--axn-body)}
+@media (min-width:1181px){
+  .axn.axn.axn.axn.axn .axn-dhero__proof .axn-dhero__glogo{width:44px;height:44px}
+}
+
+/* One screen on desktop: spacing follows the viewport height. The stat band overlaps the hero's last 84px,
+   so the bottom padding keeps ~20-56px of air above it. */
+@media (min-width:1181px){
+  .axn.axn .axn-dhero__grid{padding-top:calc(var(--header-height) + clamp(12px, 3.5vh - 10px, 48px));padding-bottom:clamp(100px, 14vh - 20px, 140px);gap:clamp(40px,4vw,56px)}
+  .axn.axn.axn.axn.axn .axn-dhero__copy{gap:clamp(18px,2.6vh,28px)}
+  .axn.axn.axn.axn.axn .axn-dhero__proof{padding-top:clamp(14px,2.2vh,22px)}
+}
+/* Short laptop screens (e.g. 1366x768): a little tighter still. */
+@media (min-width:1181px) and (max-height:800px){
+  .axn.axn.axn.axn.axn .axn-dhero__copy{gap:14px}
+  .axn.axn.axn.axn.axn .axn-dhero__proof{padding-top:12px}
+}
+
+/* =====================================================================
+   HERO OFFER CARD (this page's hero only): tinted header with title + price,
+   amber offer note, two-column checklist, full-width CTA.
+   ===================================================================== */
+.axn .axn-hero-pc{display:flex;flex-direction:column;overflow:hidden;width:100%;max-width:540px;margin-inline:auto;border-radius:28px;background:#fff;border:1px solid #E3EBF5;color:var(--axn-ink);box-shadow:0 1px 2px rgba(16,24,40,.05),0 30px 60px -32px rgba(16,69,141,.45)}
+.axn .axn-hero-pc__head{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px);padding:clamp(18px,2.8vh,28px) 30px clamp(16px,2.4vh,24px);background:linear-gradient(180deg,#EDF3FF 0%,#F6F9FF 100%);border-bottom:1px solid #E3EBF5}
+.axn .axn-hero-pc__top{display:flex;align-items:center;gap:12px}
+.axn .axn-hero-pc__star{flex:none;color:var(--axn-blue)}
+.axn.axn.axn.axn.axn .axn-hero-pc__name{margin:0;font-family:var(--axn-h);font-size:clamp(19px,1.5vw,22px);font-weight:800;line-height:1.25;letter-spacing:-.02em;color:var(--axn-ink)}
+.axn .axn-hero-pc__price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.axn .axn-hero-pc__was{font-family:var(--axn-h);font-size:20px;font-weight:600;color:#7A8699;text-decoration-thickness:2px}
+.axn .axn-hero-pc__now{font-family:var(--axn-h);font-size:clamp(38px,3.4vw,48px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--axn-ink)}
+.axn .axn-hero-pc__save{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:#E2F5EA;color:#0D7C55;font-size:14px;line-height:1.2;white-space:nowrap}
+.axn .axn-hero-pc__save strong{font-weight:700;letter-spacing:.02em}
+.axn .axn-hero-pc__main{display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);padding:clamp(16px,2.6vh,24px) 30px clamp(16px,2.4vh,24px)}
+.axn.axn.axn.axn.axn .axn-hero-pc__offer{display:flex;align-items:flex-start;gap:12px;margin:0;padding:clamp(10px,1.6vh,16px) 18px;border-radius:12px;background:#FFF6E3;font-size:15px;font-weight:400;line-height:1.55;color:#3A4558}
+.axn .axn-hero-pc__offer strong{color:#9A6100;font-weight:700}
+.axn .axn-hero-pc__timer{flex:none;margin-top:2px;color:#D18E0B}
+.axn .axn-hero-pc__list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(8px,1.4vh,14px) 24px;margin:0;padding:0;list-style:none}
+.axn .axn-hero-pc__list li{position:relative;padding-left:28px;font-size:15px;line-height:1.4;color:var(--axn-ink)}
+.axn .axn-hero-pc__list li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:4px;background:var(--axn-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 7.8'/%3E%3C/svg%3E") center/14px no-repeat}
+.axn.axn.axn.axn.axn .axn-hero-pc__fine{margin:0;text-align:center;font-size:13px;line-height:1.4;color:#5B6678}
+@media (max-width:480px){
+  .axn .axn-hero-pc{border-radius:22px}
+  .axn .axn-hero-pc__head,.axn .axn-hero-pc__main{padding-inline:18px}
+  .axn .axn-hero-pc__now{font-size:36px}
+  .axn .axn-hero-pc__was{font-size:18px}
+  .axn.axn.axn.axn.axn .axn-hero-pc__offer{font-size:14px;padding:12px 14px}
+}
+/* Short laptop screens: keep the card within the first screen. */
+@media (min-width:1181px) and (max-height:800px){
+  .axn .axn-hero-pc__now{font-size:38px}
+  .axn .axn-hero-pc__list li{font-size:14.5px;line-height:1.35}
+  }
+
+/* =====================================================================
+   TOP GAP + HEADINGS (this page only)
+   ===================================================================== */
+/* The landing header is 86px tall (6px strip + 12px top pad + 64px pill + 4px bottom pad, the same 80px header box as the homepage), but the hero only pulled up by
+   the 80px site value, leaving a 22px white band above it. Using the real height lets the hero start at the top of the page. */
+.axn{--header-height:86px}
+
+/* Headings: 40px, in the homepage's heading style (Manrope, h1 bold / h2 semibold, -1px tracking). Phones scale down
+   from 40px so long headings don't wrap into five lines at 320-430px. Card and step titles (h3) keep their own sizes. */
+:is(.axn,#axn-reviews,#axn-faq):is(.axn,#axn-reviews,#axn-faq):is(.axn,#axn-reviews,#axn-faq) :is(h1,h2),
+.axn.axn.axn.axn.axn :is(.axn-dhero__h1,.axn-h1,.axn-h2,.axn-h2--ref,.axn-rvw__h,.axn-states__h,.axn-fin__h,.axn-spec__name){
+  font-family:var(--font-manrope),Manrope,Arial,sans-serif;font-size:clamp(30px,8vw,40px);font-weight:600;line-height:1.3;letter-spacing:-1px}
+:is(.axn,#axn-reviews,#axn-faq):is(.axn,#axn-reviews,#axn-faq):is(.axn,#axn-reviews,#axn-faq) h1,
+.axn.axn.axn.axn.axn :is(.axn-dhero__h1,.axn-h1){font-weight:700;line-height:1.15}
+@media (min-width:768px){
+  :is(.axn,#axn-reviews,#axn-faq):is(.axn,#axn-reviews,#axn-faq):is(.axn,#axn-reviews,#axn-faq) :is(h1,h2),
+  .axn.axn.axn.axn.axn :is(.axn-dhero__h1,.axn-h1,.axn-h2,.axn-h2--ref,.axn-rvw__h,.axn-states__h,.axn-fin__h,.axn-spec__name){font-size:40px}
+}
+
+/* Header booking button (shared homepage button design): one line on phones; the arrow drops out below 420px to make room. */
+.axn-lp-header header > div > a:last-child{white-space:nowrap}
+@media (max-width:419px){.axn-lp-header header > div > a:last-child svg{display:none}}
+
+/* =====================================================================
+   STAT BAND now sits below the Google Reviews (no longer overlapping the hero), and the hero's two columns share one height.
+   ===================================================================== */
+.axn.axn.axn .axn-statband{margin-top:0;background:#fff;padding-block:clamp(40px,5vw,72px)}
+/* Hero: no room reserved for the old overlap. */
+.axn.axn.axn .axn-dhero__grid{padding-bottom:clamp(40px,5vw,72px)}
+/* Side by side (desktop): both columns stretch to the same height; the copy's first and last rows sit on the card's top and bottom edges. */
+@media (min-width:1181px){
+  .axn.axn.axn .axn-dhero__grid{align-items:stretch}
+  .axn.axn.axn .axn-dhero__copy{justify-content:space-between;gap:20px}
+  .axn.axn.axn .axn-dhero__side{display:flex;flex-direction:column}
+  .axn.axn.axn .axn-dhero__side .axn-hero-pc{flex:1 1 auto}
+}
+
+/* =====================================================================
+   STAT STRIP inside the hero's left column: compact white card under the Google rating, ending level with the price card.
+   ===================================================================== */
+.axn.axn.axn .axn-statband--inline{margin:0;padding:0;background:none;z-index:auto}
+.axn.axn.axn .axn-statband--inline .axn-statband__grid{border-radius:18px;box-shadow:0 18px 36px -26px rgba(11,37,75,.35)}
+.axn.axn.axn .axn-statband--inline .axn-statband__c{gap:2px;padding:14px 16px}
+.axn.axn.axn.axn.axn .axn-statband--inline .axn-statband__n{font-size:clamp(20px,1.6vw,24px);line-height:1.15}
+.axn.axn.axn.axn.axn .axn-statband--inline .axn-statband__l{font-size:12px;line-height:1.35}
+@media (max-width:900px){
+  .axn.axn.axn .axn-statband--inline .axn-statband__c{padding:12px 14px}
+  .axn.axn.axn.axn.axn .axn-statband--inline .axn-statband__n{font-size:22px}
+}
+
+/* =====================================================================
+   HERO spacing: more air under the header, roomier hero buttons. Left column and card still share one top/bottom edge (see above).
+   ===================================================================== */
+@media (min-width:1181px){
+  .axn.axn.axn .axn-dhero__grid{padding-top:calc(var(--header-height) + clamp(28px,5vh,56px));padding-bottom:clamp(40px,6vh,72px)}
+}
+@media (max-width:1180px){
+  .axn.axn.axn .axn-dhero__grid{padding-top:calc(var(--header-height) + 32px)}
+}
+
+/* =====================================================================
+   HERO balance (desktop): wider text column, price card filling its column (right-aligned), so the stat labels stay on one line
+   and the two sides read as one composition. Backgrounds untouched.
+   ===================================================================== */
+@media (min-width:1181px){
+  .axn.axn.axn .axn-dhero__grid{gap:clamp(40px,4vw,64px)}
+  .axn.axn.axn .axn-dhero__copy{flex:1.25 1 0;max-width:none}
+  .axn.axn.axn .axn-dhero__side{flex:1 1 0;max-width:600px;margin-left:auto}
+  .axn.axn.axn .axn-dhero__side .axn-hero-pc{max-width:none;margin-inline:0;width:100%}
+  .axn.axn.axn .axn-dhero__lead{max-width:34em}
+  .axn.axn.axn .axn-dhero__proof{padding-top:clamp(16px,2.4vh,24px)}
+  .axn.axn.axn .axn-statband--inline .axn-statband__c{padding:16px 18px}
+  .axn.axn.axn.axn.axn .axn-statband--inline .axn-statband__l{font-size:11.5px;white-space:nowrap}
+}
+
+/* =====================================================================
+   HERO TYPE = homepage hero: same heading size/weight/leading/tracking (h1 700, Manrope, -1px) and the same subtitle
+   size and weight (19px phones, 26px from 768px, weight 500). Tighter, even gaps in the left column.
+   (#axn-top ids are only there to out-rank the earlier 40px heading rule.)
+   ===================================================================== */
+#axn-top#axn-top#axn-top .axn-dhero__h1{font-size:clamp(32px,8.4vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.5px}
+#axn-top#axn-top#axn-top .axn-dhero__lead{font-size:15px;font-weight:400;line-height:1.6;letter-spacing:normal}
+@media (min-width:768px){
+  #axn-top#axn-top#axn-top .axn-dhero__h1{font-size:clamp(40px,4.2vw,44px);line-height:1.15;letter-spacing:-1px}
+  #axn-top#axn-top#axn-top .axn-dhero__lead{font-size:22px;line-height:1.5}
+}
+@media (min-width:1181px){
+  .axn.axn.axn.axn .axn-dhero__copy{gap:16px}
+  .axn.axn.axn .axn-dhero__lead{max-width:none}
+  .axn.axn.axn .axn-dhero__proof{padding-top:18px}
+}
+
+/* Main heading scale (Thinkitive-style proportions, AXON brand kept): ~32-36px phones, 40-44px tablet, 48-56px desktop. */
+@media (min-width:1181px){
+  #axn-top#axn-top#axn-top .axn-dhero__h1{font-size:clamp(48px,3.9vw,56px);line-height:1.15;letter-spacing:-1px}
+}
+
+/* Hero paragraph: 22px / 1.5 / regular weight from 768px (15px on phones), Roboto. */
+@media (min-width:1181px){.axn.axn.axn .axn-dhero__lead{max-width:34em}}
+
+/* =====================================================================
+   HERO spacing pass (desktop): the price card is made compact so the left column no longer has to stretch its rows apart to match it.
+   Left rows keep one even gap; both columns still share the same top and bottom edge.
+   ===================================================================== */
+@media (min-width:1181px){
+  .axn.axn.axn.axn .axn-dhero__copy{gap:20px}
+  .axn.axn.axn .axn-dhero__proof{padding-top:16px}
+  .axn.axn.axn .axn-hero-pc__head{gap:8px;padding:16px 28px 14px}
+  .axn.axn.axn .axn-hero-pc__now{font-size:clamp(34px,2.9vw,42px)}
+  .axn.axn.axn .axn-hero-pc__main{gap:14px;padding:18px 28px 18px}
+  .axn.axn.axn.axn.axn .axn-hero-pc__offer{padding:10px 16px;font-size:14px;line-height:1.5}
+  .axn.axn.axn .axn-hero-pc__list{gap:8px 22px}
+  .axn.axn.axn .axn-hero-pc__list li{font-size:14.5px;line-height:1.35}
+  .axn.axn.axn.axn.axn .axn-hero-pc__fine{font-size:12.5px}
+}
+
+/* =====================================================================
+   HERO height + vertical balance
+   Desktop: the hero fills most of the first screen (capped, so tall monitors don't get a sea of empty space) and its content block
+   (left column + price card, equal heights) is centred in the space below the header, giving even air above and below.
+   ===================================================================== */
+@media (min-width:1181px){
+  .axn.axn.axn .axn-dhero{display:flex;flex-direction:column;justify-content:center;min-height:clamp(700px,calc(100svh - 24px),760px)}
+  .axn.axn.axn .axn-dhero__grid{width:100%;padding-top:calc(var(--header-height) + 56px);padding-bottom:48px}
+}
+@media (max-width:1180px){
+  .axn.axn.axn .axn-dhero__grid{padding-top:calc(var(--header-height) + 36px);padding-bottom:48px}
+}
+
+/* =====================================================================
+   HERO: taller and roomier (desktop). Larger min-height, more top/bottom padding, and a little more space inside the content
+   (left rows + price card) so the extra height is shared, not just empty margin. Columns still share one top/bottom edge.
+   ===================================================================== */
+@media (min-width:1181px){
+  .axn.axn.axn .axn-dhero{min-height:clamp(760px,100svh,860px)}
+  .axn.axn.axn .axn-dhero__grid{padding-top:calc(var(--header-height) + 60px);padding-bottom:60px}
+  .axn.axn.axn.axn .axn-dhero__copy{gap:24px}
+  .axn.axn.axn .axn-dhero__proof{padding-top:18px}
+  .axn.axn.axn .axn-hero-pc__head{gap:10px;padding:20px 30px 18px}
+  .axn.axn.axn .axn-hero-pc__main{gap:16px;padding:22px 30px 22px}
+  .axn.axn.axn.axn.axn .axn-hero-pc__offer{padding:12px 18px}
+  .axn.axn.axn .axn-hero-pc__list{gap:10px 24px}
+}
+@media (max-width:1180px){
+  .axn.axn.axn .axn-dhero__grid{padding-top:calc(var(--header-height) + 44px);padding-bottom:56px}
+}
+
+/* Hero paragraph on exactly three balanced lines (tablet and desktop); phones just balance their lines. */
+#axn-top#axn-top#axn-top .axn-dhero__lead{text-wrap:balance}
+@media (min-width:768px){
+  #axn-top#axn-top#axn-top .axn-dhero__lead{max-width:560px}
+}
+
+/* Hero heading: exactly three lines (A Clear ADHD / Diagnosis From / Home, In Days.) at every width. */
+.axn.axn.axn .axn-dhero__h1 .axn-dhero__hl{display:block;white-space:nowrap;color:var(--axn-ink)}
+@media (min-width:1181px){
+  #axn-top#axn-top#axn-top .axn-dhero__h1{max-width:none}
+  /* The card absorbs any extra height by spacing its rows, instead of leaving a gap at the bottom. */
+  .axn.axn.axn .axn-hero-pc__main{flex:1 1 auto;justify-content:space-between}
+}
+
+/* =====================================================================
+   HERO text on fixed lines.
+   Heading: "A Clear ADHD Diagnosis / From Home, In / Days."   Description: three sentences, one per line.
+   The copy column is a size container; the type size is the smaller of the usual size and the size at which the longest line
+   exactly fills the column (--h1-fit / --lead-fit are that line's width in em), so no line ever wraps or overflows.
+   ===================================================================== */
+.axn.axn.axn .axn-dhero__copy{container-type:inline-size}
+.axn.axn.axn .axn-dhero__ll{display:block;white-space:nowrap}
+/* --h1-fit = 11.2em (longest heading line), --lead-fit = 26.4em (longest description line). */
+#axn-top#axn-top#axn-top .axn-dhero__h1 .axn-dhero__hl{line-height:inherit}
+@media (max-width:767px){
+  #axn-top#axn-top#axn-top .axn-dhero__h1{font-size:min(clamp(32px,8.4vw,36px),calc(100cqw / 11.2))}
+}
+@media (min-width:768px) and (max-width:1180px){
+  #axn-top#axn-top#axn-top .axn-dhero__h1{font-size:min(clamp(40px,4.2vw,44px),calc(100cqw / 11.2))}
+}
+@media (min-width:1181px){
+  #axn-top#axn-top#axn-top .axn-dhero__h1{font-size:min(clamp(48px,3.9vw,56px),calc(100cqw / 11.2))}
+}
+/* Description: one sentence per line from 600px up; on phones the sentences stack but may wrap inside their own line. */
+@media (min-width:600px){
+  #axn-top#axn-top#axn-top .axn-dhero__lead{max-width:none;text-wrap:wrap;font-size:min(22px,calc(100cqw / 26.4));line-height:1.5}
+}
+@media (max-width:599px){
+  .axn.axn.axn .axn-dhero__ll{white-space:normal}
+}
+
+/* =====================================================================
+   HERO price card: rounder corners (reference look).
+   ===================================================================== */
+.axn.axn .axn-dhero{isolation:isolate}
+.axn.axn .axn-hero-pc{border-radius:32px}
+@media (max-width:480px){.axn.axn .axn-hero-pc{border-radius:24px}}
+
+/* =====================================================================
+   HEADER booking button only: subtle attention animation. A soft ring pulse, a light sweep across the button and a small arrow
+   nudge, all slow and quiet; switched off for visitors who prefer reduced motion, and paused while hovering. The hero buttons do not animate.
+   ===================================================================== */
+@keyframes axn-cta-pulse{
+  0%,100%{box-shadow:0 6px 18px rgba(37,120,202,.28),0 0 0 0 rgba(37,106,204,.40)}
+  65%{box-shadow:0 6px 18px rgba(37,120,202,.28),0 0 0 12px rgba(37,106,204,0)}
+}
+@keyframes axn-cta-shine{0%,60%{left:-60%}100%{left:140%}}
+@keyframes axn-cta-arrow{0%,60%,100%{transform:translateX(0)}75%{transform:translateX(4px)}}
+.axn-lp-header header > div > a:last-child{animation:axn-cta-pulse 2.8s ease-out infinite}
+.axn-lp-header header > div > a:last-child::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;z-index:15;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);animation:axn-cta-shine 4.2s ease-in-out infinite}
+.axn-lp-header header > div > a:last-child svg{animation:axn-cta-arrow 2.8s ease-in-out infinite}
+.axn-lp-header header > div > a:last-child:hover,
+.axn-lp-header header > div > a:last-child:focus-visible{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .axn-lp-header header > div > a:last-child,
+  .axn-lp-header header > div > a:last-child::after,
+  .axn-lp-header header > div > a:last-child svg{animation:none}
+}
+
+/* Stat labels may wrap on narrower laptops instead of being clipped by the strip. */
+@media (min-width:1181px) and (max-width:1439px){
+  .axn.axn.axn.axn.axn .axn-statband--inline .axn-statband__l{white-space:normal}
+}
+
+/* Hero heading weight: semi-bold. */
+#axn-top#axn-top#axn-top .axn-dhero__h1,
+#axn-top#axn-top#axn-top .axn-dhero__h1 span{font-weight:600}
+
+/* Hand-drawn style underline swoosh beneath "In Days." (inherits the blue text colour). */
+#axn-top#axn-top#axn-top .axn-dhero__hl > span{position:relative;display:inline-block}
+#axn-top#axn-top#axn-top .axn-dhero__hl > span::after{
+  content:"";position:absolute;left:2%;right:0;bottom:-.14em;height:.16em;pointer-events:none;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C50 3.5 120 2.5 198 5.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C50 3.5 120 2.5 198 5.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* Hero price card logo: blue brain icon in a white circle. */
+.axn .axn-hero-pc__logo{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--axn-blue);box-shadow:0 4px 14px rgba(37,106,204,.16),0 0 0 1px rgba(37,106,204,.08)}
+
+/* Compare cards: match the reference (white "hint" card, bright-blue "answer" card with a white list panel). */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__grid{max-width:1040px;gap:28px;align-items:stretch}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card{padding:36px 36px 38px;border-radius:26px;gap:0;overflow:hidden}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card:not(.axn-vs__card--hi){background:linear-gradient(180deg,#fff 0%,#F4F8FE 100%);border:1px solid #DCE6F5;box-shadow:0 1px 2px rgba(16,69,141,.05),0 22px 44px -28px rgba(16,69,141,.35)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi{padding:36px 4px 4px;border:0;background:linear-gradient(165deg,#3F8EEA 0%,#2A73DB 45%,#1F5FC4 100%);box-shadow:0 2px 4px rgba(24,84,180,.18),0 30px 56px -28px rgba(24,84,180,.6)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi>.axn-vs__k,.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi>.axn-vs__big{margin-left:32px;margin-right:32px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__k{align-self:flex-start;display:inline-block;padding:6px 14px;border-radius:999px;background:#DCE9FB;color:#2A6BD1;font-size:12px;font-weight:600;letter-spacing:.1em}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi .axn-vs__k{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;padding:5px 14px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card:not(.axn-vs__card--hi) .axn-vs__big{color:#0B2A5B}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi .axn-vs__big{color:#fff}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card:not(.axn-vs__card--hi) .axn-vs__list{border-top:1px solid #E1E9F5;color:#1E3A63}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi .axn-vs__list{flex:1;justify-content:center;margin-top:26px;padding:26px 32px;border-top:0;border-radius:22px;background:#fff;color:#0B2A5B;font-weight:500}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__ic{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#DCE6F5;color:#3A5A8C}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi .axn-vs__ic{background:#2A6BD1;color:#fff}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__list svg{width:12px;height:12px;margin-top:0!important}
+@media (max-width:768px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card{padding:28px 22px 30px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi{padding:28px 4px 4px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi>.axn-vs__k,.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi>.axn-vs__big{margin-left:20px;margin-right:20px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__card--hi .axn-vs__list{padding:22px 20px}
+}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-vs__big{font-weight:700}
+
+/* Pricing cards: match the reference (tinted blue / lavender cards, two-column check lists, purple package theme). */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc{max-width:1000px;gap:30px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card{padding:32px 28px 26px;border-radius:26px;background:linear-gradient(180deg,#F1F7FF 0%,#fff 46%);border:1.5px solid #BBD3F5}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card--hi{padding:32px 28px 26px;border:2px solid #7FAAEC;box-shadow:0 0 0 5px rgba(37,106,204,.07),0 36px 70px -40px rgba(37,106,204,.55)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi){background:linear-gradient(180deg,#F5F1FF 0%,#fff 46%);border-color:#D3C7F7;box-shadow:0 1px 2px rgba(91,63,208,.05),0 24px 48px -36px rgba(91,63,208,.45)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__ic{background:#fff;box-shadow:0 4px 14px rgba(37,106,204,.18),0 0 0 1px rgba(37,106,204,.08)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__ic{color:#6D4AE0;box-shadow:0 4px 14px rgba(109,74,224,.2),0 0 0 1px rgba(109,74,224,.1)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__tag{background:transparent;padding:0;color:#6D4AE0;font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:.01em}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__now{color:#2B2470}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__save{background:#EFE9FF;border-color:#DDD2FA;color:#5B3FD0}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card--hi .axn-pc__save{background:#E4EEFD;border-color:#CADCF8}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__offer{background:#F5F1FF;border-color:#E2D9FB}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__offer strong,
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__clock,
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__plus svg{color:#6D4AE0}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__clock{border-color:#E2D9FB}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__body{border-top:0;padding-top:4px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;font-size:14.5px;line-height:1.4}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__list li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23256ACC'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__list li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%237C5CE6'/%3E%3Cpath d='M7.5 12.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:560px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__list{grid-template-columns:minmax(0,1fr)}
+}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card--hi .axn-pc__offer{background:#E9F2FF;border-color:#D3E4FB;box-shadow:none}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card:not(.axn-pc__card--hi) .axn-pc__offer{background:#F1ECFF;box-shadow:none}
+
+/* Pricing cards: slightly wider for a more spacious look (desktop only; stacked layouts keep their own max-width). */
+@media (min-width:1025px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-pc{max-width:1120px;gap:36px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card,.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__card--hi{padding-inline:34px}
+}
+@media (max-width:1024px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-pc{max-width:600px;gap:36px}
+}
+
+/* Package card: breakdown + total lines. */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__break{display:flex;flex-direction:column;gap:6px;margin-top:-6px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-pc__total{font-weight:700;color:var(--axn-ink)}
+
+/* Doctor section, right column: bio card, icon credential cards and licence line (same design as the About page founder block). */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__creds{font-size:20px;font-weight:600;letter-spacing:0;line-height:1.3;color:#2374C9}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__bio{margin:0;width:100%;display:flex;flex-direction:column;gap:12px;padding:28px 32px;border-radius:28px;border:1px solid #CFE0F7;background:#EAF2FD;box-shadow:0 18px 44px -22px rgba(18,61,106,.28);font-size:16.5px;font-weight:500;font-style:italic;line-height:1.65;color:var(--axn-ink)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__bio p{margin:0}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__cards{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:28px;border:1px solid #CFE0F7;background:#EAF2FD;box-shadow:0 18px 44px -22px rgba(18,61,106,.28)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__cic{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#DCEBFB;color:#256ACC}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__card--1 .axn-spec__cic{background:#FDEEE0;color:#EA6A12}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__card--2 .axn-spec__cic{background:#DDF6EC;color:#16A34A}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__csep{flex:none;width:1px;height:56px;background:#D4DEEB}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__card p{margin:0;min-width:0;line-height:1.2}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__cv{display:block;font-size:21px;font-weight:700;color:var(--axn-ink)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__cl{display:block;margin-top:4px;font-size:14.5px;line-height:1.35;color:var(--axn-body)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__lic2{margin:0;display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.4;color:var(--axn-ink)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__lic2 svg{flex:none;margin-top:1px}
+@media (max-width:767px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__cards{grid-template-columns:minmax(0,1fr);gap:12px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__bio{padding:20px;border-radius:22px;font-size:15.5px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__card{border-radius:22px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-spec__lic2{font-size:15.5px}
+}
+
+/* =====================================================================
+   Coverage section: state list (left) + the homepage Contact-section map card (right)
+   ===================================================================== */
+.axn-cov{background:linear-gradient(249deg,#dfeaf4 24.89%,rgba(255,255,255,.2) 64.07%),#fff;padding:112px 0 96px;scroll-margin-top:90px}
+.axn-cov__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:stretch;width:100%;max-width:1388px;margin:0 auto;padding:0 24px}
+.axn-cov__left,.axn-cov__map{min-width:0}
+.axn-cov__left{background:transparent}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states{gap:24px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{column-count:3;column-gap:28px;padding:22px 26px;border-radius:24px;background:linear-gradient(180deg,#fff,#F7FAFD);border:1px solid rgba(16,69,141,.1);box-shadow:0 1px 2px rgba(16,69,141,.05),0 24px 48px -32px rgba(16,69,141,.25);font-size:14.5px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list li{padding:5px 0}
+@media (max-width:1180px){
+  .axn-cov{padding:84px 0 72px}
+  .axn-cov__grid{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@media (max-width:767px){
+  .axn-cov{padding:56px 0 52px}
+  .axn-cov__grid{padding:0 16px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{column-count:2;column-gap:20px;padding:18px 18px}
+}
+@media (max-width:400px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{column-count:1}
+}
+
+/* Coverage heading block: centred in its column. */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__head{align-items:center;text-align:center;max-width:none;width:100%}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__head .axn-eyebrow--ref{align-self:center}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__h::after{margin-inline:auto}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__sub{max-width:560px;margin-inline:auto}
+
+/* Coverage section: match the reference (left-aligned heading, blue label pill, wide 6-column list, map beside it). */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__head{align-items:flex-start;text-align:left;max-width:none;gap:14px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__head .axn-eyebrow--ref{align-self:flex-start;background:#DCE9FB;border:0;box-shadow:none;color:#2A6BD1;font-weight:700;letter-spacing:.08em}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__h{font-size:40px;line-height:1.2}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__h::after{margin-inline:0}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__sub{max-width:520px;margin-inline:0;font-size:16.5px;line-height:1.55;color:#4B5B73}
+@media (min-width:1181px){
+  .axn-cov__grid{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:56px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{column-count:6;column-gap:14px;padding:20px 18px;font-size:12.5px;column-rule:1px solid rgba(16,69,141,.1)}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list li{padding:5px 0;gap:6px;line-height:1.25}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list svg{width:12px;height:12px}
+}
+@media (min-width:768px) and (max-width:1180px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{column-count:4}
+}
+@media (max-width:767px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__h{font-size:30px}
+}
+
+/* Sections that open with a label pill (How it works, Compare, Pricing, Doctor, Coverage): drop the big top padding so each starts
+   right below the previous section's own bottom padding instead of stacking two 80px gaps. Backgrounds, layout and bottom spacing unchanged. */
+#axn-how#axn-how#axn-how,
+#axn-compare#axn-compare#axn-compare,
+#axn-pricing#axn-pricing#axn-pricing,
+#axn-doctor#axn-doctor#axn-doctor,
+section#axn-states#axn-states#axn-states{padding-top:24px}
+@media (max-width:767px){
+  #axn-how#axn-how#axn-how,
+  #axn-compare#axn-compare#axn-compare,
+  #axn-pricing#axn-pricing#axn-pricing,
+  #axn-doctor#axn-doctor#axn-doctor,
+  section#axn-states#axn-states#axn-states{padding-top:16px}
+}
+
+/* =====================================================================
+   Closing CTA: dark card with the animated neuron field (matches the reference landing page)
+   ===================================================================== */
+.axn.axn.axn.axn.axn.axn .axn-cta{background:linear-gradient(249deg,#dfeaf4 24.89%,rgba(255,255,255,.2) 64.07%),#fff;padding:72px 24px}
+.axn.axn.axn.axn.axn.axn .axn-cta__card{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:1200px;margin:0 auto;border-radius:22px;color:#fff;
+  background-image:radial-gradient(40% 60% at 90% 15%,rgba(79,147,230,.22),transparent 70%),linear-gradient(160deg,#10458d 0%,#0a2850 50%,#061a36 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 40px 80px -40px rgba(16,69,141,.55)}
+.axn.axn.axn.axn.axn.axn .axn-cta__neurons{position:absolute;inset:0;z-index:0;pointer-events:none}
+.axn.axn.axn.axn.axn.axn .axn-cta__neurons canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease-out}
+.axn.axn.axn.axn.axn.axn .axn-cta__neurons canvas[data-ready="true"]{opacity:1}
+.axn.axn.axn.axn.axn.axn .axn-cta__shade{position:absolute;inset:0;z-index:1;pointer-events:none}
+.axn.axn.axn.axn.axn.axn .axn-cta__shade--wide{display:none;background:radial-gradient(48% 60%,rgba(10,40,80,.6) 0%,rgba(10,40,80,.38) 50%,transparent 100%)}
+.axn.axn.axn.axn.axn.axn .axn-cta__shade--tall{background:linear-gradient(rgba(10,40,80,.6) 0%,rgba(10,40,80,.45) 60%,rgba(10,40,80,.18) 100%)}
+.axn.axn.axn.axn.axn.axn .axn-cta__body{position:relative;z-index:2;max-width:48rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:56px 24px;text-align:center}
+.axn.axn.axn.axn.axn.axn .axn-cta__h{margin:0;max-width:none;font-family:var(--axn-h);font-size:32px;font-weight:500;line-height:1.08;letter-spacing:-.028em;color:#fff;text-wrap:balance}
+.axn.axn.axn.axn.axn.axn .axn-cta__accent{color:#a9cbf5}
+.axn.axn.axn.axn.axn.axn .axn-cta__stack{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:32px;width:100%}
+.axn.axn.axn.axn.axn.axn .axn-cta__facts{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.75)}
+.axn.axn.axn.axn.axn.axn .axn-cta__facts span{display:flex;align-items:center;gap:12px}
+.axn.axn.axn.axn.axn.axn .axn-cta__facts i{display:block;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.35)}
+.axn.axn.axn.axn.axn.axn .axn-cta__ctas{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%}
+.axn.axn.axn.axn.axn.axn .axn-cta__ctas .axn-cta__link{justify-content:center;padding:8px;font-size:15px}
+.axn.axn.axn.axn.axn.axn .axn-cta__link,.axn.axn.axn.axn.axn.axn .axn-cta__link:hover,.axn.axn.axn.axn.axn.axn .axn-cta__link:focus{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:#fff;text-decoration:none;outline-offset:4px}
+.axn.axn.axn.axn.axn.axn .axn-cta__link svg{color:rgba(255,255,255,.55);transition:color .3s}
+.axn.axn.axn.axn.axn.axn .axn-cta__link:hover svg{color:#a9cbf5}
+.axn.axn.axn.axn.axn.axn .axn-cta__link span{position:relative;padding-bottom:2px}
+.axn.axn.axn.axn.axn.axn .axn-cta__link span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.axn.axn.axn.axn.axn.axn .axn-cta__link:hover span::after,.axn.axn.axn.axn.axn.axn .axn-cta__link:focus-visible span::after{transform:scaleX(1);transform-origin:left}
+.axn.axn.axn.axn.axn.axn .axn-cta__screener{margin:-6px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;font-size:14px;color:rgba(255,255,255,.6)}
+@media (min-width:640px){
+  .axn.axn.axn.axn.axn.axn .axn-cta__card{border-radius:28px}
+  .axn.axn.axn.axn.axn.axn .axn-cta__shade--wide{display:block}
+  .axn.axn.axn.axn.axn.axn .axn-cta__shade--tall{display:none}
+  .axn.axn.axn.axn.axn.axn .axn-cta__body{padding:clamp(56px,8vw,104px) clamp(24px,6vw,80px)}
+  .axn.axn.axn.axn.axn.axn .axn-cta__ctas{flex-direction:row;align-items:center;width:auto}
+  .axn.axn.axn.axn.axn.axn .axn-cta__ctas .axn-cta__link{padding:8px}
+}
+@media (min-width:768px){
+  .axn.axn.axn.axn.axn.axn .axn-cta__h{font-size:40px}
+}
+@media (max-width:767px){
+  .axn.axn.axn.axn.axn.axn .axn-cta{padding:48px 16px}
+}
+@media (max-width:639px){
+  .axn.axn.axn.axn.axn.axn .axn-cta__facts{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .axn.axn.axn.axn.axn.axn .axn-cta__neurons canvas,.axn.axn.axn.axn.axn.axn .axn-cta__link span::after,.axn.axn.axn.axn.axn.axn .axn-cta__link svg{transition:none}
+}
+
+/* =====================================================================
+   Site-standard (Thinkitive-modelled) section spacing for every content section on this page:
+   vertical = var(--section-py) (80px desktop / 60px tablet / 45px phone, from globals.css), horizontal = the Container's
+   1372px max width with 16px side gutters. Same values the homepage sections use. Design and layout are unchanged.
+   ===================================================================== */
+#axn-how#axn-how#axn-how,
+#axn-compare#axn-compare#axn-compare,
+#axn-pricing#axn-pricing#axn-pricing,
+#axn-doctor#axn-doctor#axn-doctor,
+section#axn-states#axn-states#axn-states,
+section.axn-cta.axn-cta.axn-cta{padding-top:var(--section-py);padding-bottom:var(--section-py);padding-left:0;padding-right:0}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-wrap,.axn.axn.axn.axn.axn.axn.axn.axn .axn-wrap--d{max-width:1372px;padding-left:16px;padding-right:16px}
+.axn-cov__grid,.axn-cta__card{max-width:1372px}
+.axn-cov__grid{padding-left:16px;padding-right:16px}
+section.axn-cta.axn-cta.axn-cta{padding-left:16px;padding-right:16px}
+.axn-cta__card{max-width:1340px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-cta{padding:var(--section-py) 16px}
+
+/* Coverage heading: no blue underline bar. */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__h::after{content:none;display:none}
+
+/* Coverage list: five equal groups side by side (no CSS column flow), and a larger map. */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-count:auto;column-gap:0;column-rule:0;padding:22px 8px;font-size:13px}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list ul{list-style:none;margin:0;padding:0 14px;min-width:0}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list ul+ul{border-left:1px solid rgba(16,69,141,.12)}
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list li{padding:5px 0;gap:7px;line-height:1.3;break-inside:auto}
+@media (min-width:1181px){
+  .axn-cov__grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:44px}
+  .axn-cov__map svg{max-width:680px}
+}
+@media (max-width:1180px){
+  .axn-cov__map svg{max-width:640px}
+}
+@media (max-width:767px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px;padding:16px 6px;font-size:14px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list ul:nth-child(odd){border-left:0}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list ul:nth-child(even){border-left:1px solid rgba(16,69,141,.12)}
+}
+@media (max-width:400px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{grid-template-columns:minmax(0,1fr)}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list ul{border-left:0!important}
+}
+
+/* Hero dots: a bit darker in the top-left corner, fading out gradually toward the bottom (and the right). */
+.axn.axn.axn.axn.axn .axn-dhero::before{
+  background-image:radial-gradient(rgba(16,69,141,.34) 1px,transparent 1.4px);
+  -webkit-mask-image:radial-gradient(ellipse 90% 110% at 0% 0%,#000 0%,rgba(0,0,0,.55) 38%,transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 110% at 0% 0%,#000 0%,rgba(0,0,0,.55) 38%,transparent 78%)}
+
+/* Phones: the state list is two balanced columns (the five desktop groups flow into two), down to 320px. */
+@media (max-width:767px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{display:block;column-count:2;column-gap:18px;column-rule:1px solid rgba(16,69,141,.12);padding:16px 18px;font-size:14px}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list ul{display:contents}
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list li{break-inside:avoid;padding:5px 0}
+}
+@media (max-width:400px){
+  .axn.axn.axn.axn.axn.axn.axn.axn .axn-states__list{display:block;column-count:2;column-gap:12px;padding:14px 12px;font-size:13px}
+}
+
+/* ── Online page: coverage is a single full-width column (no map on this page) ── */
+.axn-cov .axn-cov__grid.axn-cov__grid.axn-cov__grid.axn-cov__grid.axn-cov__grid{grid-template-columns:minmax(0,1fr)}
+
+/* Section 2 (How it works): the reference has no label pill above the heading. */
+#axn-how#axn-how#axn-how .axn-eyebrow{display:none}
+
+/* Section 3 (Compare): the reference has no label pill above the heading. */
+#axn-compare#axn-compare#axn-compare .axn-eyebrow{display:none}
+
+/* Section 4 (Pricing): the reference has no label pill above the heading. */
+#axn-pricing#axn-pricing#axn-pricing .axn-eyebrow{display:none}
+
+/* Dr. Dodini section: the reference has no label pill above the name. */
+#axn-doctor#axn-doctor#axn-doctor .axn-eyebrow{display:none}
+
+/* States list: plain list with filled green circle checks and a pale-blue note (no card, no column dividers). */
+#axn-states#axn-states#axn-states .axn-states__list{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;gap:0 24px;font-size:16px;color:#2B3A55}
+#axn-states#axn-states#axn-states .axn-states__list ul{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+#axn-states#axn-states#axn-states .axn-states__list li{gap:12px;font-size:16px;line-height:1.3;color:#2B3A55;font-weight:400}
+#axn-states#axn-states#axn-states .axn-states__list svg{flex:none;width:16px;height:16px;padding:3px;border-radius:50%;background:#0D7C66;color:#fff;stroke:#fff;margin:0}
+#axn-states#axn-states#axn-states .axn-states__note{background:#F0F4FB;border:0;border-radius:14px;color:#2B3A55;padding:16px 20px;font-size:14.5px;line-height:1.6;box-shadow:none}
+#axn-states#axn-states#axn-states .axn-states__note strong{color:#0F1B2E;font-weight:700}
+#axn-states#axn-states#axn-states .axn-states__list{column-rule:0}
+#axn-states#axn-states#axn-states .axn-states__list::before,#axn-states#axn-states#axn-states .axn-states__list::after{display:none}
+
+/* "Not available yet" note: amber-brown text (same as the state-checker message). */
+#axn-states#axn-states#axn-states .axn-states__note,#axn-states#axn-states#axn-states .axn-states__note strong{color:#8A5200}
+
+/* Two-colour headings (same navy + primary blue as the homepage section headings). */
+.axn.axn.axn.axn.axn.axn.axn.axn .axn-h2__ac,.axn-h2__ac.axn-h2__ac.axn-h2__ac{color:#2578ca}
+#axn-top#axn-top#axn-top .axn-dhero__h1 span{color:#2578ca}
+
+/* Map: "Not yet" states are hatched (clearly different from the blue available states); hover no longer turns them blue. */
+.axn .axn-st:not(.is-yes){fill:url(#axn-hatch)}
+.axn .axn-st:not(.is-yes):hover{fill:url(#axn-hatch);opacity:.75}
+.axn .axn-st.is-sel{fill:#0D7C66}
+.axn .axn-mapcard__key .is-off{background:repeating-linear-gradient(45deg,#E4EAF3 0 2px,#AEBBD0 2px 3.5px);border:1px solid #AEBBD0}
+/* The PSYPACT badge straddles the card's top-left corner instead of covering the map. */
+.axn .axn-dhero__float{top:-34px;left:-28px}
+/* Coverage anchor: the page already offsets anchors by the header height. */
+#axn-states#axn-states#axn-states{scroll-margin-top:0}
+
+/* PSYPACT badge: glass panel centred vertically on the left side of the map (inside the map wrapper). */
+.axn .axn-map-wrap{position:relative}
+.axn.axn.axn .axn-dhero__float{position:absolute;top:0;bottom:0;left:10px;right:auto;margin-block:auto;height:fit-content;max-width:calc(100% - 20px);z-index:2;
+  background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 34px -12px rgba(16,69,141,.28),inset 0 1px 0 rgba(255,255,255,.75)}
+@media (max-width:767px){.axn.axn.axn .axn-dhero__float{left:6px;gap:8px;padding:8px 12px 8px 8px;border-radius:14px}
+  .axn.axn.axn .axn-dhero__float-ic{width:32px;height:32px;border-radius:10px}
+  .axn.axn.axn .axn-dhero__float-ic svg{width:18px;height:18px}}
+.axn.axn.axn .axn-dhero__float{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-color:rgba(255,255,255,.85)}
+.axn.axn.axn .axn-dhero__float strong{color:#0B254B}
+.axn.axn.axn .axn-dhero__float small{color:#4A5B78}
+/* Tablet and desktop: the badge overlaps the card's left edge (38px outside it), centred on the map. Phones keep it inside the card. */
+@media (min-width:768px){.axn.axn.axn .axn-dhero__float{left:-65px}}

@@ -2952,3 +2952,10 @@ section.alp-cta.alp-cta.alp-cta{padding-left:16px;padding-right:16px}
 @media (max-width:400px){
   .alp.alp.alp.alp.alp.alp.alp.alp .alp-states__list{display:block;column-count:2;column-gap:12px;padding:14px 12px;font-size:13px}
 }
+
+/* "Not available yet" note: amber-brown text (same as the state-checker message). */
+#alp-states#alp-states#alp-states .alp-states__note,#alp-states#alp-states#alp-states .alp-states__note strong{color:#8A5200}
+
+/* Two-colour headings (same navy + primary blue as the homepage section headings). */
+.alp.alp.alp.alp.alp.alp.alp.alp .alp-h2__ac,.alp-h2__ac.alp-h2__ac.alp-h2__ac{color:#2578ca}
+#alp-top#alp-top#alp-top .alp-dhero__h1 .alp-dhero__hl span{color:#2578ca}

@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
  * Interactive US map + searchable state dropdown. The map shapes, the listbox and the availability message all read the
  * same `selected` state, so picking a state in one place updates the others.
  */
-export function StateChecker({ bookHref }: { bookHref: string }) {
+export function StateChecker({ bookHref, children }: { bookHref: string; children?: React.ReactNode }) {
   const [selected, setSelected] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -113,12 +113,19 @@ export function StateChecker({ bookHref }: { bookHref: string }) {
         </p>
       </div>
 
+      <div className="axn-map-wrap">
       <svg
         className="axn-map"
         viewBox="0 0 975 610"
         role="img"
         aria-label="Map of the United States showing the 43 states and DC where AXON offers online ADHD evaluations"
       >
+        <defs>
+          <pattern id="axn-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="7" height="7" fill="#E4EAF3" />
+            <rect width="2" height="7" fill="#AEBBD0" />
+          </pattern>
+        </defs>
         <g className="axn-map__states">
           {mapStates.map((s) => (
             <path
@@ -137,6 +144,8 @@ export function StateChecker({ bookHref }: { bookHref: string }) {
           <circle cx={hit?.cx ?? 0} cy={hit?.cy ?? 0} r="6" fill="#FFFFFF" stroke="#0D7C66" strokeWidth="3" />
         </g>
       </svg>
+      {children}
+      </div>
 
       <div className="axn-checker">
         <div className="axn-checker__row">

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { bookingHref, headerNav } from "@/content/adhd-assessment-lp";
 import { site } from "@/content/site";
+import { LpNavLinks } from "@/components/layout/LpNavLinks";
 import { ButtonLink } from "@/components/ui/Button";
 
 /**
@@ -29,15 +30,7 @@ export function AlpHeader() {
           </Link>
 
           <nav aria-label="On this page" className="hidden lg:absolute lg:top-0 lg:left-1/2 lg:flex lg:h-full lg:-translate-x-1/2">
-            <ul className="flex items-stretch gap-1 font-sans xl:gap-2">
-              {headerNav.map((item) => (
-                <li key={item.href} className="flex items-center">
-                  <a href={item.href} className="rounded-pill px-2 py-1.5 text-[14.5px] leading-[1.2] font-normal whitespace-nowrap text-ink-menu transition-colors duration-200 hover:text-brand xl:px-3 xl:text-[16px]">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <LpNavLinks items={headerNav} />
           </nav>
 
           <ButtonLink href={bookingHref("header-cta")} variant="primary" className="max-xs:w-auto">

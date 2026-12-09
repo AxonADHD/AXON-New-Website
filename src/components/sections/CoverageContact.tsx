@@ -100,13 +100,19 @@ export function StateCoverage() {
           Available
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <i className="size-2.5 rounded-[3px] bg-[#D5DEEB]" />
+          <i className="size-2.5 rounded-[3px] border border-[#AEBBD0] bg-[repeating-linear-gradient(45deg,#E4EAF3_0_2px,#AEBBD0_2px_3.5px)]" />
           Not yet
         </span>
       </p>
 
       <div ref={mapRef} className="relative flex flex-1 flex-col justify-center py-3">
         <svg viewBox="0 0 975 610" role="img" aria-label="Map of the United States showing the states where AXON offers online ADHD evaluations. Select a state to check availability." className="mx-auto h-auto w-full lg:max-w-[560px]">
+          <defs>
+          <pattern id="cov-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="7" height="7" fill="#E4EAF3" />
+            <rect width="2" height="7" fill="#AEBBD0" />
+          </pattern>
+        </defs>
           <g>
             {drawOrder.map((st) => {
               const on = availableStates.includes(st.name);
@@ -126,7 +132,7 @@ export function StateCoverage() {
                     "cursor-pointer transition-[fill] duration-300",
                     sel
                       ? cn("stroke-white stroke-[1.5]", on ? "fill-[#0D7C66]" : "fill-[#6B7C95]")
-                      : cn("stroke-white stroke-[1.2]", on ? "fill-[#256ACC] hover:fill-[#4B87E0]" : "fill-[#D5DEEB] hover:fill-[#7FA9E8]"),
+                      : cn("stroke-white stroke-[1.2]", on ? "fill-[#256ACC] hover:fill-[#4B87E0]" : "fill-[url(#cov-hatch)] hover:opacity-75"),
                   )}
                 >
                 </path>
@@ -148,6 +154,7 @@ export function StateCoverage() {
           </div>
         )}
       </div>
+
 
       <div className="rounded-[22px] border border-white bg-white/90 p-3.5 shadow-[0_14px_34px_-14px_rgba(37,106,204,.35)] sm:p-4">
         <label id={`${uid}-label`} htmlFor={`${uid}-state`} className="px-1 text-[16px] font-semibold text-navy">

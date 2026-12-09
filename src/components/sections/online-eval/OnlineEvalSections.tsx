@@ -1,4 +1,4 @@
-import { Award, BadgeCheck, Check, Clock, Phone, ShieldCheck, Video, X } from "lucide-react";
+import { Award, BadgeCheck, Check, CheckCircle2, Clock, GraduationCap, Laptop, Phone, ShieldCheck, Users, Video, X } from "lucide-react";
 import Image from "next/image";
 import {
   bookingHref,
@@ -17,10 +17,21 @@ import {
 } from "@/content/online-evaluation";
 import { availableStates } from "@/content/us-map";
 import { links } from "@/content/site";
+import { NeuronCanvas } from "@/components/sections/adhd-assessment-lp/NeuronCanvas";
 import { ReviewsCarousel } from "./ReviewsCarousel";
 import { StateChecker } from "./StateChecker";
 import { ButtonLink } from "@/components/ui/Button";
 
+
+/** Heading whose last `tail` words use the accent colour (the homepage's two-colour heading style). The text itself is unchanged. */
+function AccentTail({ text, tail, cls }: { text: string; tail: number; cls: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.slice(0, -tail).join(" ")} <span className={cls}>{words.slice(-tail).join(" ")}</span>
+    </>
+  );
+}
 
 export function EvalHero() {
   return (
@@ -43,9 +54,9 @@ export function EvalHero() {
             <ButtonLink href={bookingHref("hero-cta")} variant="primary">
               Book My Online Evaluation
             </ButtonLink>
-            <a className="axn-dhero__link" href="#axn-how">
+            <ButtonLink href="#axn-how" variant="outline">
               See How it Works
-            </a>
+            </ButtonLink>
           </div>
           <div className="axn-dhero__proof axn-rise axn-d4">
             <span className="axn-dhero__rating">
@@ -73,38 +84,42 @@ export function EvalHero() {
               FSA accepted
             </span>
           </div>
+          <StatBand inline />
         </div>
 
         <div id="axn-book" className="axn-dhero__side axn-rise axn-d2">
-          <StateChecker bookHref={bookingHref("state-checker-book")} />
-          <div className="axn-dhero__float axn-hide-sm" aria-hidden="true">
-            <span className="axn-dhero__float-ic">
-              <ShieldCheck size={22} strokeWidth={2} color="#0D7C66" />
-            </span>
-            <span className="t">
-              <strong>PSYPACT authorized</strong>
-              <small>+ licensed in VA and NY</small>
-            </span>
-          </div>
+          <StateChecker bookHref={bookingHref("state-checker-book")}>
+            <div className="axn-dhero__float" aria-hidden="true">
+              <span className="axn-dhero__float-ic">
+                <ShieldCheck size={22} strokeWidth={2} color="#0D7C66" />
+              </span>
+              <span className="t">
+                <strong>PSYPACT authorized</strong>
+                <small>+ licensed in VA and NY</small>
+              </span>
+            </div>
+          </StateChecker>
         </div>
       </div>
     </section>
   );
 }
 
-export function StatBand() {
-  return (
-    <section className="axn-statband" aria-label="At a glance">
-      <div className="axn-wrap axn-wrap--d">
-        <div className="axn-statband__grid">
-          {statBand.map((s) => (
-            <div key={s.n} className="axn-statband__c">
-              <span className="axn-statband__n">{s.n}</span>
-              <span className="axn-statband__l">{s.l}</span>
-            </div>
-          ))}
+/** 4-up stat strip. `inline` renders it inside the hero's left column (no page wrapper); otherwise it is a full-width section. */
+export function StatBand({ inline = false }: { inline?: boolean }) {
+  const grid = (
+    <div className="axn-statband__grid">
+      {statBand.map((s) => (
+        <div key={s.n} className="axn-statband__c">
+          <span className="axn-statband__n">{s.n}</span>
+          <span className="axn-statband__l">{s.l}</span>
         </div>
-      </div>
+      ))}
+    </div>
+  );
+  return (
+    <section className={inline ? "axn-statband axn-statband--inline" : "axn-statband"} aria-label="At a glance">
+      {inline ? grid : <div className="axn-wrap axn-wrap--d">{grid}</div>}
     </section>
   );
 }
@@ -155,7 +170,7 @@ export function HowItWorks() {
       <div className="axn-wrap axn-wrap--d axn-stack axn-reveal" style={{ gap: 64 }}>
         <div className="axn-head axn-head--wide">
           <span className="axn-eyebrow axn-eyebrow--ref">How it works</span>
-          <h2 className="axn-h2 axn-h2--ref">Four steps. No waiting room.</h2>
+          <h2 className="axn-h2 axn-h2--ref">Four steps. <span className="axn-h2__ac">No waiting room.</span></h2>
           <p className="axn-body">Book today, and most people have their report within days of the Zoom visit.</p>
         </div>
         <div className="axn-flow__wrap">
@@ -195,7 +210,7 @@ export function Compare() {
       <div className="axn-wrap axn-wrap--d axn-stack axn-reveal" style={{ gap: 56 }}>
         <div className="axn-head axn-head--wide">
           <span className="axn-eyebrow axn-eyebrow--ref">A full evaluation, not a quiz</span>
-          <h2 className="axn-h2 axn-h2--ref">Online quizzes can&apos;t diagnose ADHD. This can.</h2>
+          <h2 className="axn-h2 axn-h2--ref">Online quizzes can&apos;t diagnose ADHD. <span className="axn-h2__ac">This can.</span></h2>
           <p className="axn-body">
             A free screener tells you whether to look closer. An evaluation gives you an answer you can act on with your doctor, school or employer.
           </p>
@@ -207,7 +222,9 @@ export function Compare() {
             <ul className="axn-vs__list">
               {quizCard.items.map((t) => (
                 <li key={t}>
-                  <X size={20} strokeWidth={2.2} color="#B4BFCE" aria-hidden="true" style={{ flex: "none", marginTop: 3 }} />
+                  <span className="axn-vs__ic" aria-hidden="true">
+                    <X size={12} strokeWidth={3} />
+                  </span>
                   {t}
                 </li>
               ))}
@@ -219,7 +236,9 @@ export function Compare() {
             <ul className="axn-vs__list">
               {evalCard.items.map((t) => (
                 <li key={t}>
-                  <Check size={20} strokeWidth={2.4} color="#9FE3D2" aria-hidden="true" style={{ flex: "none", marginTop: 3 }} />
+                  <span className="axn-vs__ic" aria-hidden="true">
+                    <Check size={12} strokeWidth={3.4} />
+                  </span>
                   {t}
                 </li>
               ))}
@@ -231,20 +250,20 @@ export function Compare() {
   );
 }
 
-function Offer({ text }: { text: string }) {
+function Offer({ text, within = "within 24 hours" }: { text: string; within?: string }) {
   return (
     <p className="axn-pc__offer">
       <span className="axn-pc__clock" aria-hidden="true">
         <Clock size={16} strokeWidth={2.2} />
       </span>
       <span>
-        {text} <strong>within 24 hours</strong> after finishing your free screening.
+        {text} <strong>{within}</strong> after finishing your free screening.
       </span>
     </p>
   );
 }
 
-function PriceRow({ was, now, saveText }: { was: string; now: string; saveText: string }) {
+function PriceRow({ was, now, saveText, label = "Save 10%", sr = "With 10% off: " }: { was: string; now: string; saveText: string; label?: string; sr?: string }) {
   return (
     <div className="axn-pc__price">
       <del className="axn-pc__was">
@@ -252,12 +271,12 @@ function PriceRow({ was, now, saveText }: { was: string; now: string; saveText: 
         {was}
       </del>
       <span className="axn-pc__now">
-        <span className="axn-vh">With 10% off: </span>
+        <span className="axn-vh">{sr}</span>
         {now}
       </span>
       <span className="axn-pc__save">
-        <strong>Save 10%</strong>
-        <small>{saveText}</small>
+        <strong>{label}</strong>
+        {saveText ? <small>{saveText}</small> : null}
       </span>
     </div>
   );
@@ -268,13 +287,12 @@ export function Pricing() {
     <section id="axn-pricing" className="axn-sec axn-sec--white axn-sec--ref axn-pc-sec" aria-labelledby="axn-pc-h">
       <div className="axn-wrap axn-wrap--d axn-pc-wrap axn-reveal">
         <div className="axn-head axn-head--wide axn-pc-head">
-          <span className="axn-eyebrow axn-eyebrow--ref axn-pc-eyebrow">Pricing</span>
           <h2 className="axn-h2 axn-h2--ref" id="axn-pc-h">
-            Choose Your Next Step
+            Choose Your <span className="axn-h2__ac">Next Step</span>
           </h2>
           <p className="axn-body">
-            Start with a free screening to get clarity. If you complete the comprehensive evaluation payment <strong>within 24 hours</strong>, you&apos;ll
-            receive <strong>10% off.</strong>
+            Start with a free screening to get clarity. If you complete the comprehensive evaluation payment <strong>within 10 minutes</strong>, you&apos;ll
+            receive <strong>$50 off.</strong>
           </p>
         </div>
 
@@ -296,8 +314,8 @@ export function Pricing() {
                 <h3 className="axn-pc__name">{evaluationPlan.name}</h3>
               </div>
             </div>
-            <PriceRow was={evaluationPlan.was} now={evaluationPlan.now} saveText={evaluationPlan.saveText} />
-            <Offer text={evaluationPlan.offer} />
+            <PriceRow was={evaluationPlan.was} now={evaluationPlan.now} saveText={evaluationPlan.saveText} label="Save $50" sr="With $50 off: " />
+            <Offer text={evaluationPlan.offer} within="within 10 minutes" />
             <div className="axn-pc__body">
               <ul className="axn-pc__list">
                 {evaluationPlan.features.map((f) => (
@@ -307,7 +325,7 @@ export function Pricing() {
             </div>
             <div className="axn-pc__foot">
               <ButtonLink href={bookingHref("pricing-evaluation")} variant="primary" className="w-full">
-                Get 10% Off My Evaluation
+                Get $50 Off My Evaluation
               </ButtonLink>
               <p className="axn-pc__fine">
                 Secure &amp; confidential <span aria-hidden="true">•</span> Clinician-led <span aria-hidden="true">•</span> Superbills provided
@@ -327,9 +345,19 @@ export function Pricing() {
                 <h3 className="axn-pc__name">{packagePlan.name}</h3>
               </div>
             </div>
-            <PriceRow was={packagePlan.was} now={packagePlan.now} saveText={packagePlan.saveText} />
-            <p className="axn-pc__break">{packagePlan.breakdown}</p>
-            <Offer text={packagePlan.offer} />
+            <PriceRow was={packagePlan.was} now={packagePlan.now} saveText={packagePlan.saveText} label="Save $50" sr="With $50 off: " />
+            <p className="axn-pc__break">
+              {packagePlan.breakdown}
+              <strong className="axn-pc__total">{packagePlan.total}</strong>
+            </p>
+            <p className="axn-pc__offer">
+              <span className="axn-pc__clock" aria-hidden="true">
+                <Clock size={16} strokeWidth={2.2} />
+              </span>
+              <span>
+                Complete your payment <strong>within 10 minutes</strong> and <strong>save $50</strong> (on the comprehensive evaluation).
+              </span>
+            </p>
             <div className="axn-pc__body">
               <p className="axn-pc__plus">
                 <Check size={16} strokeWidth={2.8} aria-hidden="true" />
@@ -382,25 +410,33 @@ export function Specialist() {
         <div className="axn-spec__body">
           <span className="axn-eyebrow axn-eyebrow--ref">Who leads your care</span>
           <div className="axn-spec__id">
-            <h2 className="axn-spec__name">{doctor.name}</h2>
+            <h2 className="axn-spec__name"><AccentTail text={doctor.name} tail={2} cls="axn-h2__ac" /></h2>
             <div className="axn-spec__creds">{doctor.creds}</div>
           </div>
-          <figure className="axn-spec__quote">
-            <svg width="30" height="24" viewBox="0 0 30 24" fill="#256ACC" aria-hidden="true">
-              <path d="M0 24V14.4C0 6.2 4.1 1.4 12.2 0l1.4 3.4C9.3 4.6 7.1 7.2 6.8 11H12v13H0zm16.4 0V14.4C16.4 6.2 20.5 1.4 28.6 0L30 3.4c-4.3 1.2-6.5 3.8-6.8 7.6h5.2v13h-12z" />
-            </svg>
-            <blockquote>{doctor.quote}</blockquote>
-          </figure>
-          <div className="axn-spec__stats">
-            {doctor.stats.map((s) => (
-              <div key={s.v}>
-                <div className="axn-spec__stat">{s.v}</div>
-                <div className="axn-spec__statl">{s.l}</div>
-              </div>
+          <blockquote className="axn-spec__bio">
+            {doctor.bio.map((p) => (
+              <p key={p}>{p}</p>
             ))}
-          </div>
-          <p className="axn-spec__licrow">
-            <BadgeCheck size={20} strokeWidth={2} color="#0D7C66" aria-hidden="true" />
+          </blockquote>
+          <ul className="axn-spec__cards">
+            {doctor.stats.map((s, i) => {
+              const Icon = [GraduationCap, Users, Laptop][i] ?? GraduationCap;
+              return (
+                <li key={s.v} className={`axn-spec__card axn-spec__card--${i}`}>
+                  <span className="axn-spec__cic" aria-hidden="true">
+                    <Icon size={30} strokeWidth={1.6} />
+                  </span>
+                  <span className="axn-spec__csep" aria-hidden="true" />
+                  <p>
+                    <span className="axn-spec__cv">{s.v}</span>
+                    <span className="axn-spec__cl">{s.l}</span>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="axn-spec__lic2">
+            <CheckCircle2 size={26} strokeWidth={1.8} color="#16A34A" aria-hidden="true" />
             <span>{doctor.license}</span>
           </p>
         </div>
@@ -421,52 +457,35 @@ export function PatientReviews() {
 
 export function StatesCovered() {
   return (
-    <section id="axn-states" className="axn-sec axn-sec--white axn-sec--ref axn-sec--nt">
-      <div className="axn-wrap axn-wrap--d axn-reveal">
-        <div className="axn-states">
-          <div className="axn-states__head">
-            <span className="axn-eyebrow axn-eyebrow--ref">States we cover</span>
-            <h2 className="axn-states__h">{statesCovered.heading}</h2>
-            <p className="axn-states__sub">{statesCovered.sub}</p>
-          </div>
-          <ul className="axn-states__list">
-            {availableStates.map((s) => (
-              <li key={s}>
-                <Check size={14} strokeWidth={3} color="#0D7C66" aria-hidden="true" />
-                {s}
-              </li>
-            ))}
-          </ul>
-          <p className="axn-states__note">
-            <strong>Not available yet:</strong> {statesCovered.note}
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function FaqSection() {
-  return (
-    <section id="axn-faq" className="axn-sec axn-sec--white axn-faq-sec">
-      <div className="axn-wrap axn-wrap--d axn-stack axn-stack--36">
-        <h2 className="axn-h2 axn-center">Before you book</h2>
-        <div className="axn-faq">
-          {faqs.map((f) => (
-            <div key={f.q} className="axn-faq__item">
-              <h3 className="axn-faq__q">{f.q}</h3>
-              <p className="axn-faq__a">{f.a[0].type === "p" ? f.a[0].text : ""}</p>
+    <section id="axn-states" className="axn-cov">
+      <div className="axn-cov__grid axn-reveal">
+        <div className="axn axn-cov__left">
+          <div className="axn-states">
+            <div className="axn-states__head">
+              <span className="axn-eyebrow axn-eyebrow--ref">States we cover</span>
+              <h2 className="axn-states__h"><AccentTail text={statesCovered.heading} tail={4} cls="axn-h2__ac" /></h2>
+              <p className="axn-states__sub">{statesCovered.sub}</p>
             </div>
-          ))}
-        </div>
-        <div className="axn-faq-cta">
-          <span>Still have a question?</span>
-          <ButtonLink href={onlineEval.phoneHref} variant="outline">
-            Call <span className="axn-tel">+1 {onlineEval.phone}</span>
-          </ButtonLink>
-          <ButtonLink href={bookingHref("faq-cta")} variant="primary">
-            Book Your Evaluation · $577
-          </ButtonLink>
+            {/* Split into five even groups (9 states each) so every column is the same length. */}
+            <div className="axn-states__list">
+              {Array.from({ length: 5 }, (_, c) => {
+                const size = Math.ceil(availableStates.length / 5);
+                return (
+                  <ul key={c}>
+                    {availableStates.slice(c * size, (c + 1) * size).map((st) => (
+                      <li key={st}>
+                        <Check size={14} strokeWidth={3} color="#0D7C66" aria-hidden="true" />
+                        {st}
+                      </li>
+                    ))}
+                  </ul>
+                );
+              })}
+            </div>
+            <p className="axn-states__note">
+              <strong>Not available yet:</strong> {statesCovered.note}
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -474,27 +493,43 @@ export function FaqSection() {
 }
 
 export function FinalCta() {
+  const facts = ["$577 flat fee", "FSA accepted", "No referral needed"];
   return (
-    <section className="axn-fin" aria-labelledby="axn-fin-h">
-      <div className="axn-fin__card">
-        <h2 className="axn-fin__h" id="axn-fin-h">
-          Get a clear answer about ADHD, from home.
-        </h2>
-        <p className="axn-fin__p">$577 flat fee · FSA accepted · No referral needed</p>
-        <div className="axn-fin__ctas">
-          <span className="axn-fin__ring">
-            <ButtonLink href={bookingHref("final-cta")} variant="primary">
-              Book my online evaluation
-            </ButtonLink>
-          </span>
-          <a className="axn-fin__call" href={onlineEval.phoneHref}>
-            <Phone size={18} strokeWidth={2.2} aria-hidden="true" />
-            call {onlineEval.phone}
-          </a>
+    <section className="axn-cta" aria-labelledby="axn-cta-h">
+      <div className="axn-cta__card">
+        <NeuronCanvas className="axn-cta__neurons" />
+        <div className="axn-cta__shade axn-cta__shade--wide" aria-hidden="true" />
+        <div className="axn-cta__shade axn-cta__shade--tall" aria-hidden="true" />
+        <div className="axn-cta__body">
+          <h2 className="axn-cta__h" id="axn-cta-h">
+            Get a clear answer about ADHD, <span className="axn-cta__accent">from home.</span>
+          </h2>
+          <div className="axn-cta__stack">
+            <p className="axn-cta__facts">
+              {facts.map((f, i) => (
+                <span key={f}>
+                  {i > 0 && <i aria-hidden="true" />}
+                  {f}
+                </span>
+              ))}
+            </p>
+            <div className="axn-cta__ctas">
+              <ButtonLink href={bookingHref("final-cta")} variant="white">
+                Book my online evaluation
+              </ButtonLink>
+              <a className="axn-cta__link" href={onlineEval.phoneHref}>
+                <Phone size={16} strokeWidth={2} aria-hidden="true" />
+                <span>call {onlineEval.phone}</span>
+              </a>
+            </div>
+            <p className="axn-cta__screener">
+              <span>Not ready yet?</span>
+              <a className="axn-cta__link" href={links.freeScreening}>
+                <span>Take the free ADHD screener</span>
+              </a>
+            </p>
+          </div>
         </div>
-        <p className="axn-fin__sub">
-          Not ready yet? <a href={links.freeScreening}>Take the free ADHD screener</a>
-        </p>
       </div>
     </section>
   );
