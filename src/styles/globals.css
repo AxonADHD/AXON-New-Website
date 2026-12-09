@@ -1473,3 +1473,22 @@ main {
   from { opacity: 0; transform: translateY(14px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
+
+/* The blog FAQ accordion and hashtag row are rebuilt by the page with their own Tailwind classes. The article element rules
+   above are unlayered, so they would beat those classes (the h3 margin added ~38px above every question, the p margin a
+   gap under answers and none above the tags); keep them off these two blocks so every post gets the same spacing. */
+.axon-article .axon-faq h3 {
+  margin: 0;
+}
+.axon-article .axon-faq p {
+  margin: 0;
+}
+.axon-article .axon-faq p + p {
+  margin-top: 0.75rem;
+}
+.axon-article .axon-tags {
+  margin: 1.6rem 0 0;
+}
+.axon-article .axon-tags span {
+  font-weight: 500 !important;
+}

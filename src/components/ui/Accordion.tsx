@@ -85,7 +85,7 @@ const styles: Record<
     ),
   },
   article: {
-    list: "flex flex-col gap-3",
+    list: "flex flex-col gap-2.5",
     item: (open) => cn("overflow-hidden rounded-xl border border-[#e3e8ee] bg-white transition-[box-shadow] duration-200", open && "shadow-[0_6px_18px_rgba(16,40,60,.07)]"),
     button: () => "flex w-full items-center gap-3 px-4 py-3.5 text-left text-[15px] leading-[1.5] font-normal text-[#37475a] sm:px-[18px] sm:py-4 sm:text-[16px] lg:text-[17px]",
     title: "min-w-0 flex-1",

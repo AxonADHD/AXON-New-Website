@@ -141,7 +141,36 @@ export function processArticleHtml(raw: string, featured?: ImageAsset) {
       return "";
     });
     html = before + html.slice(wrapper.end);
+  } else {
+    // Same block after the WordPress editor flattened it (classes and divs stripped, wpautop added <p>/<br>):
+    // "<h2>FAQ</h2>" then "<p><button>Q</button></p>" + answer paragraphs per question, then a paragraph of hashtags.
+    const head = /<h2[^>]*>\s*(Frequently Asked Questions[^<]*?)\s*<\/h2>/i.exec(html);
+    if (head) {
+      const item = /\s*<p>\s*<button[^>]*>([\s\S]*?)<\/button>\s*<\/p>((?:\s*<p>(?!(?:\s|<br\s*\/?>)*#)(?:(?!<button)[\s\S])*?<\/p>)+)/y;
+      let end = head.index + head[0].length;
+      item.lastIndex = end;
+      for (let m = item.exec(html); m; m = item.exec(html)) {
+        faqs.push({ q: stripTags(m[1].replace(/⌄/g, "")), html: m[2].trim() });
+        end = item.lastIndex;
+      }
+      if (faqs.length) {
+        const hashtags = /\s*<p>((?:\s|<br\s*\/?>)*#[^<]+(?:(?:\s|<br\s*\/?>)+#[^<]+)*)(?:\s|<br\s*\/?>)*<\/p>/y;
+        hashtags.lastIndex = end;
+        const h = hashtags.exec(html);
+        if (h) {
+          for (const t of h[1].matchAll(/#([^\s<#]+)/g)) tags.push(`#${decodeEntities(t[1])}`);
+          end = hashtags.lastIndex;
+        }
+        faqTitle = decodeEntities(head[1]);
+        html = html.slice(0, head.index) + html.slice(end);
+      }
+    }
+    // The flattened share buttons and author card (the page renders its own) left at the end of the article.
+    const share = /<h4[^>]*>\s*Share\s*<\/h4>/i.exec(html);
+    if (share && /Aaron Dodini/.test(html.slice(share.index)) && stripTags(html.slice(share.index)).length < 300) html = html.slice(0, share.index);
   }
+  // One numbering style for every post ("Q1.", "Q2."...), whether the source wrote "1.", "Q1." or nothing.
+  faqs.forEach((f, i) => (f.q = `Q${i + 1}. ${f.q.replace(/^Q?\s*\d+\s*[.):-]\s*/i, "")}`));
 
   const headings: Array<{ id: string; text: string; level: 2 | 3 }> = [];
   const used = new Set<string>();
@@ -153,6 +182,9 @@ export function processArticleHtml(raw: string, featured?: ImageAsset) {
     headings.push({ id, text, level: Number(level) as 2 | 3 });
     return `<h${level}${attrs.replace(/\sid="[^"]*"/i, "")} id="${id}">${inner}</h${level}>`;
   });
+
+  // Empty paragraphs (wpautop wraps removed comments/scripts in <p>) only add gaps.
+  html = html.replace(/<p[^>]*>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>/gi, "");
 
   return { html: localiseLinks(html).trim(), headings, faqs, faqTitle, tags, faqSchema: schema };
 }
@@ -195,7 +227,8 @@ function toPost(p: WpPost): BlogPost {
     excerpt: truncate(excerpt, 180),
     description: truncate(excerpt, 160),
     image,
-    tags: wpTags.length ? wpTags : postTags.length ? postTags : categories.map((c) => c.name),
+    // Shown as hashtags; category names are written like the posts' own ("ADHD in Adults" → "#ADHDInAdults").
+    tags: wpTags.length ? wpTags : postTags.length ? postTags : categories.map((c) => `#${c.name.split(/[^A-Za-z0-9]+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("")}`),
     body: [],
     categories,
     ...page,

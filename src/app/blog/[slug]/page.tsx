@@ -76,13 +76,13 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           <div className="axon-article">
             {wp ? <div dangerouslySetInnerHTML={{ __html: post.html ?? "" }} /> : <Blocks blocks={content} />}
             {faqCount > 0 && (
-              <section aria-labelledby="faq">
+              <section aria-labelledby="faq" className="axon-faq">
                 <h2 id="faq">{faqTitle}</h2>
                 <Accordion variant="article" items={faqAccordion} defaultOpen={0} />
               </section>
             )}
             {tags.length > 0 && (
-              <p className="mt-[1.6rem] flex flex-wrap gap-2 border-t border-[#e3e8ee] pt-[1.2rem] sm:gap-2.5">
+              <p className="axon-tags mt-[1.6rem] flex flex-wrap gap-2 border-t border-[#e3e8ee] pt-[1.2rem] sm:gap-2.5">
                 {tags.map((t) => (
                   <span key={t} className="inline-block rounded-md border border-[#e2e6ea] bg-[#f7f8fa] px-[11px] py-1.5 text-[14px] leading-[1.2] font-medium text-[#0669ff] sm:px-3.5 sm:py-[7px] sm:text-[16px]">
                     {t}

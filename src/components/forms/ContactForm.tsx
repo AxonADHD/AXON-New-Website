@@ -29,7 +29,7 @@ export function ContactForm({ placeholders = false, submitArrow = true }: { plac
   const onSubmit = async (data: ContactInput) => {
     setServerError(null);
     try {
-      const res = await fetch("/api/contact/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const res = await fetch("/api/contact/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, pageUrl: window.location.href, pageName: document.title }) });
       const json = (await res.json()) as { message?: string; fieldErrors?: Partial<Record<keyof ContactInput, string[]>> };
       if (!res.ok) {
         if (json.fieldErrors) {
