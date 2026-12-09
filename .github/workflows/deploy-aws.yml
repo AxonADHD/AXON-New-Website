@@ -44,6 +44,8 @@ jobs:
       - name: Build (Next.js + OpenNext)
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+          # shared with the WordPress snippet (docs/wordpress/axon-revalidate.php); see src/app/api/revalidate/route.ts
+          WORDPRESS_REVALIDATE_SECRET: ${{ secrets.WORDPRESS_REVALIDATE_SECRET }}
         run: npx -y @opennextjs/aws@4.2.2 build
 
       - uses: aws-actions/configure-aws-credentials@v6

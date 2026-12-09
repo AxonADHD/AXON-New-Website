@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // Shared secret for /api/revalidate (WordPress calls it when posts change). Set as a GitHub secret and passed to the build
+  // by deploy-aws.yml; inlined into the server code only (nothing in the browser reads it). Unset: runtime env is used.
+  ...(process.env.WORDPRESS_REVALIDATE_SECRET ? { env: { WORDPRESS_REVALIDATE_SECRET: process.env.WORDPRESS_REVALIDATE_SECRET } } : {}),
   partialPrefetching: true,
   turbopack: {
     rules: {
