@@ -1523,3 +1523,8 @@ main {
 .axon-article .axon-tags span {
   font-weight: 500 !important;
 }
+
+/* "Thank You!" dialog: gentle pop-in. */
+@keyframes ty-pop { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.ty-dialog[open] { animation: ty-pop .32s cubic-bezier(.16, 1, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .ty-dialog[open] { animation: none; } }

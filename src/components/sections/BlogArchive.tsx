@@ -127,7 +127,8 @@ export async function BlogArchive({ page, categorySlug }: { page: number; catego
           {posts.length === 0 && <p className="rounded-[6px] border border-[#E2E5E8] bg-white p-6 text-[16px] text-body">No articles in this category yet.</p>}
           <Pagination current={page} total={totalPages} base={archiveBase(categorySlug)} />
         </div>
-        <aside className="flex flex-col gap-5 p-2.5 md:w-[30%]">
+        {/* Mobile (below md): only the articles are shown, so the Categories / Recent posts widgets are hidden. Unchanged from md up. */}
+        <aside className="flex flex-col gap-5 p-2.5 max-md:hidden md:w-[30%]">
           <div className={widgetBox}>
             <h2 className={`${widgetTitle} border-b-0`}>Categories</h2>
             <nav aria-label="Categories">

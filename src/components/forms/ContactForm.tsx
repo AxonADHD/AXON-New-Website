@@ -101,7 +101,7 @@ export function ContactForm({ placeholders = false, submitArrow = true }: { plac
         </p>
       </form>
 
-      <Modal open={success} onClose={closeModal} title="Thank You!">
+      <Modal open={success} onClose={closeModal} title="Thank You!" variant="success">
         <p>Thank you for contacting us. Your message has been successfully submitted.</p>
         <p className="mt-2">Our team will get back to you as soon as possible.</p>
       </Modal>

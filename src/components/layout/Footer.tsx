@@ -37,16 +37,10 @@ const complianceBadgesMeta: Record<string, { label: string; alt: string }> = {
   },
 };
 
-/** Glassy icon tile + uppercase title + short accent bar (column heading). */
-function FooterHeading({ title, icon: Icon }: { title: string; icon: LucideIcon }) {
+/** Uppercase column heading (the icon tile that used to sit beside it was removed; `icon` is kept so callers are unchanged). */
+function FooterHeading({ title }: { title: string; icon?: LucideIcon }) {
   return (
     <h2 className="flex items-center gap-4 font-display text-[18px] font-extrabold tracking-[0.04em] text-white uppercase lg:h-[68px]">
-      <span
-        aria-hidden
-        className="grid size-12 shrink-0 place-items-center rounded-[14px] border border-white/10 bg-[linear-gradient(145deg,rgba(41,121,255,.45),rgba(13,45,99,.6))] shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_10px_24px_-10px_rgba(0,120,255,.6)] sm:size-[52px]"
-      >
-        <Icon className="size-6 text-[#3B9BFF]" fill={Icon === Zap ? "currentColor" : "none"} strokeWidth={2} />
-      </span>
       <span>{title}</span>
     </h2>
   );

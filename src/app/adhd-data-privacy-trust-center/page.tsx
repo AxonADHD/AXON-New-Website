@@ -1,10 +1,11 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { Accordion } from "@/components/ui/Accordion";
+import { BannerBackdrop, bannerGradient } from "@/components/ui/BannerBackdrop";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import type { Faq } from "@/content/types";
-import { AxtcFaqAccordion } from "./AxtcFaqAccordion";
-import type { FaqItem } from "./AxtcFaqAccordion";
 import "./trust-center.css";
 import { SeoJsonLd } from "@/components/ui/SeoJsonLd";
 
@@ -17,7 +18,7 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const faqItems: FaqItem[] = [
+const faqItems: { q: string; a: ReactNode }[] = [
   {
     q: "Where is patient data stored?",
     a: "All Protected Health Information (PHI) is processed and stored exclusively within U.S. Amazon Web Services (AWS) infrastructure.",
@@ -103,6 +104,15 @@ const faqsForSchema: Faq[] = [
   },
 ];
 
+/** Pastel corner curve, as on the site's path cards. */
+function CardCurve() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 200 140" preserveAspectRatio="none" className="axtc-card__curve">
+      <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" />
+    </svg>
+  );
+}
+
 export default function AdhdDataPrivacyTrustCenterPage() {
   return (
     <div className="axtc" id="axtc-top">
@@ -161,7 +171,7 @@ export default function AdhdDataPrivacyTrustCenterPage() {
       </svg>
 
       {/* Hero Section */}
-      <header className="axtc-hero" aria-labelledby="axtc-h1">
+      <header className="axtc-hero page-hero-pt" aria-labelledby="axtc-h1">
         <div className="axtc-wrap axtc-hero__in">
           <div className="axtc-hero__grid">
             {/* Left Column: Text & CTAs */}
@@ -173,7 +183,7 @@ export default function AdhdDataPrivacyTrustCenterPage() {
                 TRUST &amp; COMPLIANCE
               </span>
 
-              <h1 className="axtc-hero__title" id="axtc-h1">
+              <h1 className="axtc-hero__title type-h1" id="axtc-h1">
                 <span className="axtc-hero__title-line1">AXON ADHD</span>
                 <span className="axtc-hero__title-line2">Trust Center</span>
               </h1>
@@ -250,11 +260,11 @@ export default function AdhdDataPrivacyTrustCenterPage() {
 
       {/* Main Content */}
       {/* 1. Certifications & Assessments */}
-      <section className="axtc-sec" id="axtc-assessments" aria-labelledby="axtc-h-assess">
+      <section className="axtc-sec section-py" id="axtc-assessments" aria-labelledby="axtc-h-assess">
         <div className="axtc-wrap">
-          <div className="axtc-head" data-axtc-r>
+          <div className="axtc-head reveal">
             <span className="axtc-eyebrow">Certifications &amp; Assessments</span>
-            <h2 className="axtc-h2" id="axtc-h-assess">
+            <h2 className="axtc-h2 type-h2" id="axtc-h-assess">
               Independently verified, <span className="axtc-ac">not just promised</span>
             </h2>
             <p className="axtc-lead">
@@ -262,7 +272,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
             </p>
           </div>
           <div className="axtc-grid axtc-grid--3">
-            <article className="axtc-card axtc-card--blue" data-axtc-r>
+            <article className="axtc-card axtc-card--tone-blue" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-shield" />
@@ -280,7 +291,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
                 By Aegisra Assurance LLP · September 2026
               </span>
             </article>
-            <article className="axtc-card axtc-card--green" data-axtc-r>
+            <article className="axtc-card axtc-card--tone-green" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-search" />
@@ -298,7 +310,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
                 By Scrut · September 2026
               </span>
             </article>
-            <article className="axtc-card axtc-card--orange" data-axtc-r>
+            <article className="axtc-card axtc-card--tone-orange" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-lock" />
@@ -317,10 +330,10 @@ export default function AdhdDataPrivacyTrustCenterPage() {
               </span>
             </article>
           </div>
-          <p className="axtc-chips-l" data-axtc-r>
+          <p className="axtc-chips-l" data-fx-item>
             Security and privacy controls aligned with
           </p>
-          <ul className="axtc-chips" data-axtc-r aria-label="Aligned frameworks">
+          <ul className="axtc-chips" data-fx-item aria-label="Aligned frameworks">
             <li>HIPAA</li>
             <li>HITECH Act</li>
             <li>SOC 2</li>
@@ -331,11 +344,11 @@ export default function AdhdDataPrivacyTrustCenterPage() {
       </section>
 
       {/* 2. Security Practices */}
-      <section className="axtc-sec axtc-sec--tint" id="axtc-practices" aria-labelledby="axtc-h-prac">
+      <section className="axtc-sec section-py axtc-sec--alt" id="axtc-practices" aria-labelledby="axtc-h-prac">
         <div className="axtc-wrap">
-          <div className="axtc-head" data-axtc-r>
+          <div className="axtc-head reveal">
             <span className="axtc-eyebrow">Security Practices</span>
-            <h2 className="axtc-h2" id="axtc-h-prac">
+            <h2 className="axtc-h2 type-h2" id="axtc-h-prac">
               How we <span className="axtc-ac">protect patient</span> information
             </h2>
             <p className="axtc-lead">
@@ -343,10 +356,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
             </p>
           </div>
           <div className="axtc-grid axtc-grid--3">
-            <article className="axtc-card axtc-card--tone-blue" data-axtc-r>
-              <svg aria-hidden="true" viewBox="0 0 200 140" preserveAspectRatio="none" className="axtc-card__curve">
-                <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" />
-              </svg>
+            <article className="axtc-card axtc-card--tone-blue" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-cloud" />
@@ -355,10 +366,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
               <h3>U.S.-Only Data Residency</h3>
               <p>All PHI is processed and stored exclusively within U.S. Amazon Web Services infrastructure.</p>
             </article>
-            <article className="axtc-card axtc-card--tone-green" data-axtc-r>
-              <svg aria-hidden="true" viewBox="0 0 200 140" preserveAspectRatio="none" className="axtc-card__curve">
-                <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" />
-              </svg>
+            <article className="axtc-card axtc-card--tone-green" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-lock" />
@@ -367,10 +376,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
               <h3>Data Protection</h3>
               <p>Safeguards that protect patient data in transit and at rest, in line with HIPAA and HITECH requirements.</p>
             </article>
-            <article className="axtc-card axtc-card--tone-purple" data-axtc-r>
-              <svg aria-hidden="true" viewBox="0 0 200 140" preserveAspectRatio="none" className="axtc-card__curve">
-                <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" />
-              </svg>
+            <article className="axtc-card axtc-card--tone-purple" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-key" />
@@ -379,10 +386,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
               <h3>Access Controls</h3>
               <p>Access to PHI is limited to authorized people with a legitimate need, following the minimum-necessary principle.</p>
             </article>
-            <article className="axtc-card axtc-card--tone-orange" data-axtc-r>
-              <svg aria-hidden="true" viewBox="0 0 200 140" preserveAspectRatio="none" className="axtc-card__curve">
-                <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" />
-              </svg>
+            <article className="axtc-card axtc-card--tone-orange" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-eye" />
@@ -391,10 +396,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
               <h3>Monitoring &amp; Audit Controls</h3>
               <p>Activity on systems that handle PHI is monitored and reviewed as part of our compliance program.</p>
             </article>
-            <article className="axtc-card axtc-card--tone-teal" data-axtc-r>
-              <svg aria-hidden="true" viewBox="0 0 200 140" preserveAspectRatio="none" className="axtc-card__curve">
-                <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" />
-              </svg>
+            <article className="axtc-card axtc-card--tone-blue" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-search" />
@@ -403,10 +406,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
               <h3>Independent Security Testing</h3>
               <p>Our platform has undergone an independent vulnerability assessment and penetration test against OWASP standards.</p>
             </article>
-            <article className="axtc-card axtc-card--tone-indigo" data-axtc-r>
-              <svg aria-hidden="true" viewBox="0 0 200 140" preserveAspectRatio="none" className="axtc-card__curve">
-                <path d="M200 0C150 20 150 80 95 105S20 130 0 140H200Z" />
-              </svg>
+            <article className="axtc-card axtc-card--tone-green" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-video" />
@@ -420,18 +421,18 @@ export default function AdhdDataPrivacyTrustCenterPage() {
       </section>
 
       {/* 3. HIPAA & Privacy */}
-      <section className="axtc-sec" id="axtc-hipaa" aria-labelledby="axtc-h-hipaa">
+      <section className="axtc-sec section-py" id="axtc-hipaa" aria-labelledby="axtc-h-hipaa">
         <div className="axtc-wrap">
-          <div className="axtc-head" data-axtc-r>
+          <div className="axtc-head reveal">
             <span className="axtc-eyebrow">HIPAA &amp; Privacy</span>
-            <h2 className="axtc-h2" id="axtc-h-hipaa">
+            <h2 className="axtc-h2 type-h2" id="axtc-h-hipaa">
               Built for healthcare <span className="axtc-ac">from day one</span>
             </h2>
             <p className="axtc-lead">
               AXON is a healthcare platform, so HIPAA is not an add-on: it shapes how we build, host and operate every part of the service.
             </p>
           </div>
-          <div className="axtc-baa" data-axtc-r>
+          <div className="axtc-baa" data-fx-item>
             <div className="axtc-baa__left">
               <ul className="axtc-checks">
                 <li>
@@ -521,35 +522,20 @@ export default function AdhdDataPrivacyTrustCenterPage() {
       </section>
 
       {/* 4. Data Residency Band */}
-      <section className="axtc-sec axtc-band" id="axtc-data" aria-labelledby="axtc-h-data">
-        {/* Ambient glow orbs */}
-        <div aria-hidden="true" className="axtc-band__glow axtc-band__glow--tr" />
-        <div aria-hidden="true" className="axtc-band__glow axtc-band__glow--bl" />
-
-        {/* Flowing curved wave shapes */}
-        <svg aria-hidden="true" viewBox="0 0 600 200" fill="none" preserveAspectRatio="none" className="axtc-band__wave axtc-band__wave--bl">
-          <path d="M0 70C140 70 240 150 400 185S560 200 600 200H0Z" fill="#23B8B0" fillOpacity=".4" />
-          <path d="M0 120C120 120 220 170 340 192S520 200 600 200H0Z" fill="#35D0C6" fillOpacity=".3" />
-          <path d="M0 70C140 70 240 150 400 185S560 200 600 200" stroke="#5FE6DC" strokeOpacity=".5" strokeWidth="1.5" />
-        </svg>
-
-        <svg aria-hidden="true" viewBox="0 0 600 200" fill="none" preserveAspectRatio="none" className="axtc-band__wave axtc-band__wave--tr">
-          <path d="M0 70C140 70 240 150 400 185S560 200 600 200H0Z" fill="#23B8B0" fillOpacity=".4" />
-          <path d="M0 120C120 120 220 170 340 192S520 200 600 200H0Z" fill="#35D0C6" fillOpacity=".3" />
-          <path d="M0 70C140 70 240 150 400 185S560 200 600 200" stroke="#5FE6DC" strokeOpacity=".5" strokeWidth="1.5" />
-        </svg>
+      <section className={`axtc-sec section-py axtc-band ${bannerGradient}`} id="axtc-data" aria-labelledby="axtc-h-data">
+        <BannerBackdrop />
 
         <div className="axtc-wrap axtc-band__in">
-          <div data-axtc-r>
+          <div data-fx-item>
             <span className="axtc-eyebrow">Data &amp; Privacy</span>
-            <h2 className="axtc-h2" id="axtc-h-data">
+            <h2 className="axtc-h2 type-h2" id="axtc-h-data">
               Your PHI stays in the <span className="axtc-ac">United States</span>
             </h2>
             <p className="axtc-lead">
               AXON is operated by Dodini Behavioral Health, P.L.L.C. Protected Health Information is handled under controls aligned with HIPAA, the HITECH Act, SOC&nbsp;2 and GDPR, and never leaves U.S. AWS infrastructure.
             </p>
           </div>
-          <div className="axtc-stats" data-axtc-r>
+          <div className="axtc-stats" data-fx-item>
             <div className="axtc-stat">
               <b>100%</b>
               <span>of PHI stored on U.S. AWS infrastructure</span>
@@ -571,17 +557,18 @@ export default function AdhdDataPrivacyTrustCenterPage() {
       </section>
 
       {/* 5. Reports & Documents */}
-      <section className="axtc-sec axtc-sec--tint" id="axtc-docs" aria-labelledby="axtc-h-docs">
+      <section className="axtc-sec section-py axtc-sec--alt" id="axtc-docs" aria-labelledby="axtc-h-docs">
         <div className="axtc-wrap">
-          <div className="axtc-head" data-axtc-r>
+          <div className="axtc-head reveal">
             <span className="axtc-eyebrow">Reports &amp; Documents</span>
-            <h2 className="axtc-h2" id="axtc-h-docs">
+            <h2 className="axtc-h2 type-h2" id="axtc-h-docs">
               Review <span className="axtc-ac">the evidence</span>
             </h2>
             <p className="axtc-lead">Full reports are available in our Trust Vault to verified requesters.</p>
           </div>
           <div className="axtc-grid axtc-grid--2">
-            <article className="axtc-card axtc-doc" data-axtc-r>
+            <article className="axtc-card axtc-doc" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-file" />
@@ -593,7 +580,8 @@ export default function AdhdDataPrivacyTrustCenterPage() {
                 <ButtonLink href="https://d06ba1928e.scrut.io/" target="_blank" rel="noopener" variant="outline">Request access</ButtonLink>
               </div>
             </article>
-            <article className="axtc-card axtc-doc" data-axtc-r>
+            <article className="axtc-card axtc-doc" data-fx-item>
+              <CardCurve />
               <div className="axtc-icon">
                 <svg className="axtc-ico" aria-hidden="true">
                   <use href="#axtc-i-file" />
@@ -606,18 +594,18 @@ export default function AdhdDataPrivacyTrustCenterPage() {
               </div>
             </article>
           </div>
-          <p className="axtc-note" data-axtc-r>
+          <p className="axtc-note" data-fx-item>
             Monitored continuously with Scrut Automation.
           </p>
         </div>
       </section>
 
       {/* 6. FAQ */}
-      <section className="axtc-sec" id="axtc-faq" aria-labelledby="axtc-h-faq">
+      <section className="axtc-sec section-py" id="axtc-faq" aria-labelledby="axtc-h-faq">
         <div className="axtc-wrap">
-          <div className="axtc-head text-center" data-axtc-r>
+          <div className="axtc-head reveal">
             <span className="axtc-eyebrow">FAQ</span>
-            <h2 className="axtc-h2" id="axtc-h-faq">
+            <h2 className="axtc-h2 type-h2" id="axtc-h-faq">
               Frequently Asked{" "}
               <span className="axtc-faq__accent">
                 Questions
@@ -642,7 +630,7 @@ export default function AdhdDataPrivacyTrustCenterPage() {
             </p>
           </div>
           <div className="axtc-faq">
-            <div className="axtc-faq__side" data-axtc-r>
+            <div className="axtc-faq__side">
               <div className="axtc-faq__aside-card">
                 <svg
                   aria-hidden="true"
@@ -706,7 +694,10 @@ export default function AdhdDataPrivacyTrustCenterPage() {
                 </div>
               </div>
             </div>
-            <AxtcFaqAccordion items={faqItems} />
+            <Accordion
+              variant="glassList"
+              items={faqItems.map((f) => ({ id: f.q, title: f.q, content: <p>{f.a}</p> }))}
+            />
           </div>
         </div>
       </section>
