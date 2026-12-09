@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 
 /** "Where we can see you online" card: blue = available, grey = not yet. The map and the state dropdown share one `selected` state, so each updates the other. */
-function StateCoverage() {
+export function StateCoverage() {
   const [selected, setSelected] = useState("");
   const uid = useId();
   const mapRef = useRef<HTMLDivElement>(null);

@@ -49,7 +49,7 @@ function PlanCard({ plan }: { plan: Plan }) {
     <article
       aria-labelledby={`plan-${plan.id}`}
       className={cn(
-        "relative flex h-full w-full min-w-0 flex-col rounded-[28px] p-6 transition-[transform,box-shadow] duration-300 ease-brand hover:-translate-y-1 xs:p-7 lg:p-8",
+        "relative flex h-full w-full min-w-0 flex-col rounded-[24px] p-5 transition-[transform,box-shadow] duration-300 ease-brand hover:-translate-y-1 xs:p-7 sm:rounded-[28px] lg:p-8",
         // The highlight and package variants replace the shared glass outright (cn doesn't merge conflicting classes).
         plan.highlight
           ? "border-2 border-primary-300 bg-[linear-gradient(160deg,rgba(255,255,255,.7)_0%,rgba(225,237,249,.5)_100%)] shadow-[0_0_0_4px_rgba(134,182,229,.18),0_30px_80px_rgba(37,120,202,.24),inset_0_1px_0_rgba(255,255,255,.95)] backdrop-blur-[20px]"
@@ -66,20 +66,20 @@ function PlanCard({ plan }: { plan: Plan }) {
       </div>
 
       {plan.highlight && plan.badge && (
-        <span className="absolute -top-4 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#5498DB_0%,#2578CA_55%,#1E64AA_100%)] px-5 py-2 text-[12.5px] font-semibold whitespace-nowrap text-white uppercase shadow-[0_10px_24px_rgba(37,120,202,.40)]">
+        <span className="absolute -top-4 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#5498DB_0%,#2578CA_55%,#1E64AA_100%)] px-4 py-2 text-[11.5px] sm:px-5 sm:text-[12.5px] font-semibold whitespace-nowrap text-white uppercase shadow-[0_10px_24px_rgba(37,120,202,.40)]">
           <Star aria-hidden className="size-3.5 fill-current" /> {plan.badge.label}
         </span>
       )}
 
-      <div className="relative flex items-start gap-4">
-        <span aria-hidden className={cn("grid size-16 shrink-0 place-items-center rounded-full border border-white/80 bg-white/80 backdrop-blur", a.icon)}>
-          <FeatureIcon name={plan.icon} className="size-8 stroke-[1.5]" />
+      <div className="relative flex items-start gap-3.5 sm:gap-4">
+        <span aria-hidden className={cn("grid size-14 shrink-0 place-items-center sm:size-16 rounded-full border border-white/80 bg-white/80 backdrop-blur", a.icon)}>
+          <FeatureIcon name={plan.icon} className="size-7 stroke-[1.5] sm:size-8" />
         </span>
         <div className="min-w-0 pt-0.5">
           {!plan.highlight && plan.badge && (
             <span className={cn("mb-2 inline-block rounded-full px-2.5 py-1 text-[11.5px] font-semibold", a.tag, plan.id === "screening" && "uppercase")}>{plan.badge.label}</span>
           )}
-          <h3 id={`plan-${plan.id}`} className="text-[21px] leading-[1.2] font-bold text-navy lg:text-[22px]">
+          <h3 id={`plan-${plan.id}`} className="text-[19px] leading-[1.25] font-bold text-balance text-navy sm:text-[21px] sm:leading-[1.2] lg:text-[22px]">
             {plan.name}
           </h3>
           {(plan.discounted ? plan.summary : plan.description) && (
@@ -90,12 +90,12 @@ function PlanCard({ plan }: { plan: Plan }) {
 
       {plan.discounted ? (
         <>
-          <div className="relative mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="text-[22px] font-semibold text-[#8A94A6] line-through" aria-label={`Regular price ${formatPrice(plan.price)}`}>
+          <div className="relative mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-6 sm:gap-x-4">
+            <span className="text-[18px] font-semibold text-[#8A94A6] line-through sm:text-[22px]" aria-label={`Regular price ${formatPrice(plan.price)}`}>
               {formatPrice(plan.price)}
             </span>
-            <span className={cn("text-[34px] leading-none font-extrabold tracking-[-0.02em] lg:text-[38px] xl:text-[42px]", a.price)}>{formatPrice(final)}</span>
-            <span className={cn("rounded-2xl px-3.5 py-1.5 text-center leading-tight", glassInner, a.text)}>
+            <span className={cn("text-[30px] leading-none font-extrabold tracking-[-0.02em] sm:text-[34px] lg:text-[38px] xl:text-[42px]", a.price)}>{formatPrice(final)}</span>
+            <span className={cn("rounded-2xl px-3 py-1.5 text-center leading-tight sm:px-3.5", glassInner, a.text)}>
               <span className="block text-[14px] font-bold">{plan.saveLabel ?? saveLabel}</span>
               {plan.saveNote && <span className="block text-[12px] font-medium opacity-80">{plan.saveNote}</span>}
             </span>
@@ -106,13 +106,13 @@ function PlanCard({ plan }: { plan: Plan }) {
               <span className="mt-1 block font-bold text-navy">Total: {formatPrice(final)}</span>
             </p>
           )}
-          <p className={cn("relative mt-5 flex items-center gap-3 rounded-2xl px-4 py-3.5 text-[13.5px] leading-relaxed text-ink-2", glassInner)}>
+          <p className={cn("relative mt-5 flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[13.5px] sm:px-4 sm:py-3.5 leading-relaxed text-ink-2", glassInner)}>
             <Clock3 aria-hidden className={cn("size-7 shrink-0 stroke-[1.75]", a.text)} />
             <span>{emphasise(plan.description, a.text)}</span>
           </p>
         </>
       ) : (
-        <p className={cn("relative mt-6 w-fit rounded-2xl px-5 py-3 text-[46px] leading-none font-extrabold tracking-[-0.02em] text-navy", glassInner)}>{formatPrice(plan.price)}</p>
+        <p className={cn("relative mt-5 w-fit rounded-2xl px-4 py-2.5 text-[34px] leading-none sm:mt-6 sm:px-5 sm:py-3 sm:text-[46px] font-extrabold tracking-[-0.02em] text-navy", glassInner)}>{formatPrice(plan.price)}</p>
       )}
 
       <hr className="relative my-5 border-[#1A3A6B]/[0.08]" />
@@ -140,7 +140,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         size="lg"
         variant={plan.id === "package" ? "outline" : "primary"}
         className={cn(
-          "group relative mt-7 h-14 w-full gap-2 whitespace-normal transition-[filter,box-shadow,background-color] duration-300",
+          "group relative mt-6 h-14 w-full gap-2 whitespace-normal sm:mt-7 transition-[filter,box-shadow,background-color] duration-300",
           plan.id === "package"
             ? "border-2 border-[#8B5CF6]! bg-white/60! text-[#6D28D9]! hover:bg-[#F3EEFF]!"
             : "bg-[linear-gradient(180deg,#5498DB_0%,#2578CA_55%,#1E64AA_100%)] shadow-[0_14px_30px_rgba(37,120,202,.38),inset_0_1px_0_rgba(255,255,255,.35)]! hover:shadow-[0_18px_38px_rgba(37,120,202,.48),inset_0_1px_0_rgba(255,255,255,.35)]! hover:brightness-110",
@@ -165,6 +165,8 @@ type PricingCardsProps = {
   id?: string;
   /** Rendered under the cards, inside the section. */
   children?: ReactNode;
+  /** First section of its page (/payment): the shared inner-page hero gap on top instead of the section padding. */
+  pageHero?: boolean;
 };
 
 /** "Choose Your Next Step": two-tone heading, three glass plan cards (middle highlighted). */
@@ -179,18 +181,24 @@ export function PricingCards({
   headingAs: Heading = "h2",
   id = "pricing",
   children,
+  pageHero,
 }: PricingCardsProps = {}) {
   return (
-    <section id={id} className="relative isolate overflow-hidden bg-[linear-gradient(249deg,#dfeaf4_24.89%,hsla(0,0%,100%,0.2)_64.07%)]! section-py" aria-labelledby="pricing-title">
+    <section
+      id={id}
+      // `!`: section-py is also a plain (unlayered) class in globals.css, which a normal utility cannot override.
+      className={cn("relative isolate overflow-hidden bg-[linear-gradient(249deg,#dfeaf4_24.89%,hsla(0,0%,100%,0.2)_64.07%)]! section-py", pageHero && "pt-[var(--page-hero-gap)]!")}
+      aria-labelledby="pricing-title"
+    >
       <div className="mx-auto w-full max-w-[1372px] px-4">
         <div className="mx-auto max-w-[820px] text-center">
           <Heading id="pricing-title" className="type-h2 text-navy">
             {heading}
           </Heading>
-          <p className="mx-auto mt-4 text-[20px] leading-[1.65] max-w-[760px] text-pretty text-[#4B5B73]">{emphasise(intro, "text-primary")}</p>
+          <p className="mx-auto mt-4 text-[16px] leading-[1.65] max-w-[760px] sm:text-[20px] text-pretty text-[#4B5B73]">{emphasise(intro, "text-primary")}</p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-[560px] items-stretch gap-10 md:max-w-none md:grid-cols-3 md:gap-5 lg:gap-7">
+        <div className="mx-auto mt-12 grid max-w-[560px] items-stretch gap-9 sm:mt-14 sm:gap-10 md:max-w-none md:grid-cols-3 md:gap-5 lg:gap-7">
           {plans.map((plan, i) => (
             // The highlighted card starts a little higher on desktop, as in the reference.
             <Reveal key={plan.id} delay={i * 0.08} className={cn("flex min-w-0", plan.highlight && "md:-mt-2")}>

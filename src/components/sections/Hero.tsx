@@ -60,7 +60,7 @@ export function Hero() {
               </span>
             </span>
           </h1>
-          <p className="mt-8 text-[26px] leading-[1.4] font-medium text-white/95 sm:mt-10">
+          <p className="mt-6 text-[19px] leading-[1.45] font-medium text-white/95 sm:mt-10 sm:text-[26px] sm:leading-[1.4]">
             {hero.subtitleLines.map((line) => (
               <span key={line} className="sm:block">
                 {line}{" "}

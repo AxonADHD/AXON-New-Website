@@ -35,6 +35,66 @@ function Star() {
   );
 }
 
+/** One review: stars and the Google "G", the quote (clamped, with Read more when `onToggle` is given), and the reviewer. */
+function ReviewCard({ item, k, className, open, onToggle }: { item: Item; k: number; className?: string; open: boolean; onToggle?: () => void }) {
+  return (
+    <figure className={cn("flex h-full flex-col rounded-[22px] p-5 transition-colors duration-500 sm:p-7", className)}>
+      <div aria-hidden className="flex items-center justify-between">
+        <div className="flex gap-1 text-[#F5A623]">
+          {Array.from({ length: 5 }, (_, s) => (
+            <Star key={s} />
+          ))}
+        </div>
+        {/* The official Google "G", as used in the hero's Google Reviews row */}
+        <Image src={trustBar.google.src} alt="" width={28} height={28} className="size-7" />
+      </div>
+      <blockquote className="mt-4 flex-1">
+        <p className={cn("text-[16px] leading-[1.65] text-pretty", !open && "line-clamp-7")}>“{item.quote}”</p>
+        {onToggle && (
+          <button type="button" onClick={onToggle} aria-expanded={open} className="group mt-3 inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline">
+            {open ? "Read less" : "Read more"}
+            {open ? <ArrowUp aria-hidden className="size-4" /> : <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />}
+          </button>
+        )}
+      </blockquote>
+      <figcaption className="mt-5 flex items-center gap-3 border-t border-current/15 pt-5">
+        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full text-[15px] font-semibold text-white" style={{ backgroundColor: avatarColors[k % avatarColors.length] }}>
+          {initials(item.name)}
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[16px] leading-snug font-semibold break-words">{item.name}</span>
+          <span className="mt-0.5 block text-[14px] leading-snug opacity-75">{item.role}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Phones: every review as a plain white card in a row you swipe sideways (snaps card by card; the next card peeks in), each with its own Read more. */
+function ReviewList({ items }: { items: Item[] }) {
+  const [openSet, setOpenSet] = useState<Set<number>>(() => new Set());
+  const toggle = (k: number) =>
+    setOpenSet((prev) => {
+      const next = new Set(prev);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
+      return next;
+    });
+  return (
+    <ul
+      aria-label="Testimonials (swipe for more)"
+      tabIndex={0}
+      className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 items-stretch gap-4 overflow-x-auto overscroll-x-contain px-4 pt-2 pb-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:hidden [&::-webkit-scrollbar]:hidden"
+    >
+      {items.map((item, k) => (
+        <li key={item.name} className="flex w-[85%] max-w-[360px] shrink-0 snap-start">
+          <ReviewCard item={item} k={k} className={cn("w-full", POSE[0].tone)} open={openSet.has(k)} onToggle={item.quote.length > 220 ? () => toggle(k) : undefined} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Nav({ dir, onClick, className }: { dir: "prev" | "next"; onClick: () => void; className?: string }) {
   const Icon = dir === "prev" ? ChevronLeft : ChevronRight;
   return (
@@ -52,6 +112,7 @@ function Nav({ dir, onClick, className }: { dir: "prev" | "next"; onClick: () =>
 /**
  * Testimonials as a fanned stack: the current card sits in front (white, full size) with the neighbours tucked behind it on both sides,
  * smaller and greyed. Arrows, dots, a click on a side card and a swipe all bring another card to the front.
+ * Phones (<768px) get a plain row of the same cards to swipe through instead (ReviewList).
  */
 export function TestimonialFan({ items }: { items: Item[] }) {
   const n = items.length;
@@ -67,7 +128,9 @@ export function TestimonialFan({ items }: { items: Item[] }) {
   const dist = (k: number) => ((((k - i) % n) + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label="Testimonials" className="mt-10 sm:mt-14">
+    <>
+      <ReviewList items={items} />
+      <div role="region" aria-roledescription="carousel" aria-label="Testimonials" className="mt-10 max-sm:hidden sm:mt-14">
       <div
         className="flex items-center gap-3 sm:gap-6"
         onTouchStart={(e) => {
@@ -103,35 +166,13 @@ export function TestimonialFan({ items }: { items: Item[] }) {
                   zIndex: pose?.z ?? 0,
                 }}
               >
-                <figure className={cn("flex h-full min-h-[320px] flex-col rounded-[22px] p-5 transition-colors duration-500 sm:p-7", pose?.tone, Math.abs(d) === 2 && "max-sm:hidden")}>
-                  <div aria-hidden className="flex items-center justify-between">
-                    <div className="flex gap-1 text-[#F5A623]">
-                      {Array.from({ length: 5 }, (_, s) => (
-                        <Star key={s} />
-                      ))}
-                    </div>
-                    {/* The official Google "G", as used in the hero's Google Reviews row */}
-                    <Image src={trustBar.google.src} alt="" width={28} height={28} className="size-7" />
-                  </div>
-                  <blockquote className="mt-4 flex-1">
-                    <p className={cn("text-[16px] leading-[1.65] text-pretty", !(open && active) && "line-clamp-7")}>“{item.quote}”</p>
-                    {active && (
-                      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="group mt-3 inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline">
-                        {open ? "Read less" : "Read more"}
-                        {open ? <ArrowUp aria-hidden className="size-4" /> : <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />}
-                      </button>
-                    )}
-                  </blockquote>
-                  <figcaption className="mt-5 flex items-center gap-3 border-t border-current/15 pt-5">
-                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full text-[15px] font-semibold text-white" style={{ backgroundColor: avatarColors[k % avatarColors.length] }}>
-                      {initials(item.name)}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[16px] leading-snug font-semibold break-words">{item.name}</span>
-                      <span className="mt-0.5 block text-[14px] leading-snug opacity-75">{item.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
+                <ReviewCard
+                  item={item}
+                  k={k}
+                  className={cn("min-h-[320px]", pose?.tone, Math.abs(d) === 2 && "max-sm:hidden")}
+                  open={open && active}
+                  onToggle={active ? () => setOpen(!open) : undefined}
+                />
               </li>
             );
           })}
@@ -157,5 +198,6 @@ export function TestimonialFan({ items }: { items: Item[] }) {
         <Nav dir="next" onClick={() => go(i + 1)} className="sm:hidden" />
       </div>
     </div>
+    </>
   );
 }

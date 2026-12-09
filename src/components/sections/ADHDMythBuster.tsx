@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { mythBuster } from "@/content/home";
 import { ArmOnView } from "@/components/ui/ArmOnView";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,7 +16,7 @@ const tones = { blue: "bg-brand", teal: "bg-teal", orange: "bg-orange" } as cons
 
 /* Shared by the three myth cards and the definition card so all four read as one set. */
 const glassCard =
-  "relative isolate flex gap-3 rounded-[18px] border border-white/70 bg-white/45 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,.85),0_12px_32px_-14px_rgba(11,37,75,.22)] ring-1 ring-primary-100/60 backdrop-blur-xl backdrop-saturate-150 lg:px-5";
+  "relative isolate flex gap-3 rounded-[18px] border border-white/70 bg-white/45 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,.85),0_12px_32px_-14px_rgba(11,37,75,.22)] ring-1 ring-primary-100/60 backdrop-blur-xl backdrop-saturate-150 sm:py-4 lg:px-5";
 const cardDot = "size-3 shrink-0 rounded-full";
 const cardText = "text-[16px] leading-snug font-medium text-navy";
 
@@ -39,6 +39,13 @@ const spots = {
   clarityLabel: { x: 85.5, y: 31 },
   clarityText: { x: 86, y: 38.5, w: 26 },
   relief: { x: 84, y: 57, w: 20 },
+} satisfies Record<string, At>;
+
+/* Phones (<768px) only: the clarity corner's text runs to more lines at small sizes, so it gets a little more room. */
+const phoneSpots = {
+  clarityLabel: { x: 83, y: 31 },
+  clarityText: { x: 83.5, y: 40, w: 31 },
+  relief: { x: 84, y: 59.5, w: 20 },
 } satisfies Record<string, At>;
 
 /*
@@ -64,14 +71,16 @@ const arrival = (k: number) => ({ "--k": k }) as CSSProperties;
 // Stage reached by arrow i.
 const reachedBy = { treatments: 0, clarity: 1, exhaustion: 2, frustration: 3, symptoms: 4 } as const;
 
-/** Places a journey element on the diagram grid from 768px up; below that it stays in the stacked mobile flow. */
-function Spot({ at, className, children }: { at: At; className?: string; children: ReactNode }) {
+/** Places a journey element on the diagram grid (every width; phones get the same composition, scaled to fit). */
+function Spot({ at, phone, className, children }: { at: At; phone?: At; className?: string; children: ReactNode }) {
   return (
     <div
-      style={{ "--x": at.x, "--y": at.y, "--w": at.w ?? 0 } as CSSProperties}
+      style={{ "--x": at.x, "--y": at.y, "--w": at.w ?? 0, ...(phone && { "--px": phone.x, "--py": phone.y, "--pw": phone.w ?? 0 }) } as CSSProperties}
       className={cn(
-        "sm:absolute sm:top-[calc(var(--y)*1cqw)] sm:left-[calc(var(--x)*1cqw)] sm:-translate-x-1/2 sm:-translate-y-1/2",
-        at.w ? "sm:w-[calc(var(--w)*1cqw)] sm:max-w-none" : "sm:w-max",
+        "absolute top-[calc(var(--y)*1cqw)] left-[calc(var(--x)*1cqw)] -translate-x-1/2 -translate-y-1/2",
+        at.w ? "w-[calc(var(--w)*1cqw)] max-w-none" : "w-max",
+        phone && "max-sm:top-[calc(var(--py)*1cqw)] max-sm:left-[calc(var(--px)*1cqw)]",
+        !!phone?.w && "max-sm:w-[calc(var(--pw)*1cqw)]",
         className,
       )}
     >
@@ -84,10 +93,10 @@ function StageLabel({ children, soft, wrap, className }: { children: ReactNode; 
   return (
     <h3
       className={cn(
-        "mx-auto w-fit rounded-[14px] border border-primary-100 px-4",
+        "mx-auto w-fit rounded-[2cqw] border border-primary-100 px-[2cqw]",
         soft ? "bg-primary-soft" : "bg-white/90",
-        "py-1.5 text-center font-display text-[15px] leading-tight font-bold text-navy shadow-[0_6px_18px_rgba(37,120,202,.08)] sm:rounded-[2cqw] sm:px-[2cqw] sm:py-[0.8cqw] sm:text-[clamp(11px,2.2cqw,15px)]",
-        wrap ? "sm:max-w-[22cqw]" : "sm:whitespace-nowrap",
+        "py-[0.8cqw] text-center font-display text-[clamp(8.5px,2.75cqw,15px)] leading-tight font-bold text-navy shadow-[0_6px_18px_rgba(37,120,202,.08)] sm:text-[clamp(11px,2.2cqw,15px)]",
+        wrap ? "max-w-[24cqw] sm:max-w-[22cqw]" : "whitespace-nowrap",
         className,
       )}
     >
@@ -176,8 +185,6 @@ function FailedTreatmentsArt({ className }: { className?: string }) {
   );
 }
 
-const MobileArrow = () => <ArrowDown aria-hidden className="mx-auto my-3 size-5 text-brand-2 sm:hidden" />;
-
 /** Two light columns divided by a vertical rule — the confusion-to-clarity loop vs. what ADHD actually is. */
 export function ADHDMythBuster() {
   const [symptoms, treatments, frustration, exhaustion] = mythBuster.stages;
@@ -215,8 +222,8 @@ export function ADHDMythBuster() {
 
             {/* Centred in whatever height the right column sets, so both halves read as one panel. */}
             <div className="flex flex-1 items-center">
-            <ArmOnView className="myth-diagram relative mx-auto mt-8 w-full max-w-[680px] sm:mt-6 sm:aspect-[100/76]">
-              <svg aria-hidden viewBox="0 0 100 76" className="absolute inset-0 hidden size-full overflow-visible sm:block" fill="none">
+            <ArmOnView className="myth-diagram relative mx-auto mt-7 aspect-[100/76] w-full max-w-[680px] sm:mt-6">
+              <svg aria-hidden viewBox="0 0 100 76" className="absolute inset-0 size-full overflow-visible" fill="none">
                 {/* Each arrow fades from sky blue at its start to brand blue at its head, following the direction of travel. */}
                 <defs>
                   {loop.map(([[x0, y0], , [x1, y1]], i) => (
@@ -240,9 +247,9 @@ export function ADHDMythBuster() {
               {/* Centre: the confused woman on a soft radial halo */}
               <span
                 aria-hidden
-                className="absolute top-[35cqw] left-[47%] hidden size-[44cqw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(234,244,255,.95)_0%,rgba(234,244,255,.6)_58%,rgba(234,244,255,0)_72%)] sm:block"
+                className="absolute top-[35cqw] left-[47%] size-[44cqw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(234,244,255,.95)_0%,rgba(234,244,255,.6)_58%,rgba(234,244,255,0)_72%)]"
               />
-              <Spot at={spots.confused} className="mx-auto w-[min(320px,82%)]">
+              <Spot at={spots.confused}>
                 <div className="myth-pop">
                   <Image
                     src={mythBuster.confused.src}
@@ -257,7 +264,6 @@ export function ADHDMythBuster() {
 
               <ol aria-label="A common cycle before an ADHD diagnosis">
                 <li>
-                  <MobileArrow />
                   <Spot at={spots.symptomsLabel}>
                     <Reveal delay={0.05}>
                       <StageLabel>{symptoms.title}</StageLabel>
@@ -265,7 +271,7 @@ export function ADHDMythBuster() {
                   </Spot>
                   {"image" in symptoms && (
                     // The asset has an opaque white background: multiply it into the section tint and feather its edges.
-                    <Spot at={spots.symptomsArt} className="mx-auto mt-2 w-[min(280px,80%)] mix-blend-multiply sm:mt-0">
+                    <Spot at={spots.symptomsArt} className="mix-blend-multiply">
                       <Reveal delay={0.05}>
                         <div className="myth-emph" style={arrival(reachedBy.symptoms)}>
                           <Image
@@ -282,13 +288,12 @@ export function ADHDMythBuster() {
                   )}
                 </li>
                 <li>
-                  <MobileArrow />
                   <Spot at={spots.treatmentsLabel}>
                     <Reveal delay={0.1}>
                       <StageLabel>{treatments.title}</StageLabel>
                     </Reveal>
                   </Spot>
-                  <Spot at={spots.treatmentsArt} className="mx-auto mt-3 w-[200px] sm:mt-0">
+                  <Spot at={spots.treatmentsArt}>
                     <Reveal delay={0.1}>
                       <span
                         aria-hidden
@@ -301,9 +306,8 @@ export function ADHDMythBuster() {
                   </Spot>
                 </li>
                 <li>
-                  <MobileArrow />
                   {"image" in frustration && (
-                    <Spot at={spots.frustrationArt} className="mx-auto w-[min(220px,62%)]">
+                    <Spot at={spots.frustrationArt}>
                       <Reveal delay={0.15}>
                         <div className="myth-emph" style={arrival(reachedBy.frustration)}>
                           <Image
@@ -318,16 +322,15 @@ export function ADHDMythBuster() {
                       </Reveal>
                     </Spot>
                   )}
-                  <Spot at={spots.frustrationLabel} className="mt-2 sm:mt-0">
+                  <Spot at={spots.frustrationLabel}>
                     <Reveal delay={0.15}>
                       <StageLabel wrap>{frustration.title}</StageLabel>
                     </Reveal>
                   </Spot>
                 </li>
                 <li>
-                  <MobileArrow />
                   {"image" in exhaustion && (
-                    <Spot at={spots.exhaustionArt} className="mx-auto w-[min(300px,84%)]">
+                    <Spot at={spots.exhaustionArt}>
                       <Reveal delay={0.2}>
                         <div className="myth-emph myth-emph-lift" style={arrival(reachedBy.exhaustion)}>
                           <Image
@@ -342,7 +345,7 @@ export function ADHDMythBuster() {
                       </Reveal>
                     </Spot>
                   )}
-                  <Spot at={spots.exhaustionLabel} className="mt-2 sm:mt-0">
+                  <Spot at={spots.exhaustionLabel}>
                     <Reveal delay={0.2}>
                       <StageLabel soft>{exhaustion.title}</StageLabel>
                     </Reveal>
@@ -352,8 +355,7 @@ export function ADHDMythBuster() {
 
               {/* Way out of the loop: diagnostic clarity, then relief */}
               <div className="text-center">
-                <MobileArrow />
-                <Spot at={spots.clarityArt} className="mx-auto w-24">
+                <Spot at={spots.clarityArt}>
                   <div className="myth-pop relative">
                     <span
                       aria-hidden
@@ -370,19 +372,19 @@ export function ADHDMythBuster() {
                     />
                   </div>
                 </Spot>
-                <Spot at={spots.clarityLabel} className="mt-2 sm:mt-0">
+                <Spot at={spots.clarityLabel} phone={phoneSpots.clarityLabel}>
                   <Reveal delay={0.25}>
-                    <p className="mx-auto w-fit rounded-pill border border-teal/25 bg-teal-soft px-5 py-1.5 font-display text-[16px] font-bold whitespace-nowrap text-navy shadow-[0_6px_18px_rgba(13,124,102,.1)] sm:px-[2cqw] sm:py-[0.8cqw] sm:text-[clamp(12.5px,2.4cqw,15.5px)]">
+                    <p className="mx-auto w-fit rounded-pill border border-teal/25 bg-teal-soft px-[2cqw] py-[0.8cqw] font-display text-[clamp(9px,2.9cqw,15.5px)] font-bold whitespace-nowrap text-navy shadow-[0_6px_18px_rgba(13,124,102,.1)] sm:text-[clamp(12.5px,2.4cqw,15.5px)]">
                       {clarity.label}
                     </p>
                   </Reveal>
                 </Spot>
-                <Spot at={spots.clarityText} className="mx-auto mt-2 max-w-[260px] sm:mt-0">
+                <Spot at={spots.clarityText} phone={phoneSpots.clarityText}>
                   <Reveal delay={0.25}>
-                    <p className="text-[14px] leading-snug text-muted sm:text-[clamp(12px,2.05cqw,14px)]">{clarity.text}</p>
+                    <p className="text-[clamp(8px,2.5cqw,14px)] leading-snug text-muted sm:text-[clamp(12px,2.05cqw,14px)]">{clarity.text}</p>
                   </Reveal>
                 </Spot>
-                <Spot at={spots.relief} className="mx-auto mt-4 w-[min(200px,58%)] sm:mt-0">
+                <Spot at={spots.relief} phone={phoneSpots.relief}>
                   <Reveal delay={0.3}>
                     <Image
                       src={clarity.relief.src}
@@ -414,13 +416,13 @@ export function ADHDMythBuster() {
             </Reveal>
 
             <div className="mx-auto w-full max-w-[500px]">
-              <div className="myth-pop mx-auto mt-6 max-w-[420px]">
+              <div className="myth-pop mx-auto mt-6 max-w-[min(320px,80%)] sm:max-w-[420px]">
                 <Image
                   src={mythBuster.infographic.src}
                   alt={mythBuster.infographic.alt}
                   width={mythBuster.infographic.width}
                   height={mythBuster.infographic.height}
-                  sizes="(max-width: 767px) 80vw, 420px"
+                  sizes="(max-width: 767px) 320px, 420px"
                   className="myth-float h-auto w-full"
                 />
               </div>

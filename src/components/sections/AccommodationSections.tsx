@@ -124,7 +124,7 @@ export function AccommodationHero() {
   const [helpedLead, helpedTail] = trustBar.helped.split(/(?<=Helped) /);
   return (
     // Pulled up behind the floating header, on a pale blue-to-lavender gradient.
-    <section aria-labelledby="page-title" className="relative -mt-[var(--header-height)] overflow-hidden bg-[linear-gradient(115deg,#F4F7FF_0%,#E8EDFF_48%,#E6E0FF_100%)] section-hero-py">
+    <section aria-labelledby="page-title" className="relative -mt-[var(--header-height)] overflow-hidden bg-[linear-gradient(115deg,#F4F7FF_0%,#E8EDFF_48%,#E6E0FF_100%)] page-hero-pt pb-[var(--section-py)]">
       <div className={cn(wrapWide, "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14")}>
         <div className="min-w-0">
           <h1 id="page-title" className="type-h1 text-navy text-balance lg:[text-wrap:wrap]">

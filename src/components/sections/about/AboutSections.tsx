@@ -63,7 +63,7 @@ function Hero({ data }: { data: PageHero }) {
   const [helpedBold, helpedRest] = trustBar.helped.split(/(?<=Helped) /);
   return (
     <section
-      className="relative isolate -mt-[var(--header-height)] overflow-hidden bg-[#E8F2FF] pt-[130px] pb-[90px] sm:pt-[150px] sm:pb-[110px]"
+      className="relative isolate -mt-[var(--header-height)] overflow-hidden bg-[#E8F2FF] page-hero-pt pb-[90px] sm:pb-[110px]"
       aria-labelledby="page-title"
     >
       <div className={cn(wrap, "grid items-center gap-10 lg:grid-cols-2 lg:gap-12")}>

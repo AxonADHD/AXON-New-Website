@@ -23,8 +23,8 @@ export function MegaMenu({ item, id, onNavigate }: { item: MegaItem; id: string;
   const featured = (active !== null ? item.links[active]?.featured : undefined) ?? item.featured;
   return (
     <div id={id} className="mega-in absolute inset-x-0 top-full z-50 mx-auto w-[min(1320px,calc(100%-32px))] rounded-[20px] border border-[#D7E5F3] bg-[#F4F8FC] px-6 py-9 shadow-panel">
-      {/* Links | divider | featured card (image beside its text). One fixed height for every menu; the link list starts at the top
-          so Services (3 links), Referral and Resources (2 links) share the same top spacing. */}
+      {/* Links | divider | featured card (image beside its text). One fixed height for every menu, and both the link list and the
+          card start at the top, so Services (3 links), Referral and Resources (2 links) share exactly the same top spacing. */}
       <div className="grid min-h-[236px] grid-cols-[minmax(0,1fr)_1px_minmax(0,1.35fr)] gap-7" onMouseLeave={() => setActive(null)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setActive(null)}>
         <div className="self-start">
           <p className="mb-1 px-3 text-[12px] font-bold tracking-[0.09em] text-muted uppercase">{item.eyebrow}</p>
@@ -50,7 +50,7 @@ export function MegaMenu({ item, id, onNavigate }: { item: MegaItem; id: string;
         </div>
         <span aria-hidden className="w-px bg-[#D7E5F3]" />
         {/* Every image gets the same 16:9 box (the menu photos range from 3:2 to 2:1, so only their very edges trim). */}
-        <div className="flex items-center gap-5 self-center">
+        <div className="flex items-start gap-5 self-start pt-1">
           <div className="relative aspect-video w-[46%] shrink-0 overflow-hidden rounded-[14px] bg-white shadow-[0_10px_24px_rgba(15,27,46,.12)]">
             <Image key={featured.image.src} src={featured.image.src} alt={featured.image.alt} width={featured.image.width} height={featured.image.height} sizes="(min-width: 1320px) 300px, 24vw" className="size-full object-cover object-center" />
           </div>

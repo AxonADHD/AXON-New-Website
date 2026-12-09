@@ -6,12 +6,14 @@
  * are sized to fit the artwork.
  */
 
-/* Main heading */
-.home-type h1 {
-  font-size: clamp(32px, calc(22px + 2.6vw), 68px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -1px;
+/* Main heading (from 768px; phones use the site-wide mobile scale in globals.css) */
+@media (min-width: 768px) {
+  .home-type h1 {
+    font-size: clamp(32px, calc(22px + 2.6vw), 68px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+  }
 }
 
 /* Section headings (phones included: the evaluation page keeps the same fluid size and weight there) */
@@ -51,4 +53,11 @@
 .payment-type section h1 + p {
   font-size: calc(13.2px + 0.25vw);
   line-height: 1.7;
+}
+
+/* Phones: even out section-heading line lengths so no heading ends on a single orphaned word. */
+@media (max-width: 767px) {
+  :is(.home-type, .payment-type) h2 {
+    text-wrap: balance;
+  }
 }

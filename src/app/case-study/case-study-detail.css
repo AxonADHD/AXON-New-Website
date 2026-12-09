@@ -110,9 +110,10 @@
   display: flex;
   align-items: center;
   height: auto !important;
-  min-height: clamp(420px, 42vw, 760px);
+  /* Content is centred, so the hero is 138px shorter than it was to bring it up to the shared inner-page gap below the header. */
+  min-height: clamp(368px, calc(42vw - 138px), 622px);
   margin-top: calc(-1 * var(--header-height, 96px));
-  padding-top: calc(var(--header-height, 96px) + clamp(32px, 5vw, 64px));
+  padding-top: calc(var(--header-height, 96px) + var(--page-hero-gap, 32px));
   padding-bottom: clamp(32px, 5vw, 64px);
   background-color: var(--cs-hero-fallback);
   width: 100%;

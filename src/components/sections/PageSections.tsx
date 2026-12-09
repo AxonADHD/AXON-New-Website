@@ -145,10 +145,13 @@ function PhotoHero({ data }: { data: PageHeroData }) {
       <div
         className={cn(
           "mx-auto grid w-full max-w-[1372px] gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-12",
-          data.sectionPaddingY === undefined && "pt-[calc(var(--header-height)+32px)] pb-10 sm:pb-12 lg:pt-[calc(var(--header-height)+24px)] lg:pb-14",
+          data.sectionPaddingY === undefined
+            ? "pt-[calc(var(--header-height)+32px)] pb-10 sm:pb-12 lg:pt-[calc(var(--header-height)+24px)] lg:pb-14"
+            : "page-hero-pt pb-[var(--section-py)] md:pb-[var(--hero-py)]",
           data.alignTop ? "lg:items-start" : "lg:items-center",
         )}
-        style={data.sectionPaddingY === undefined ? undefined : { paddingTop: `calc(var(--header-height) + ${data.sectionPaddingY}px)`, paddingBottom: data.sectionPaddingY }}
+        // With `sectionPaddingY`: the shared inner-page top gap (page-hero-pt); bottom is the Home hero's --section-py on phones and tablets, the given value from 1024px up.
+        style={data.sectionPaddingY === undefined ? undefined : ({ "--hero-py": `${data.sectionPaddingY}px` } as CSSProperties)}
       >
         <div className={cn("min-w-0", data.alignTop && "lg:pt-[7px]")}>
           <h1
@@ -172,7 +175,7 @@ function PhotoHero({ data }: { data: PageHeroData }) {
             )}
           </h1>
           {data.text.map((t) => (
-            <p key={t} className={cn("mt-6 max-w-[640px] text-pretty text-[#242A3C]", data.homeType ? "text-[20px] leading-[1.7]" : "text-[16px] leading-[1.6] sm:text-[18px] lg:text-[19px]")}>
+            <p key={t} className={cn("mt-6 max-w-[640px] text-pretty text-[#242A3C]", data.homeType ? "text-[16px] leading-[1.7] sm:text-[18px] md:text-[20px]" : "text-[16px] leading-[1.6] sm:text-[18px] lg:text-[19px]")}>
               {t}
             </p>
           ))}
@@ -521,7 +524,7 @@ export function PageHero({ data }: { data: PageHeroData }) {
   if (data.variant === "banner") return <BannerHero data={data} />;
   if (data.variant === "photo") return <PhotoHero data={data} />;
   return (
-    <section className="relative -mt-[var(--header-height)] overflow-hidden bg-gradient-to-b from-primary-soft via-white to-white pt-[130px] pb-14 sm:pb-20" aria-labelledby="page-title">
+    <section className="relative -mt-[var(--header-height)] overflow-hidden bg-gradient-to-b from-primary-soft via-white to-white page-hero-pt pb-14 sm:pb-20" aria-labelledby="page-title">
       <Container>
         <div className="grid items-center gap-10 md:grid-cols-[1.05fr_1fr] lg:gap-14">
           <div>

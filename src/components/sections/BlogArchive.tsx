@@ -113,7 +113,7 @@ export async function BlogArchive({ page, categorySlug }: { page: number; catego
   const totalPages = Math.max(1, Math.ceil(listed.length / POSTS_PER_PAGE));
   const posts = listed.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
   return (
-    <section className="-mt-[var(--header-height)] bg-white pt-[150px] pb-[60px] max-md:pt-[200px]" aria-label="Blog articles">
+    <section className="-mt-[var(--header-height)] bg-white page-hero-pt pb-[60px]" aria-label="Blog articles">
       <div className="container-content flex flex-col gap-5 md:flex-row md:gap-0">
         <div className="p-2.5 md:w-[70%]">
           <h1 className="sr-only">{archive ? `${archive.category.name} – ${blogPage.title}` : blogPage.title}</h1>

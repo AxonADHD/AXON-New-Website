@@ -15,6 +15,7 @@ import { comprehensiveAssessmentPage } from "@/content/pages/comprehensive-asses
 import type { PageSection } from "@/content/pages/types";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { SeoJsonLd } from "@/components/ui/SeoJsonLd";
+import "./assessment-typography.css";
 
 export const metadata = innerPageMetadata(comprehensiveAssessmentPage);
 
@@ -29,7 +30,8 @@ function at<T extends PageSection["type"]>(index: number, type: T) {
 
 export default function Page() {
   return (
-    <>
+    // `assess-type`: the Home page's phone/tablet type scale below 1024px (assessment-typography.css).
+    <div className="assess-type">
       {/* Hero, overview and journey sections above "What You'll Learn" are unchanged. */}
       <PageSections sections={sections.slice(0, 3)} />
 
@@ -50,6 +52,6 @@ export default function Page() {
           { name: comprehensiveAssessmentPage.breadcrumb, path: comprehensiveAssessmentPage.path },
         ])}
       />
-    </>
+    </div>
   );
 }

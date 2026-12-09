@@ -13,6 +13,7 @@ import {
 } from "@/components/sections/online-eval/OnlineEvalSections";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { LpFooter } from "@/components/layout/LpFooter";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { bookingHref, faqs, googleReviewsHref, onlineEval, reviews } from "@/content/online-evaluation";
@@ -83,6 +84,7 @@ export default function OnlineAdhdEvaluationPage() {
         <JsonLd data={faqJsonLd(faqs)} />
         <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Online ADHD Evaluation", path: onlineEval.path }])} />
       </div>
+      <LpFooter />
     </>
   );
 }

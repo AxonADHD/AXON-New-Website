@@ -52,7 +52,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
   return (
     <>
-    <article className="-mt-[var(--header-height)] px-2.5 pt-[150px] pb-5 max-md:pt-[200px]">
+    <article className="-mt-[var(--header-height)] page-hero-pt px-2.5 pb-5">
       <div className="container-content flex flex-col gap-5 lg:flex-row lg:items-start">
         <div className="min-w-0 rounded-[6px] border border-[#E3E6EF] bg-white p-5 pt-8 shadow-[0_4px_12px_rgba(0,0,0,0.05)] lg:w-[70%] lg:pt-10">
           <h1 className="text-[18px] leading-[1.5] font-bold text-[#1D3C67] md:text-[24px] lg:text-[32px]">{post.title}</h1>

@@ -20,23 +20,12 @@
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -1px;
-  /* Phones: a fixed, larger and bolder heading (27px ≈ the fluid size at 768px, so there is no jump at the breakpoint). */
-  @media (max-width: 767px) {
-    font-size: 27px;
-    line-height: 1.25;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-  }
 }
 /* Font size and weight shared by every section heading (same as type-h2). Spacing and colour stay with each heading. */
 @utility type-section {
   font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   font-size: calc(18px + 1.25vw);
   font-weight: 600;
-  @media (max-width: 767px) {
-    font-size: 27px;
-    font-weight: 700;
-  }
 }
 @utility type-h3 {
   font-family: var(--font-manrope), Manrope, Arial, sans-serif;
@@ -75,9 +64,51 @@
   padding-bottom: var(--section-py);
 }
 
+/* Inner-page hero top padding: pulled up behind the header (-mt-[var(--header-height)]), then --page-hero-gap below it. */
+@utility page-hero-pt {
+  padding-top: calc(var(--header-height) + var(--page-hero-gap));
+}
+
 @utility section-hero-py {
   padding-top: var(--section-hero-pt);
   padding-bottom: var(--section-py);
+}
+
+/*
+ * Phones (<768px): Thinkitive's mobile type scale (measured on thinkitive.com at 320–430px), applied to page content.
+ * Unlayered so it wins over the per-component size utilities on phones only; desktop and tablet are untouched.
+ * Long-form articles (blog posts, case studies) keep their own reading styles, and the myth-buster diagram keeps its
+ * scaled labels. Body text skips display numbers (prices, stats), pills, uppercase labels, medium-weight callouts and leads, and quotes.
+ */
+@media (max-width: 767px) {
+  /* Page title: 24.75px at 375px, bold */
+  main h1:not(article h1) {
+    font-size: calc(18px + 1.8vw);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -1px;
+  }
+  /* Section headings: 22.7px at 375px, semi-bold */
+  main h2:not(article h2) {
+    font-size: calc(18px + 1.25vw);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -1px;
+  }
+  /* Card titles: ~16px, bold */
+  main h3:not(article h3, .myth-diagram h3, h3:has(> button)) {
+    font-size: calc(14.2px + 0.42vw);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+  /* Body text and section subtitles: 14.1px at 375px, regular */
+  main p:not(article p, .myth-diagram p, blockquote p, [class*="leading-none"], [class*="font-extrabold"], [class*="font-bold"], [class*="font-semibold"], [class*="rounded"], [class*="uppercase"], [class*="font-medium"], [class*="sr-only"]) {
+    font-size: calc(13.2px + 0.25vw);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: normal;
+  }
 }
 
 /* Fallback class selectors for plain CSS / scoped environments */
@@ -120,6 +151,8 @@
   /* Consistent section vertical padding: Mobile 45px, Tablet 60px, Desktop 80px */
   --section-py: 45px;
   --section-hero-pt: calc(var(--header-height) + 45px);
+  /* Inner-page heroes (every page but Home): space between the header and the hero's first line, 32px on phones to 56px on wide screens. */
+  --page-hero-gap: clamp(32px, 4vw, 56px);
 }
 
 @media (min-width: 768px) {
@@ -145,6 +178,16 @@
 /* Landing pages hide the site header (and the bar with it), so nothing extra is pinned there. */
 :root:has(.alp-lp-header, .axn-lp-header) {
   --announce-height: 0px;
+}
+
+/* Landing pages render their own compact footer (LpFooter), so the site-wide one is hidden there. */
+body:has(.alp-lp-header, .axn-lp-header) [data-site-footer] {
+  display: none;
+}
+
+/* ...and no chat widget: it is not rendered on those routes, and this hides one already injected by an earlier client-side navigation. */
+body:has(.alp-lp-header, .axn-lp-header) :is([class*="elfsight-app"], [class*="eapps-widget"], [class*="eapps-"], iframe[src*="elfsight"]) {
+  display: none !important;
 }
 
 /* Announcement bar CTA: gentle zoom pulse. */
@@ -1070,17 +1113,17 @@ main {
 }
 /* main clip */
 
-/* Phones: leave room for the fixed bottom "Start Free Assessment" bar (72px + safe area) so the pinned journey never hides behind it. */
+/* Phones: the pinned journey fills the screen below the sticky header. */
 @media (max-width: 767px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
   .journey-pin {
-    height: calc(100dvh - var(--sticky-top) - 76px + var(--journey-scroll, 275vh));
+    height: calc(100dvh - var(--sticky-top) + var(--journey-scroll, 275vh));
   }
   .journey-stick {
     position: sticky;
     top: var(--sticky-top);
     display: flex;
     align-items: center;
-    height: calc(100dvh - var(--sticky-top) - 76px);
+    height: calc(100dvh - var(--sticky-top));
   }
 }
 /* phone pin */

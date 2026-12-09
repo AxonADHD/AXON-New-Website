@@ -44,8 +44,8 @@ export function AdhdCareHero({ data, visual }: { data: PageHero; /** Replaces th
     // Same hero as the ADHD Assessment page: pale blue ground, a 50 / 50 split (copy left, dashboard stage right) aligned at the top, 88px above and below.
     <section aria-labelledby="page-title" className="relative isolate -mt-[var(--header-height)] w-full overflow-hidden bg-[#E8F2FF]">
       <div
-        className={cn(wrap, "relative grid items-start gap-10 lg:grid-cols-2 lg:gap-12")}
-        style={{ paddingTop: "calc(var(--header-height) + 88px)", paddingBottom: 88 }}
+        className={cn(wrap, "page-hero-pt relative grid items-start gap-10 lg:grid-cols-2 lg:gap-12")}
+        style={{ paddingBottom: 88 }}
       >
         <div className="relative z-10 min-w-0">
           {data.eyebrow && <p className="mb-4 text-[13px] font-semibold tracking-[0.14em] text-primary uppercase">{data.eyebrow}</p>}

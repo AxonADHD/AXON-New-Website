@@ -24,6 +24,7 @@ export default function PaymentPage() {
       <PricingCards
         id="payment-pricing"
         headingAs="h1"
+        pageHero
         heading={
           <>
             Complete Your <span className="text-primary">Payment</span>

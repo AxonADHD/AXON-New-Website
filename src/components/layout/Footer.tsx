@@ -72,7 +72,7 @@ function FooterLinks({ title, icon, links }: { title: string; icon: LucideIcon; 
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-[linear-gradient(81.25deg,#061A36_0.51%,#1D3C67_100%)] text-white">
+    <footer data-site-footer className="relative isolate overflow-hidden bg-[linear-gradient(81.25deg,#061A36_0.51%,#1D3C67_100%)] text-white">
       <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-4 pt-8 pb-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.7fr_0.9fr_0.9fr_1.3fr] lg:gap-12 lg:px-12 lg:pt-10 lg:pb-16">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link href="/" aria-label={`${site.name} home`} className="flex h-14 items-center sm:h-[68px]">

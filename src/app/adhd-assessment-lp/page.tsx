@@ -7,15 +7,18 @@ import {
   HowItWorks,
   Pricing,
   Specialist,
-  StatBand,
   StatesCovered,
   StickyBookingBar,
 } from "@/components/sections/adhd-assessment-lp/AlpSections";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { StateCoverage } from "@/components/sections/CoverageContact";
+import { TestimonialArc } from "@/components/sections/TestimonialArc";
+import { LpFooter } from "@/components/layout/LpFooter";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { bookingHref, faqs, googleReviewsHref, onlineEval, reviews } from "@/content/adhd-assessment-lp";
+import { bookingHref, faqs, onlineEval } from "@/content/adhd-assessment-lp";
+import { testimonialsSection } from "@/content/home";
+import { googleRating, reviews as homeReviews } from "@/content/trust";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import "./adhd-assessment-lp.css";
 
@@ -34,26 +37,26 @@ export default function AdhdAssessmentLpPage() {
       <AlpHeader />
       <div className="alp">
         <EvalHero />
-        <StatBand />
         <HowItWorks />
         <Compare />
         <Pricing />
         <Specialist />
       </div>
-      {/* Same design as the home page reviews (shared component) with this page's own reviews; outside `.alp` so the landing-page CSS can't restyle it. */}
+      {/* Identical to the home page Google Reviews section: same component, heading, review photos and rating. Outside `.alp` so the landing-page CSS can't restyle it. */}
       <div id="alp-reviews">
-        <Testimonials
-          title="4.9 out of 5"
-          titleAccent="from 100+ reviews"
-          link={{ label: "Read all reviews on Google", href: googleReviewsHref }}
-          // The card wraps each quote in quotation marks itself, so drop any already in the review text.
-          reviews={reviews.map(({ name, role, text }) => ({ name, role, text: text.replace(/^"|"$/g, "") }))}
-          rating={{ score: 4.9, outOf: 5, count: "100+" }}
-        />
+        <TestimonialArc {...testimonialsSection} reviews={homeReviews} rating={{ ...googleRating, count: "100+" }} hideRating />
       </div>
-      <div className="alp">
-        <StatesCovered />
-      </div>
+      {/* Coverage: this page's state list beside the homepage Contact-section map (StateCoverage). The map card sits outside `.alp` so the landing-page CSS can't restyle it. */}
+      <section id="alp-states" className="alp-cov">
+        <div className="alp-cov__grid">
+          <div className="alp alp-cov__left">
+            <StatesCovered />
+          </div>
+          <div className="alp-cov__map">
+            <StateCoverage />
+          </div>
+        </div>
+      </section>
       {/* Universities-page FAQ design (shared "split" layout) with this page's own questions; outside `.alp` so the landing-page CSS can't restyle it. The page's JSON-LD below already covers the schema. */}
       <div id="alp-faq">
         <FAQAccordion
@@ -71,7 +74,7 @@ export default function AdhdAssessmentLpPage() {
                   Call +1 {onlineEval.phone}
                 </ButtonLink>
                 <ButtonLink href={bookingHref("faq-cta")} size="md">
-                  Book Your Evaluation · $577
+                  Book Your Evaluation
                 </ButtonLink>
               </div>
             ),
@@ -85,6 +88,7 @@ export default function AdhdAssessmentLpPage() {
         <JsonLd data={faqJsonLd(faqs)} />
         <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "ADHD Assessment", path: onlineEval.path }])} />
       </div>
+      <LpFooter />
     </>
   );
 }

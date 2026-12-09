@@ -76,7 +76,7 @@ export function SymptomChecklist() {
 
         <Reveal className="mt-10 text-center sm:mt-12">
           <HandHeart aria-hidden className="myth-float mx-auto size-9 text-brand" strokeWidth={1.6} />
-          <p className="mt-3 text-[25px] leading-[1.6] font-medium text-balance text-navy">
+          <p className="mt-3 text-[18px] leading-[1.55] font-medium text-balance sm:text-[25px] sm:leading-[1.6] text-navy">
             {symptoms.reassurance[0]}
             <br />
             <span className="text-brand">{symptoms.reassurance[1]}</span>

@@ -31,7 +31,7 @@
   /* Fluid spacing tokens */
   --pad-x: clamp(16px, 3vw, 24px);
   --gap: clamp(20px, 2.4vw, 30px);
-  --hero-pad-top: clamp(48px, 6vw, 72px);
+  --hero-pad-top: var(--page-hero-gap, 56px);
   --hero-pad-bottom: clamp(32px, 4.5vw, 48px);
   --section-pad-top: clamp(32px, 5vw, 56px);
   --section-pad-bottom: clamp(40px, 6vw, 64px);

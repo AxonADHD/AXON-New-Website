@@ -148,7 +148,7 @@ export function AssessmentLearn({ data }: { data: SplitSection }) {
             <Reveal>
               <div className="max-w-[580px] space-y-5">
                 {body.map((p) => (
-                  <p key={p} className="text-[20px] leading-[1.7] text-pretty text-[#33465E]">
+                  <p key={p} className="text-[16px] leading-[1.7] text-pretty text-[#33465E] sm:text-[18px] md:text-[20px]">
                     {p}
                   </p>
                 ))}

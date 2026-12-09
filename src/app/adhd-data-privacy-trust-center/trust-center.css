@@ -495,12 +495,13 @@ body:has(.axtc) {
 
 /* Hero Section: Large Desktop screens (>=1200px) */
 @media (min-width: 1200px) {
+  /* Centred content, so the shorter min-height (116px less) is what lifts it to the shared inner-page gap below the header. */
   .axtc-hero {
-    min-height: clamp(840px, 88vh, 1000px);
+    min-height: clamp(724px, calc(88vh - 116px), 884px);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: calc(var(--header-height, 96px) + clamp(44px, 5vh, 68px));
+    padding-top: calc(var(--header-height, 96px) + var(--page-hero-gap, 56px));
     padding-bottom: clamp(64px, 7vh, 88px);
     box-sizing: border-box;
   }
@@ -1994,7 +1995,7 @@ body:has(.axtc) {
     padding: 60px 0;
   }
   .axtc-hero {
-    padding-top: calc(var(--header-height, 96px) + 24px);
+    padding-top: calc(var(--header-height, 96px) + var(--page-hero-gap, 32px));
     padding-bottom: 48px;
   }
   .axtc-hero__grid {
@@ -2080,7 +2081,7 @@ body:has(.axtc) {
     padding: 45px 0;
   }
   .axtc-hero {
-    padding-top: calc(var(--header-height, 96px) + 16px);
+    padding-top: calc(var(--header-height, 96px) + var(--page-hero-gap, 32px));
     padding-bottom: 36px;
   }
   .axtc-hero__grid {

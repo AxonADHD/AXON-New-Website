@@ -1,4 +1,4 @@
-import { Award, BadgeCheck, Check, Clock, Phone, Video, X } from "lucide-react";
+import { Award, BadgeCheck, Brain, Check, CheckCircle2, Clock, GraduationCap, Laptop, Phone, Star, Timer, Users, Video, X } from "lucide-react";
 import Image from "next/image";
 import {
   bookingHref,
@@ -17,6 +17,8 @@ import {
 } from "@/content/adhd-assessment-lp";
 import { availableStates } from "@/content/us-map";
 import { links } from "@/content/site";
+import { trustBar } from "@/content/trust";
+import { NeuronCanvas } from "./NeuronCanvas";
 import { ReviewsCarousel } from "./ReviewsCarousel";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -26,32 +28,41 @@ export function EvalHero() {
     <section id="alp-top" className="alp-dhero">
       <div className="alp-wrap alp-wrap--d alp-dhero__grid">
         <div className="alp-dhero__copy">
-          <span className="alp-dhero__badge alp-rise">
-            <span className="alp-dhero__badge-ic">
-              <Video size={15} strokeWidth={2.2} color="#FFFFFF" aria-hidden="true" />
-            </span>
-            100% online in 43 states + DC
-          </span>
           <h1 className="alp-dhero__h1 alp-rise alp-d1">
-            A clear ADHD diagnosis from home, <span>in days.</span>
+            <span className="alp-dhero__hl">A Clear ADHD Diagnosis</span>{" "}
+            <span className="alp-dhero__hl">
+              From Home, <span>In Days.</span>
+            </span>
           </h1>
           <p className="alp-dhero__lead alp-rise alp-d2">
-            The FDA-cleared QbCheck ADHD test at home, a 1:1 Zoom visit with an ADHD expert, and an official clinical report. One flat fee of $577.
+            <span className="alp-dhero__ll">The FDA-cleared QbCheck ADHD test at home, a 1:1 Zoom</span>{" "}
+            <span className="alp-dhero__ll">visit with an ADHD expert, and an official clinical report.</span>{" "}
+            <span className="alp-dhero__ll">One flat fee of $577.</span>
           </p>
           <div className="alp-dhero__ctas alp-rise alp-d3">
             <ButtonLink href={bookingHref("hero-cta")} variant="primary">
               Book My Online Evaluation
             </ButtonLink>
-            <a className="alp-dhero__link" href="#alp-how">
+            <ButtonLink href="#alp-how" variant="outline">
               See How it Works
-            </a>
+            </ButtonLink>
           </div>
           <div className="alp-dhero__proof alp-rise alp-d4">
-            <span>
-              <span className="alp-dhero__stars" aria-hidden="true">
-                ★★★★★
+            {/* Same Google rating block as the homepage hero: logo, label, then score + stars + count. */}
+            <span className="alp-dhero__rating">
+              <Image src={trustBar.google.src} alt={trustBar.google.alt} width={44} height={44} className="alp-dhero__glogo" />
+              <span className="alp-dhero__rating-body">
+                <span className="alp-dhero__rating-label">Google Reviews</span>
+                <span className="alp-dhero__rating-row">
+                  <strong>4.9</strong>
+                  <span className="alp-dhero__gstars" aria-hidden="true">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star key={i} size={15} strokeWidth={0} fill="currentColor" />
+                    ))}
+                  </span>
+                  <span className="alp-dhero__rating-n">from 100+ reviews</span>
+                </span>
               </span>
-              <strong>4.9</strong> from 100+ reviews
             </span>
             <span>
               <Check size={18} strokeWidth={2.4} color="#0D7C66" aria-hidden="true" />
@@ -62,34 +73,49 @@ export function EvalHero() {
               FSA accepted
             </span>
           </div>
+          <StatBand inline />
         </div>
 
         <div id="alp-book" className="alp-dhero__side alp-rise alp-d2">
-          <article className="alp-pc__card alp-pc__card--hi alp-hero-pc">
-            <div className="alp-pc__top">
-              <span className="alp-pc__ic" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5z" />
-                </svg>
-              </span>
-              <div className="alp-pc__titles">
-                <h3 className="alp-pc__name">{evaluationPlan.name}</h3>
+          {/* Hero offer card: tinted header (title + price), then the offer note, a two-column checklist and the CTA. */}
+          <article className="alp-hero-pc">
+            <div className="alp-hero-pc__head">
+              <div className="alp-hero-pc__top">
+                <span className="alp-hero-pc__logo" aria-hidden="true">
+                  <Brain size={22} strokeWidth={1.8} />
+                </span>
+                <h3 className="alp-hero-pc__name">{evaluationPlan.name}</h3>
+              </div>
+              <div className="alp-hero-pc__price">
+                <del className="alp-hero-pc__was">
+                  <span className="alp-vh">Regular price </span>
+                  {evaluationPlan.was}
+                </del>
+                <span className="alp-hero-pc__now">
+                  <span className="alp-vh">With $50 off: </span>
+                  {evaluationPlan.now}
+                </span>
+                <span className="alp-hero-pc__save">
+                  <strong>SAVE $50</strong>
+                </span>
               </div>
             </div>
-            <PriceRow was={evaluationPlan.was} now={evaluationPlan.now} saveText={evaluationPlan.saveText} />
-            <Offer text="Get 10% off when you complete payment" />
-            <div className="alp-pc__body">
-              <ul className="alp-pc__list">
+            <div className="alp-hero-pc__main">
+              <p className="alp-hero-pc__offer">
+                <Timer className="alp-hero-pc__timer" size={20} strokeWidth={2} aria-hidden="true" />
+                <span>
+                  Get $50 off when you complete payment <strong>within 10 minutes</strong> after finishing your free screening.
+                </span>
+              </p>
+              <ul className="alp-hero-pc__list">
                 {evaluationPlan.features.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-            </div>
-            <div className="alp-pc__foot">
               <ButtonLink href={bookingHref("hero-card")} variant="primary" className="w-full">
-                Get 10% Off My Evaluation
+                Get $50 Off My Evaluation
               </ButtonLink>
-              <p className="alp-pc__fine">
+              <p className="alp-hero-pc__fine">
                 Secure &amp; confidential <span aria-hidden="true">•</span> Clinician-led <span aria-hidden="true">•</span> FSA accepted
               </p>
             </div>
@@ -100,19 +126,21 @@ export function EvalHero() {
   );
 }
 
-export function StatBand() {
-  return (
-    <section className="alp-statband" aria-label="At a glance">
-      <div className="alp-wrap alp-wrap--d">
-        <div className="alp-statband__grid">
-          {statBand.map((s) => (
-            <div key={s.n} className="alp-statband__c">
-              <span className="alp-statband__n">{s.n}</span>
-              <span className="alp-statband__l">{s.l}</span>
-            </div>
-          ))}
+/** 4-up stat strip. `inline` renders it inside the hero's left column (no page wrapper); otherwise it is a full-width section. */
+export function StatBand({ inline = false }: { inline?: boolean }) {
+  const grid = (
+    <div className="alp-statband__grid">
+      {statBand.map((s) => (
+        <div key={s.n} className="alp-statband__c">
+          <span className="alp-statband__n">{s.n}</span>
+          <span className="alp-statband__l">{s.l}</span>
         </div>
-      </div>
+      ))}
+    </div>
+  );
+  return (
+    <section className={inline ? "alp-statband alp-statband--inline" : "alp-statband"} aria-label="At a glance">
+      {inline ? grid : <div className="alp-wrap alp-wrap--d">{grid}</div>}
     </section>
   );
 }
@@ -162,7 +190,6 @@ export function HowItWorks() {
     <section id="alp-how" className="alp-sec alp-sec--white alp-sec--ref">
       <div className="alp-wrap alp-wrap--d alp-stack alp-reveal" style={{ gap: 64 }}>
         <div className="alp-head alp-head--wide">
-          <span className="alp-eyebrow alp-eyebrow--ref">How it works</span>
           <h2 className="alp-h2 alp-h2--ref">Four steps. No waiting room.</h2>
           <p className="alp-body">Book today, and most people have their report within days of the Zoom visit.</p>
         </div>
@@ -202,7 +229,6 @@ export function Compare() {
     <section id="alp-compare" className="alp-sec alp-sec--soft alp-sec--bd alp-sec--ref">
       <div className="alp-wrap alp-wrap--d alp-stack alp-reveal" style={{ gap: 56 }}>
         <div className="alp-head alp-head--wide">
-          <span className="alp-eyebrow alp-eyebrow--ref">A full evaluation, not a quiz</span>
           <h2 className="alp-h2 alp-h2--ref">Online quizzes can&apos;t diagnose ADHD. This can.</h2>
           <p className="alp-body">
             A free screener tells you whether to look closer. An evaluation gives you an answer you can act on with your doctor, school or employer.
@@ -215,7 +241,9 @@ export function Compare() {
             <ul className="alp-vs__list">
               {quizCard.items.map((t) => (
                 <li key={t}>
-                  <X size={20} strokeWidth={2.2} color="#B4BFCE" aria-hidden="true" style={{ flex: "none", marginTop: 3 }} />
+                  <span className="alp-vs__ic" aria-hidden="true">
+                    <X size={12} strokeWidth={3} />
+                  </span>
                   {t}
                 </li>
               ))}
@@ -227,7 +255,9 @@ export function Compare() {
             <ul className="alp-vs__list">
               {evalCard.items.map((t) => (
                 <li key={t}>
-                  <Check size={20} strokeWidth={2.4} color="#9FE3D2" aria-hidden="true" style={{ flex: "none", marginTop: 3 }} />
+                  <span className="alp-vs__ic" aria-hidden="true">
+                    <Check size={12} strokeWidth={3.4} />
+                  </span>
                   {t}
                 </li>
               ))}
@@ -239,20 +269,20 @@ export function Compare() {
   );
 }
 
-function Offer({ text }: { text: string }) {
+function Offer({ text, within = "within 24 hours" }: { text: string; within?: string }) {
   return (
     <p className="alp-pc__offer">
       <span className="alp-pc__clock" aria-hidden="true">
         <Clock size={16} strokeWidth={2.2} />
       </span>
       <span>
-        {text} <strong>within 24 hours</strong> after finishing your free screening.
+        {text} <strong>{within}</strong> after finishing your free screening.
       </span>
     </p>
   );
 }
 
-function PriceRow({ was, now, saveText }: { was: string; now: string; saveText: string }) {
+function PriceRow({ was, now, saveText, label = "Save 10%", sr = "With 10% off: " }: { was: string; now: string; saveText: string; label?: string; sr?: string }) {
   return (
     <div className="alp-pc__price">
       <del className="alp-pc__was">
@@ -260,12 +290,12 @@ function PriceRow({ was, now, saveText }: { was: string; now: string; saveText: 
         {was}
       </del>
       <span className="alp-pc__now">
-        <span className="alp-vh">With 10% off: </span>
+        <span className="alp-vh">{sr}</span>
         {now}
       </span>
       <span className="alp-pc__save">
-        <strong>Save 10%</strong>
-        <small>{saveText}</small>
+        <strong>{label}</strong>
+        {saveText ? <small>{saveText}</small> : null}
       </span>
     </div>
   );
@@ -276,13 +306,12 @@ export function Pricing() {
     <section id="alp-pricing" className="alp-sec alp-sec--white alp-sec--ref alp-pc-sec" aria-labelledby="alp-pc-h">
       <div className="alp-wrap alp-wrap--d alp-pc-wrap alp-reveal">
         <div className="alp-head alp-head--wide alp-pc-head">
-          <span className="alp-eyebrow alp-eyebrow--ref alp-pc-eyebrow">Pricing</span>
           <h2 className="alp-h2 alp-h2--ref" id="alp-pc-h">
             Choose Your Next Step
           </h2>
           <p className="alp-body">
-            Start with a free screening to get clarity. If you complete the comprehensive evaluation payment <strong>within 24 hours</strong>, you&apos;ll
-            receive <strong>10% off.</strong>
+            Start with a free screening to get clarity. If you complete the comprehensive evaluation payment <strong>within 10 minutes</strong>, you&apos;ll
+            receive <strong>$50 off.</strong>
           </p>
         </div>
 
@@ -304,8 +333,8 @@ export function Pricing() {
                 <h3 className="alp-pc__name">{evaluationPlan.name}</h3>
               </div>
             </div>
-            <PriceRow was={evaluationPlan.was} now={evaluationPlan.now} saveText={evaluationPlan.saveText} />
-            <Offer text={evaluationPlan.offer} />
+            <PriceRow was={evaluationPlan.was} now={evaluationPlan.now} saveText={evaluationPlan.saveText} label="Save $50" sr="With $50 off: " />
+            <Offer text={evaluationPlan.offer} within="within 10 minutes" />
             <div className="alp-pc__body">
               <ul className="alp-pc__list">
                 {evaluationPlan.features.map((f) => (
@@ -315,7 +344,7 @@ export function Pricing() {
             </div>
             <div className="alp-pc__foot">
               <ButtonLink href={bookingHref("pricing-evaluation")} variant="primary" className="w-full">
-                Get 10% Off My Evaluation
+                Get $50 Off My Evaluation
               </ButtonLink>
               <p className="alp-pc__fine">
                 Secure &amp; confidential <span aria-hidden="true">•</span> Clinician-led <span aria-hidden="true">•</span> Superbills provided
@@ -335,9 +364,19 @@ export function Pricing() {
                 <h3 className="alp-pc__name">{packagePlan.name}</h3>
               </div>
             </div>
-            <PriceRow was={packagePlan.was} now={packagePlan.now} saveText={packagePlan.saveText} />
-            <p className="alp-pc__break">{packagePlan.breakdown}</p>
-            <Offer text={packagePlan.offer} />
+            <PriceRow was={packagePlan.was} now={packagePlan.now} saveText={packagePlan.saveText} label="Save $50" sr="With $50 off: " />
+            <p className="alp-pc__break">
+              {packagePlan.breakdown}
+              <strong className="alp-pc__total">{packagePlan.total}</strong>
+            </p>
+            <p className="alp-pc__offer">
+              <span className="alp-pc__clock" aria-hidden="true">
+                <Clock size={16} strokeWidth={2.2} />
+              </span>
+              <span>
+                Complete your payment <strong>within 10 minutes</strong> and <strong>save $50</strong> (on the comprehensive evaluation).
+              </span>
+            </p>
             <div className="alp-pc__body">
               <p className="alp-pc__plus">
                 <Check size={16} strokeWidth={2.8} aria-hidden="true" />
@@ -388,27 +427,34 @@ export function Specialist() {
           </div>
         </div>
         <div className="alp-spec__body">
-          <span className="alp-eyebrow alp-eyebrow--ref">Who leads your care</span>
           <div className="alp-spec__id">
             <h2 className="alp-spec__name">{doctor.name}</h2>
             <div className="alp-spec__creds">{doctor.creds}</div>
           </div>
-          <figure className="alp-spec__quote">
-            <svg width="30" height="24" viewBox="0 0 30 24" fill="#256ACC" aria-hidden="true">
-              <path d="M0 24V14.4C0 6.2 4.1 1.4 12.2 0l1.4 3.4C9.3 4.6 7.1 7.2 6.8 11H12v13H0zm16.4 0V14.4C16.4 6.2 20.5 1.4 28.6 0L30 3.4c-4.3 1.2-6.5 3.8-6.8 7.6h5.2v13h-12z" />
-            </svg>
-            <blockquote>{doctor.quote}</blockquote>
-          </figure>
-          <div className="alp-spec__stats">
-            {doctor.stats.map((s) => (
-              <div key={s.v}>
-                <div className="alp-spec__stat">{s.v}</div>
-                <div className="alp-spec__statl">{s.l}</div>
-              </div>
+          <blockquote className="alp-spec__bio">
+            {doctor.bio.map((p) => (
+              <p key={p}>{p}</p>
             ))}
-          </div>
-          <p className="alp-spec__licrow">
-            <BadgeCheck size={20} strokeWidth={2} color="#0D7C66" aria-hidden="true" />
+          </blockquote>
+          <ul className="alp-spec__cards">
+            {doctor.stats.map((s, i) => {
+              const Icon = [GraduationCap, Users, Laptop][i];
+              return (
+                <li key={s.v} className={`alp-spec__card alp-spec__card--${i}`}>
+                  <span className="alp-spec__cic" aria-hidden="true">
+                    <Icon size={30} strokeWidth={1.6} />
+                  </span>
+                  <span className="alp-spec__csep" aria-hidden="true" />
+                  <p>
+                    <span className="alp-spec__cv">{s.v}</span>
+                    <span className="alp-spec__cl">{s.l}</span>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="alp-spec__lic2">
+            <CheckCircle2 size={26} strokeWidth={1.8} color="#16A34A" aria-hidden="true" />
             <span>{doctor.license}</span>
           </p>
         </div>
@@ -427,30 +473,34 @@ export function PatientReviews() {
   );
 }
 
+/** Left column of the coverage section (the map card sits beside it, see page.tsx). */
 export function StatesCovered() {
   return (
-    <section id="alp-states" className="alp-sec alp-sec--white alp-sec--ref alp-sec--nt">
-      <div className="alp-wrap alp-wrap--d alp-reveal">
-        <div className="alp-states">
-          <div className="alp-states__head">
-            <span className="alp-eyebrow alp-eyebrow--ref">States we cover</span>
-            <h2 className="alp-states__h">{statesCovered.heading}</h2>
-            <p className="alp-states__sub">{statesCovered.sub}</p>
-          </div>
-          <ul className="alp-states__list">
-            {availableStates.map((s) => (
-              <li key={s}>
-                <Check size={14} strokeWidth={3} color="#0D7C66" aria-hidden="true" />
-                {s}
-              </li>
-            ))}
-          </ul>
-          <p className="alp-states__note">
-            <strong>Not available yet:</strong> {statesCovered.note}
-          </p>
-        </div>
+    <div className="alp-states">
+      <div className="alp-states__head">
+        <h2 className="alp-states__h">{statesCovered.heading}</h2>
+        <p className="alp-states__sub">{statesCovered.sub}</p>
       </div>
-    </section>
+      {/* Split into five even groups (9 states each) so every column is the same length. */}
+      <div className="alp-states__list">
+        {Array.from({ length: 5 }, (_, c) => {
+          const size = Math.ceil(availableStates.length / 5);
+          return (
+            <ul key={c}>
+              {availableStates.slice(c * size, (c + 1) * size).map((s) => (
+                <li key={s}>
+                  <Check size={14} strokeWidth={3} color="#0D7C66" aria-hidden="true" />
+                  {s}
+                </li>
+              ))}
+            </ul>
+          );
+        })}
+      </div>
+      <p className="alp-states__note">
+        <strong>Not available yet:</strong> {statesCovered.note}
+      </p>
+    </div>
   );
 }
 
@@ -482,27 +532,43 @@ export function FaqSection() {
 }
 
 export function FinalCta() {
+  const facts = ["$577 flat fee", "FSA accepted", "No referral needed"];
   return (
-    <section className="alp-fin" aria-labelledby="alp-fin-h">
-      <div className="alp-fin__card">
-        <h2 className="alp-fin__h" id="alp-fin-h">
-          Get a clear answer about ADHD, from home.
-        </h2>
-        <p className="alp-fin__p">$577 flat fee · FSA accepted · No referral needed</p>
-        <div className="alp-fin__ctas">
-          <span className="alp-fin__ring">
-            <ButtonLink href={bookingHref("final-cta")} variant="primary">
-              Book my online evaluation
-            </ButtonLink>
-          </span>
-          <a className="alp-fin__call" href={onlineEval.phoneHref}>
-            <Phone size={18} strokeWidth={2.2} aria-hidden="true" />
-            call {onlineEval.phone}
-          </a>
+    <section className="alp-cta" aria-labelledby="alp-cta-h">
+      <div className="alp-cta__card">
+        <NeuronCanvas />
+        <div className="alp-cta__shade alp-cta__shade--wide" aria-hidden="true" />
+        <div className="alp-cta__shade alp-cta__shade--tall" aria-hidden="true" />
+        <div className="alp-cta__body">
+          <h2 className="alp-cta__h" id="alp-cta-h">
+            Get a clear answer about ADHD, <span className="alp-cta__accent">from home.</span>
+          </h2>
+          <div className="alp-cta__stack">
+            <p className="alp-cta__facts">
+              {facts.map((f, i) => (
+                <span key={f}>
+                  {i > 0 && <i aria-hidden="true" />}
+                  {f}
+                </span>
+              ))}
+            </p>
+            <div className="alp-cta__ctas">
+              <ButtonLink href={bookingHref("final-cta")} variant="white">
+                Book my online evaluation
+              </ButtonLink>
+              <a className="alp-cta__link" href={onlineEval.phoneHref}>
+                <Phone size={16} strokeWidth={2} aria-hidden="true" />
+                <span>or call {onlineEval.phone}</span>
+              </a>
+            </div>
+            <p className="alp-cta__screener">
+              <span>Not ready yet?</span>
+              <a className="alp-cta__link" href={links.freeScreening}>
+                <span>Take the free ADHD screener</span>
+              </a>
+            </p>
+          </div>
         </div>
-        <p className="alp-fin__sub">
-          Not ready yet? <a href={links.freeScreening}>Take the free ADHD screener</a>
-        </p>
       </div>
     </section>
   );

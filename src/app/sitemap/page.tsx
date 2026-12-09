@@ -111,7 +111,7 @@ function Tree({ group, n }: { group: Group; n: number }) {
 
 export default function SitemapPage() {
   return (
-    <section className="-mt-[var(--header-height)] bg-white pt-[128px] pb-20 sm:pt-[136px] sm:pb-24">
+    <section className="-mt-[var(--header-height)] bg-white page-hero-pt pb-20 sm:pb-24">
       <div className="mx-auto w-full max-w-[1372px] px-4">
         <h1 className="type-h1 text-navy">
           Site<span className="text-primary">Map</span>

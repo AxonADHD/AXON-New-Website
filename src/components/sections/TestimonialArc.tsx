@@ -16,6 +16,8 @@ type Props = {
   link?: { label: string; href: string };
   reviews: Review[];
   rating: Rating;
+  /** Hide the star row and the "EXCELLENT 4.9 / 5 · Based on…" line under the heading. */
+  hideRating?: boolean;
 };
 
 /** A review that fits the card is shown this long. A longer one waits `READ_START`, scrolls to its end, then waits `READ_END`. */
@@ -81,7 +83,7 @@ function GoogleWord() {
  * Reviewer list laid out on a thin arc: the selected reviewer sits at the arc's apex (larger), the previous and next one
  * above and below it. Selecting a reviewer (click, arrow keys or autoplay) rotates the arc and swaps the quote.
  */
-export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, rating }: Props) {
+export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, rating, hideRating }: Props) {
   const n = reviews.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -178,6 +180,8 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
               {link.label}
             </a>
           )}
+          {!hideRating && (
+            <>
           <span className="mt-5 flex justify-center gap-3 sm:gap-4" role="img" aria-label="5 out of 5 stars">
             {Array.from({ length: 5 }, (_, i) => (
               <Star key={i} aria-hidden className="size-7 sm:size-9" style={{ fill: STAR, color: STAR }} />
@@ -192,6 +196,8 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
               Based on 100+ reviews on <GoogleWord />
             </span>
           </p>
+            </>
+          )}
         </div>
 
         <div
@@ -289,16 +295,16 @@ export function TestimonialArc({ title, titleAccent, subtitle, link, reviews, ra
 
           {/* Quote card */}
           <figure
-            className="relative min-w-0 rounded-[28px] border border-[#34365B] bg-[linear-gradient(145deg,#080B2E_0%,#151137_45%,#333354_75%,#514F79_100%)] px-6 py-8 shadow-[0_24px_60px_-20px_rgba(8,11,46,.55)] sm:px-10 sm:py-10"
+            className="relative min-w-0 rounded-[24px] border border-[#34365B] bg-[linear-gradient(145deg,#080B2E_0%,#151137_45%,#333354_75%,#514F79_100%)] px-5 py-7 sm:rounded-[28px] shadow-[0_24px_60px_-20px_rgba(8,11,46,.55)] sm:px-10 sm:py-10"
             aria-live={paused ? "polite" : "off"}
           >
-            <Quote aria-hidden className="size-9 fill-current sm:size-11" style={{ color: "#8482B8" }} />
+            <Quote aria-hidden className="size-8 fill-current sm:size-11" style={{ color: "#8482B8" }} />
             <blockquote
               ref={quote}
               key={active}
-              className="mt-3 max-h-[300px] animate-[fadeIn_.35s_cubic-bezier(.22,1,.36,1)] overflow-y-auto pr-2 pl-0 [scrollbar-width:thin] sm:pl-4"
+              className="mt-3 max-h-[280px] animate-[fadeIn_.35s_cubic-bezier(.22,1,.36,1)] overflow-y-auto pr-2 pl-0 [scrollbar-width:thin] sm:max-h-[300px] sm:pl-4"
             >
-              <p className="text-[20px] leading-[1.7] text-white/90 italic">{current.text}</p>
+              <p className="text-[16px] leading-[1.65] text-pretty text-white/90 italic sm:text-[20px] sm:leading-[1.7]">{current.text}</p>
             </blockquote>
             <figcaption className="sr-only">{current.name}</figcaption>
           </figure>

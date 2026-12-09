@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 export default function FaqPage() {
   return (
     <>
-      <section className="-mt-[var(--header-height)] bg-white pt-[150px] pb-16 sm:pb-20">
+      <section className="-mt-[var(--header-height)] bg-white page-hero-pt pb-16 sm:pb-20">
         <Container>
           {/* Only the heading block is centred; the toggle centres itself and answers stay left-aligned. */}
           <div className="flex flex-col items-center gap-5 text-center">
