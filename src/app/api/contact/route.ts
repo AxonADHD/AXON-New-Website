@@ -11,11 +11,12 @@ import { contactSchema } from "@/lib/validators";
  *    URL and title; the Make.com scenario picks HubSpot submissions up and writes them to the "AXON ADHD - Master Lead
  *    Tracker" Google Sheet (Submission Date, First/Last Name, Email, Phone Number, Message, Page Name, Page URL).
  *    If HubSpot rejects the submission the visitor sees an error, so nothing is lost silently.
- * 2. Make.com webhook: a best-effort copy of the same data (MAKE_CONTACT_WEBHOOK_URL overrides the default).
+ * 2. Make.com webhook: a best-effort copy of the same data, always sent to MAKE_WEBHOOK below. (The old
+ *    MAKE_CONTACT_WEBHOOK_URL override was removed: a stale value left in the deployed environment would silently win.)
  * 3. Email: a best-effort copy when Resend/SMTP is configured.
  */
 const HUBSPOT_FORM_URL = "https://api.hsforms.com/submissions/v3/integration/submit/247037156/d00f9de8-a678-4f33-9521-b973c9ce3e3d";
-const DEFAULT_MAKE_WEBHOOK = "https://hook.us2.make.com/tenpk4bw8epdjql5p6p1p6tp881sdvfo";
+const MAKE_WEBHOOK = "https://hook.us2.make.com/tenpk4bw8epdjql5p6p1p6tp881sdvfo";
 const SITE_ORIGIN = "https://www.axonadhd.com";
 
 /** Page URL/title the form was sent from (sent by the browser); only this site's pages are accepted. */
@@ -75,7 +76,7 @@ export async function POST(request: Request) {
   });
 
   // 2. Make.com webhook copy.
-  const webhook = fetch(process.env.MAKE_CONTACT_WEBHOOK_URL || DEFAULT_MAKE_WEBHOOK, {
+  const webhook = fetch(MAKE_WEBHOOK, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -92,8 +93,9 @@ export async function POST(request: Request) {
       submittedAt: new Date().toISOString(),
     }),
     signal: AbortSignal.timeout(10_000),
-  }).then((res) => {
-    if (!res.ok) throw new Error(`Make webhook responded ${res.status}`);
+  }).then(async (res) => {
+    // Make answers 200 "Accepted" when a scenario is listening; anything else (e.g. 410 no scenario, 400 queue full) is logged with its text.
+    if (!res.ok) throw new Error(`Make webhook responded ${res.status}: ${(await res.text()).slice(0, 300)}`);
   });
 
   // 3. Email copy.

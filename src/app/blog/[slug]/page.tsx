@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           </div>
         </div>
 
-        <aside className="flex flex-col gap-5 p-2.5 lg:sticky lg:top-[var(--header-offset)] lg:w-[30%] lg:shrink-0">
+        <aside className="flex flex-col gap-5 p-2.5 lg:p-0 lg:sticky lg:top-[var(--header-offset)] lg:w-[30%] lg:shrink-0">
           <ArticleToc items={toc} />
           <div className="flex flex-col items-center rounded-[6px] border border-[#E3E6EF] bg-[#F8FBFF] pb-[15px]">
             <Image src="/images/blog/blog-post-free-guide-complete-guide-to-adhd.webp" alt="Complete Guide to ADHD" width={259} height={324} className="h-auto w-[259px] max-w-full" />

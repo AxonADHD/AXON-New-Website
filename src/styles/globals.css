@@ -323,22 +323,10 @@ body {
     opacity: 0;
     transform: translate3d(0, 38px, 0);
   }
-  /* Cards sharing a row enter from their own side (set by ScrollEffects); the rest rise as above. Shorter travel on small screens. */
-  [data-fx="hidden"][data-fx-dir="l"] {
-    transform: translate3d(calc(var(--fx-x, 64px) * -1), 0, 0);
-  }
-  [data-fx="hidden"][data-fx-dir="r"] {
-    transform: translate3d(var(--fx-x, 64px), 0, 0);
-  }
+  /* Every block, cards included, rises from below. Shorter travel on small screens. */
   @media (max-width: 1023px) {
     [data-fx="hidden"] {
       transform: translate3d(0, 28px, 0);
-    }
-    [data-fx="hidden"][data-fx-dir="l"] {
-      transform: translate3d(-36px, 0, 0);
-    }
-    [data-fx="hidden"][data-fx-dir="r"] {
-      transform: translate3d(36px, 0, 0);
     }
   }
   /* Photographs below the fold: soft fade with a slow settle. `scale` is its own property, so it never fights a transform or the parallax `translate`. */

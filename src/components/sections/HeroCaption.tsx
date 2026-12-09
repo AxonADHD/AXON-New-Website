@@ -47,7 +47,7 @@ export function HeroCaption() {
           <span
             key={p.word}
             className={cn(
-              "flex items-baseline gap-[0.3em] font-display text-[clamp(20px,2.65vw,44px)] leading-none font-semibold whitespace-nowrap text-white [text-shadow:0_2px_14px_rgba(4,18,32,.7),0_1px_3px_rgba(4,18,32,.55)]",
+              "flex items-baseline gap-[0.3em] font-display text-[clamp(20px,2.65vw,44px)] leading-none font-semibold whitespace-nowrap text-[#70777D] [text-shadow:0_2px_14px_rgba(4,18,32,.7),0_1px_3px_rgba(4,18,32,.55)]",
               "[grid-area:1/1] motion-reduce:[grid-area:auto]",
               i > 0 && "motion-reduce:mt-2",
             )}

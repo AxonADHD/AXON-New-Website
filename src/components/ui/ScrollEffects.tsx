@@ -11,8 +11,8 @@ import { useEffect } from "react";
  *     smooth, soft landing.
  *      The text that goes with a heading (eyebrow, subtitle, body copy, lists) gets exactly the same entrance: same movement, duration
  *      and easing, starting just after its heading when both come into view together.
- *  1b. Cards that share a row enter from their own side (left card from the left, right card from the right, the middle ones rise); a single
- *     card or a stacked mobile column just rises. Photographs below the fold fade and settle (scale 1.06 → 1) as they scroll in.
+ *  1b. Cards rise from below like everything else (no sideways entrances). Photographs below the fold fade and settle (scale 1.06 → 1)
+ *     as they scroll in.
  *  2. Gentle parallax: large in-flow photographs drift a few pixels against the scroll.
  *
  * Content that is already on screen at load is left alone (no flash), and with reduced motion, or before this script runs, everything is
@@ -90,25 +90,9 @@ export function ScrollEffects() {
       { rootMargin: "0px 0px -9% 0px", threshold: 0.06 },
     );
 
-    /* ---------- Directional cards + image reveals ---------- */
-    // A heading's text never counts as a card: like the heading, it only rises (no sideways entrance).
+    /* ---------- Image reveals ---------- */
+    // A heading's text never counts as a card.
     const isCard = (el: HTMLElement, r: DOMRect) => el.tagName !== "H2" && !el.dataset.fxText && r.width >= 180 && r.width <= 640 && r.height >= 100;
-    const markDirections = (items: HTMLElement[]) => {
-      if (window.innerWidth < 640) return; // stacked column: every card simply rises
-      const rows = new Map<number, HTMLElement[]>();
-      for (const el of items) {
-        const r = el.getBoundingClientRect();
-        if (!isCard(el, r)) continue;
-        const key = Math.round((r.top + window.scrollY) / 24);
-        rows.set(key, [...(rows.get(key) ?? []), el]);
-      }
-      rows.forEach((row) => {
-        if (row.length < 2) return;
-        row.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-        row[0].dataset.fxDir = "l";
-        row[row.length - 1].dataset.fxDir = "r";
-      });
-    };
     const ioImg = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -174,7 +158,6 @@ export function ScrollEffects() {
         fresh.push(el);
         io.observe(el);
       });
-      markDirections(fresh);
       prepareImages(root);
       markLiftable(root);
     };

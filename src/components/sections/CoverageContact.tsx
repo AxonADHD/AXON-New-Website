@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown, MapPin, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ButtonLink } from "@/components/ui/Button";
@@ -149,8 +149,8 @@ function StateCoverage() {
         )}
       </div>
 
-      <div className="rounded-2xl border border-white/90 bg-white/75 p-4 shadow-[0_10px_30px_rgba(37,120,202,.08)] sm:p-5">
-        <label id={`${uid}-label`} htmlFor={`${uid}-state`} className="text-[16px] font-semibold text-navy">
+      <div className="rounded-[22px] border border-white bg-white/90 p-3.5 shadow-[0_14px_34px_-14px_rgba(37,106,204,.35)] sm:p-4">
+        <label id={`${uid}-label`} htmlFor={`${uid}-state`} className="px-1 text-[16px] font-semibold text-navy">
           Where will you be for your Zoom visit?
         </label>
         <div className="mt-2.5 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -169,9 +169,10 @@ function StateCoverage() {
                   if (!open) openList();
                 }
               }}
-              className={cn("flex h-12 w-full cursor-pointer items-center justify-between rounded-xl border border-[#D1D1D6] bg-white pr-4 pl-4 text-left text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", selected ? "text-navy" : "text-[#4B5B73]")}
+              className={cn("flex h-12 w-full cursor-pointer items-center gap-3 rounded-full border border-[#D9E4F2] bg-[#F7FAFF] pr-4 pl-4 text-left text-[16px] transition-colors hover:border-[#B6D3F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", selected ? "text-navy" : "text-[#4B5B73]")}
             >
-              <span>{selected || "Select your state"}</span>
+              <MapPin aria-hidden className="size-5 shrink-0 fill-[#256ACC] text-white" strokeWidth={2} />
+              <span className="flex-1 truncate">{selected || "Select your state"}</span>
               <ChevronDown aria-hidden className={cn("size-5 shrink-0 text-navy transition-transform duration-200", open && "rotate-180")} strokeWidth={2.2} />
             </button>
             {/* Opens downward and shows 3 rows (3 × 44px); the rest scroll. */}
@@ -183,7 +184,7 @@ function StateCoverage() {
               aria-activedescendant={open ? `${uid}-opt-${active}` : undefined}
               hidden={!open}
               onKeyDown={onListKey}
-              className="absolute inset-x-0 top-full z-40 mt-1.5 max-h-[132px] overflow-y-scroll rounded-xl border border-[#D1D1D6] bg-white shadow-[0_16px_36px_rgba(11,37,75,.16)] outline-none [scrollbar-color:#B5C2D6_transparent] [scrollbar-width:thin]"
+              className="absolute inset-x-0 top-full z-40 mt-1.5 max-h-[132px] overflow-y-scroll rounded-2xl border border-[#D9E4F2] bg-white shadow-[0_16px_36px_rgba(11,37,75,.16)] outline-none [scrollbar-color:#B5C2D6_transparent] [scrollbar-width:thin]"
             >
               {stateOptions.map((name, i) => (
                 <li
@@ -204,7 +205,7 @@ function StateCoverage() {
             Book Evaluation
           </ButtonLink>
         </div>
-        <p key={`${status}-${selected}`} role="status" className="mt-3 flex items-start gap-2 text-[14px] leading-snug text-[#5B6B84]">
+        <p key={`${status}-${selected}`} role="status" className="mt-3 flex items-start justify-center gap-2 px-1 text-center text-[14px] leading-snug text-[#5B6B84]">
           {status === "yes" && (
             <>
               <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#0D7C66]" strokeWidth={3} />
