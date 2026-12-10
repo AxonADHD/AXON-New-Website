@@ -70,7 +70,7 @@ export function LegalPage({ title, path, blocks }: { title: string; path: string
       <div className={`${legalBg} px-4 pt-8 pb-16 sm:pt-10 sm:pb-20`}>
         <div className="mx-auto w-full max-w-[1340px] space-y-3.5 sm:space-y-4">
           {sections.map((s) => (
-            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="rounded-[14px] bg-white px-5 shadow-[0_2px_10px_rgba(15,27,46,.05)] sm:px-7 section-py">
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="rounded-[14px] bg-white px-5 shadow-[0_2px_10px_rgba(15,27,46,.05)] py-5 sm:px-7 sm:py-6">
               <h2 id={`${s.id}-title`} className="flex items-start gap-2.5 font-display text-[17px] leading-snug font-bold text-[#163E78] sm:text-[18px]">
                 <span aria-hidden className="mt-[0.5em] size-[7px] shrink-0 rounded-full bg-primary" />
                 <span>
