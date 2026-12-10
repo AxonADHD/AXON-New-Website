@@ -69,7 +69,7 @@ function Label({ label, href }: { label: string; href?: string }) {
   );
 }
 
-/** One column: dark root box, gray numbered boxes on a trunk line, and L-shaped connectors to sub-pages. */
+/** One column: blue root box and numbered boxes on a trunk line, and L-shaped connectors to sub-pages. */
 function Tree({ group, n }: { group: Group; n: number }) {
   return (
     <nav aria-labelledby={`sm-${n}`}>
@@ -77,7 +77,7 @@ function Tree({ group, n }: { group: Group; n: number }) {
         {group.title}
       </h2>
       <div className="mt-6 pl-4">
-        <span aria-hidden className="relative z-10 grid size-6 place-items-center bg-[#2B2B2B] text-[12px] font-semibold text-white">
+        <span aria-hidden className="relative z-10 grid size-6 place-items-center bg-[#256ACC] text-[12px] font-semibold text-white">
           {n}
         </span>
         {/* The list's left border is the trunk running down from the centre of the root box. */}
@@ -85,7 +85,7 @@ function Tree({ group, n }: { group: Group; n: number }) {
           {group.items.map((item, i) => (
             <li key={item.label} className="pt-3 pl-8">
               <div className="relative flex min-h-6 items-center gap-3.5 before:absolute before:top-1/2 before:-left-8 before:w-8 before:border-t before:border-[#9CA3AF]">
-                <span aria-hidden className="grid h-6 w-[35px] shrink-0 place-items-center bg-[#555] text-[12px] font-semibold text-white">
+                <span aria-hidden className="grid h-6 w-[35px] shrink-0 place-items-center bg-[#256ACC] text-[12px] font-semibold text-white">
                   {n}.{i + 1}
                 </span>
                 <Label label={item.label} href={item.href} />

@@ -28,7 +28,7 @@ export const site = {
   psychologyTodayUrl: "https://www.psychologytoday.com/profile/55035",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/share/1Bpo7SY48B/?mibextid=wwXIfr" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/104779691/admin/dashboard/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/axon-adhd/" },
     { label: "Instagram", href: "https://www.instagram.com/axonadhd/" },
     { label: "YouTube", href: "https://www.youtube.com/@AXONADHD" },
     { label: "X", href: "https://x.com/axonadhd_26" },
