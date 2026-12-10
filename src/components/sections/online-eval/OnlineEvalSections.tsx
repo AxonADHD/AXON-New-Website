@@ -16,7 +16,6 @@ import {
   type FlowStep,
 } from "@/content/online-evaluation";
 import { availableStates } from "@/content/us-map";
-import { links } from "@/content/site";
 import { NeuronCanvas } from "@/components/sections/adhd-assessment-lp/NeuronCanvas";
 import { ReviewsCarousel } from "./ReviewsCarousel";
 import { StateChecker } from "./StateChecker";
@@ -522,12 +521,6 @@ export function FinalCta() {
                 <span>call {onlineEval.phone}</span>
               </a>
             </div>
-            <p className="axn-cta__screener">
-              <span>Not ready yet?</span>
-              <a className="axn-cta__link" href={links.freeScreening}>
-                <span>Take the free ADHD screener</span>
-              </a>
-            </p>
           </div>
         </div>
       </div>
