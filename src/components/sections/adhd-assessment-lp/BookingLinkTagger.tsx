@@ -2,6 +2,10 @@
 
 import { useEffect } from "react";
 import { bookingLinkPrefix } from "@/content/adhd-assessment-lp";
+import { links } from "@/content/site";
+
+/** Every part of this page that has links to the booking portal (the state map card and the FAQ sit outside `.alp`). */
+const AREAS = ".alp-lp-header, .alp, #alp-states, #alp-faq";
 
 const KEYS = [
   "gclid",
@@ -20,7 +24,7 @@ const KEYS = [
 ];
 
 /**
- * Carries the ad click ID and campaign tags from this page's URL onto every booking link. Tags found on the page URL
+ * Carries the ad click ID and campaign tags from this page's URL onto every link to the booking portal (evaluation and free screening). Tags found on the page URL
  * override the default utm_* values on the buttons; an organic visit keeps the defaults.
  */
 export function BookingLinkTagger() {
@@ -31,7 +35,7 @@ export function BookingLinkTagger() {
       return v ? [[k, v] as const] : [];
     });
     if (!found.length) return;
-    document.querySelectorAll<HTMLAnchorElement>(`.alp a[href^="${bookingLinkPrefix}"], #alp-faq a[href^="${bookingLinkPrefix}"], .alp-lp-header a[href^="${bookingLinkPrefix}"]`).forEach((a) => {
+    document.querySelectorAll<HTMLAnchorElement>(`:is(${AREAS}) :is(a[href^="${bookingLinkPrefix}"], a[href^="${links.freeScreening}"])`).forEach((a) => {
       const u = new URL(a.href);
       found.forEach(([k, v]) => u.searchParams.set(k, v));
       a.href = u.toString();
