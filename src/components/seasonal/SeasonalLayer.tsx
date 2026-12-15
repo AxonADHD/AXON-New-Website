@@ -9,17 +9,19 @@ import { addSeasonalHooks } from "./hooks";
  * link, form or script changes. Runs December 1–31 in the visitor's local time; the rest of the year nothing is downloaded.
  *
  * Preview on any date with `?season=christmas`, hide with `?season=off` (kept while the visitor browses, until a full reload).
- * To remove the theme: delete `<SeasonalLayer />` from app/layout.tsx, this folder and public/seasonal.
+ * To remove the theme: delete `<SeasonalLayer />` from app/layout.tsx, this folder and public/images/seasonal.
  *
- * The files in public/seasonal are the "AXON Christmas kit", changed only where it clashed with this site: started from here instead of by
+ * The files in public/images/seasonal are the "AXON Christmas kit", changed only where it clashed with this site: started from here instead of by
  * its own home-page-only loader, hooks on every matching section instead of the first, the site's own focus rings and card shadows kept,
  * the calm switch placed after the footer (so "Skip to content" stays the first tab stop), the footer hills no longer clipped, and the
  * Santa hat on the logo's round icon instead of its last letter.
  */
 const FROM = "12-01";
 const TO = "12-31";
-/** Bump after changing the files in public/seasonal, so browsers fetch the new ones. */
-const VERSION = "2";
+/** Under /images because CloudFront only serves known folders from S3; a new top-level folder in public/ is a 404 on the live site. */
+const FILES = "/images/seasonal";
+/** Bump after changing the files in public/images/seasonal, so browsers fetch the new ones. */
+const VERSION = "3";
 /** Same grace period as ScrollEffects: React must finish hydrating before anything touches the server-rendered markup. */
 const START_DELAY_MS = 900;
 const MAX_TRIES = 10;
@@ -49,14 +51,14 @@ function loadKit() {
     new Promise<void>((resolve, reject) => {
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = `/seasonal/axon-christmas.min.css?v=${VERSION}`;
+      css.href = `${FILES}/axon-christmas.min.css?v=${VERSION}`;
       css.onload = () => resolve();
       css.onerror = reject;
       document.head.appendChild(css);
     }),
     new Promise<void>((resolve, reject) => {
       const js = document.createElement("script");
-      js.src = `/seasonal/axon-christmas.min.js?v=${VERSION}`;
+      js.src = `${FILES}/axon-christmas.min.js?v=${VERSION}`;
       js.onload = () => resolve();
       js.onerror = reject;
       document.head.appendChild(js);
