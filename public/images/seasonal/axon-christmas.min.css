@@ -12,17 +12,53 @@
 /* Boughs a little smaller, so they stay clear of centred headings. */
 html.xm-on .sc-dress-bough{width:clamp(96px,15vw,240px)}
 /* Pines stand on top of the pricing cards; at the bottom they would cover the buttons. */
-html.xm-on .sc-card-pines{right:auto;bottom:100%;left:28px;width:42px}
+html.xm-on .sc-card-pines{right:auto;bottom:100%;left:28px;width:34px}
 /* The contact bell hangs on the card's corner, clear of the text. */
 .xm-on .axon-bell-left{left:-14px}
 /* Fireplace, cat and gift tree stand in the space under the closing banner, clear of its copy and buttons. */
 .xm-on [data-axon="cta-banner"]{position:relative}
 html.xm-on .sc-hearth{left:3%;bottom:4px;width:96px}
 html.xm-on .sc-cat{left:calc(3% + 96px);bottom:4px;width:60px}
-html.xm-on .sc-gifttree{bottom:4px;width:72px}
-/* Little or no free space above the footer (data-axon-hills is set by hooks.ts): smaller hills, or none. */
-.xm-on [data-axon-hills="small"]>:is(.xm-horizon,.sc-village,.sc-parade){zoom:.45}
-html.xm-on [data-axon-hills="none"]>:is(.xm-horizon,.sc-village,.sc-parade){display:none}
+html.xm-on .sc-gifttree{bottom:4px;width:52px}
+/* Everything stays behind the page content. The kit draws these above it; their sections are isolated, so -1 is still above the section's own background. */
+html.xm-on :is(.xm-snowfall,.sc-sleigh,.sc-hearth,.sc-cat,.sc-gifttree,.xm-footer-stars){z-index:-1}
+/* Bells hang on the cards' outer corner or above the card, not over photos or text. */
+.xm-on .axon-bell:not(.axon-bell-left){right:-21px}
+.xm-on [data-axon-bell="support"]>.axon-bell{top:-50px;right:18px}
+/* Blog cards clip what hangs outside them, so a charm could only sit on the photo. */
+html.xm-on .sc-charm-piece{display:none}
+@media (max-width:767px){
+  .xm-on .axon-bell:not(.axon-bell-left){right:-15px}
+  .xm-on [data-axon-bell="support"]>.axon-bell{top:-42px;right:14px}
+}
+/* Cursor and its trail: deep blue with a thin light edge, so it shows on white and on dark sections alike. */
+.xm-cursor .xm-st-body{stroke:#0b4a94;stroke-width:3.2}
+.xm-cursor .xm-st-halo{stroke:#0b4a94;stroke-width:1.4;opacity:.55}
+.xm-cursor .xm-st-core{fill:#0b2f66}
+.xm-cursor-star-inner,.xm-cursor.is-cta .xm-cursor-star-inner{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff)}
+.xm-cursor.is-cta .xm-st-core{fill:#e09a12}
+html.xm-on .xm-cursor .xm-star-svg{-webkit-mask-image:none;mask-image:none;animation:sc-spin 14s linear infinite}
+.xm-cursor-dot:before{width:10px;height:10px;background:#0b2f66;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 6px 2px rgba(11,47,102,.35)}
+.xm-cursor.is-hover .xm-cursor-dot:before{background:rgba(11,74,148,.1);box-shadow:0 0 0 2px #0b4a94,0 0 0 3.5px rgba(255,255,255,.75)}
+.xm-particles{filter:brightness(.5) sepia(1) hue-rotate(178deg) saturate(3)}
+/* The winter scene is as large as the empty strip above the footer allows (hooks.ts measures it), and stands a little into the footer's own top padding. */
+.xm-on [data-axon="footer"]>:is(.xm-horizon,.sc-village,.sc-parade){zoom:var(--axon-hills,1);top:12px}
+/* Same colours as the footer behind it, so there is no band where the hills end. */
+.xm-on [data-axon="footer"]{--xm-horizon-bg:linear-gradient(90deg,#104b95,#052755 30%,#032555 52%,#063270 80%,#0c4188)}
+.xm-on [data-axon="footer"][data-site-footer]{--xm-horizon-bg:linear-gradient(90deg,#071b38,#1d3c67)}
+@media (max-width:767px){.xm-on [data-axon="footer"]>:is(.xm-horizon,.sc-village,.sc-parade){top:20px}html.xm-on [data-axon="footer"]>.sc-village{left:46%}.xm-on [data-axon="footer"][data-site-footer]{--xm-horizon-bg:linear-gradient(90deg,#0e2647,#1d3c67)}}
+html.xm-on [data-axon-hills="none"][data-axon="footer"]>:is(.xm-horizon,.sc-village,.sc-parade){display:none}
 /* Banner headings are on the left, so the bough hangs on the right. */
 html.xm-on .sc-bough{left:auto;right:0;transform:scaleX(-1);width:clamp(96px,13vw,210px)}
+/* The kit's pale ice and mint are made for dark pages. On this site's light sections (data-axon-tone="light", set by hooks.ts) the same artwork is darker and richer. */
+html.xm-on [data-axon-tone="light"]>.sc-dress>:is(.sc-dress-bough,.sc-field){filter:brightness(.62) saturate(1.9) drop-shadow(0 2px 2px rgba(15,50,70,.22))}
+html.xm-on [data-axon-tone="light"]>.sc-dress .sc-dress-bough>svg,html.xm-on [data-axon-tone="light"]>.sc-dress .sc-field>svg{-webkit-mask-image:none;mask-image:none}
+html.xm-on [data-axon-tone="light"]>.sc-dress>.sc-drift{filter:brightness(.68) saturate(1.7)}
+html.xm-on [data-axon-tone="light"]>.sc-dress>.sc-lights{filter:brightness(.82) saturate(1.7) drop-shadow(0 0 4px rgba(214,140,20,.6))}
+html.xm-on [data-axon-tone="light"] .sc-card-pines{filter:brightness(.62) saturate(1.9) drop-shadow(0 2px 2px rgba(15,50,70,.22))}
+html.xm-on [data-axon-tone="light"] .sc-ribbon i{background:linear-gradient(90deg,transparent,#4fa3dc 20%,#2578ca 50%,#4fa3dc 80%,transparent);box-shadow:0 0 8px rgba(37,120,202,.4)}
+html.xm-on [data-axon-tone="light"] .sc-charm-faq .sc-ribbon i{background:linear-gradient(180deg,#2578ca,#4fa3dc 60%,transparent)}
+html.xm-on [data-axon-tone="light"] .sc-charm-piece{filter:brightness(.7) saturate(1.9) drop-shadow(0 1px 2px rgba(255,255,255,.9))}
+/* White snow can't be seen on a pale hero: there it falls in a soft blue, behind the text and cards. */
+html.xm-on [data-axon="hero"][data-axon-tone="light"]>.xm-snowfall{filter:brightness(.66) sepia(1) hue-rotate(178deg) saturate(2.4)}
 @media print{.xm-calm-toggle,.xm-toast,.xm-cursor,.xm-particles,.xm-horizon,.xm-ornament,.xm-snowman-wrap,.sc-dress,.sc-charm,.sc-village,.sc-parade,.sc-hearth,.sc-cat,.sc-gifttree,.sc-card-pines,.sc-logo-hat{display:none!important}}

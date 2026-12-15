@@ -8,17 +8,41 @@ const visible = (el: Element) => el.getClientRects().length > 0;
 const all = (root: ParentNode, selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(visible);
 const first = (root: ParentNode, selector: string) => all(root, selector)[0];
 
-/** The footer's hills stand over the end of the page: full size, small, or left out, depending on the free space under the last content. */
+/** Where an element ends on the page, leaving out the entrance animations' temporary offsets (unlike getBoundingClientRect). */
+function pageBottom(el: HTMLElement) {
+  let y = el.offsetHeight;
+  for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) y += e.offsetTop;
+  return y;
+}
+
+/** The scene's height above the footer at normal size (see the kit's CSS), and the clear space kept under the content. */
+const SCENE_PX = { desktop: 82, phone: 52 };
+const CLEAR_PX = { desktop: 10, phone: 5 };
+
+/**
+ * The footer's winter scene stands in the empty strip at the end of the page, as large as that strip allows, so it never covers content.
+ * Where the strip is too low for it, it is left out.
+ */
 function fitHills(main: Element, footer: HTMLElement) {
-  const top = footer.getBoundingClientRect().top;
-  let end = -Infinity;
-  all(main, "h1, h2, h3, h4, p, li, a, button, span, input, address").forEach((el) => {
+  const top = pageBottom(footer) - footer.offsetHeight;
+  const phone = window.innerWidth < 768;
+  let end = 0;
+  all(main, "h1, h2, h3, h4, p, li, a, button, span, input, address, img, div, article, form").forEach((el) => {
+    const bottom = pageBottom(el);
+    if (bottom > top + 2 || bottom <= end) return;
     if (footer.contains(el) || el.closest("[aria-hidden='true'], .sr-only, .alp-sticky, .axn-sticky")) return;
-    const { bottom } = el.getBoundingClientRect();
-    if (bottom <= top + 2 && bottom > end) end = bottom;
+    if (el.matches("div, article, form")) {
+      // Boxes count when they can be seen as one: a card with rounded corners and its own background.
+      const { borderRadius, backgroundColor, backgroundImage } = getComputedStyle(el);
+      if (parseFloat(borderRadius) < 4 || (backgroundImage === "none" && /, 0\)$|transparent/.test(backgroundColor))) return;
+    }
+    // On wide screens the trees and houses are all in the left half; the right half only has the low end of the hills.
+    if (!phone && !el.matches("a, button, p, li") && el.getBoundingClientRect().left > window.innerWidth / 2) return;
+    end = bottom;
   });
-  const room = top - end;
-  footer.dataset.axonHills = room >= (window.innerWidth < 768 ? 72 : 95) ? "full" : room >= 44 ? "small" : "none";
+  const scale = Math.min(phone ? 1.3 : 1.6, phone ? (top - end - CLEAR_PX.phone) / SCENE_PX.phone : (top - end - CLEAR_PX.desktop) / SCENE_PX.desktop);
+  footer.dataset.axonHills = scale >= 0.4 ? "fit" : "none";
+  footer.style.setProperty("--axon-hills", scale.toFixed(2));
 }
 
 /** Adds the attributes to the current page and returns a function that takes them all off again (null: no page content yet). */
@@ -70,13 +94,25 @@ export function addSeasonalHooks() {
     else if (section.offsetHeight > 240) hook(section, side++ % 2 ? "journey-section" : "support-section");
   });
 
+  /* Light or dark background? Told by the heading: white text means a dark section. The decorations are drawn darker on the light ones. */
+  added
+    .filter(([el, attribute]) => attribute === "data-axon" && /(-section|^hero)$/.test(el.dataset.axon ?? ""))
+    .forEach(([section]) => {
+      const heading = section.querySelector("h1, h2, h3") ?? section;
+      const [r, g, b] = (getComputedStyle(heading).color.match(/[\d.]+/g) ?? []).map(Number);
+      hook(section, r + g + b > 600 ? "dark" : "light", "data-axon-tone");
+    });
+
   const fit = () => footer && fitHills(main, footer);
   fit();
   window.addEventListener("resize", fit);
 
   return () => {
     window.removeEventListener("resize", fit);
-    if (footer) delete footer.dataset.axonHills;
+    if (footer) {
+      delete footer.dataset.axonHills;
+      footer.style.removeProperty("--axon-hills");
+    }
     added.forEach(([el, attribute]) => el.removeAttribute(attribute));
   };
 }

@@ -8,6 +8,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { ElfsightChatbot } from "@/components/layout/ElfsightChatbot";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { SeasonalHead } from "@/components/seasonal/SeasonalHead";
 import { SeasonalLayer } from "@/components/seasonal/SeasonalLayer";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ScrollEffects } from "@/components/ui/ScrollEffects";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${roboto.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        <SeasonalHead />
         <a
           href="#content"
           className="sr-only z-[100] rounded-pill bg-primary px-5 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
