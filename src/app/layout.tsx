@@ -8,6 +8,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { ElfsightChatbot } from "@/components/layout/ElfsightChatbot";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { SeasonalLayer } from "@/components/seasonal/SeasonalLayer";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ScrollEffects } from "@/components/ui/ScrollEffects";
 import { site } from "@/content/site";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <GoogleTracking />
         <MicrosoftClarity />
         <ElfsightChatbot />
+        <SeasonalLayer />
       </body>
     </html>
   );
