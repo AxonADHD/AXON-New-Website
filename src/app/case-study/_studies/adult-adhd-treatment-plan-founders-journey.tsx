@@ -6,7 +6,7 @@ import { author } from "@/content/blogs";
 import { links, site } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-const path = "/case-study/adult-adhd-treatment-plan-founder/";
+const path = "/case-study/adult-adhd-treatment-plan-founders-journey/";
 const title = "Adult ADHD Treatment Plan: A Founder's Year";
 const description =
   "Follow one founder's first year after an adult ADHD diagnosis: evaluation, a coordinated treatment plan, setbacks, and what changed at work and at home.";

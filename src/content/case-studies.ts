@@ -27,7 +27,7 @@ export const caseStudiesPage = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "adult-adhd-treatment-plan-founder",
+    slug: "adult-adhd-treatment-plan-founders-journey",
     title: "Adult ADHD Treatment Plan: A Founder's Year",
     date: "Dec 16, 2026",
     time: "12:22 pm",
@@ -35,7 +35,7 @@ export const caseStudies: CaseStudy[] = [
     keywords: "adult ADHD treatment plan, ADHD treatment for adults, ADHD treatment results, ADHD entrepreneur, ADHD diagnosis one year later, founder, startup",
     category: "ADHD Adult",
     rawDate: "2026-12-16",
-    localHref: "/case-study/adult-adhd-treatment-plan-founder/",
+    localHref: "/case-study/adult-adhd-treatment-plan-founders-journey/",
     image: { src: "/images/blog/case-study-adult-adhd-treatment-plan-founder-cover.webp", alt: "Adult ADHD Treatment Plan: A Founder's Year", width: 1672, height: 941 },
   },
   {

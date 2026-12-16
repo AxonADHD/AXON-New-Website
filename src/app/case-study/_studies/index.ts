@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
-import * as founder from "./adult-adhd-treatment-plan-founder";
+import * as founder from "./adult-adhd-treatment-plan-founders-journey";
 import * as successfulOrganized from "./can-you-be-successful-organized-and-still-have-adhd";
 import * as anxietyAt39 from "./i-thought-it-was-anxiety-it-was-adhd-at-39";
 import * as missedForDecades from "./missed-for-decades-a-womans-adhd-diagnosis-at-age-41";
@@ -15,7 +15,7 @@ type CaseStudyPage = { metadata: Metadata; default: ComponentType };
  * (next.config.ts answers 404 for any address without a card).
  */
 export const studies = new Map<string, CaseStudyPage>([
-  ["adult-adhd-treatment-plan-founder", founder],
+  ["adult-adhd-treatment-plan-founders-journey", founder],
   ["undiagnosed-adult-adhd-diagnosis", undiagnosedAdult],
   ["missed-for-decades-a-womans-adhd-diagnosis-at-age-41", missedForDecades],
   ["can-you-be-successful-organized-and-still-have-adhd", successfulOrganized],

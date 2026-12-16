@@ -68,7 +68,8 @@ const nextConfig: NextConfig = {
       { source: "/case-study/from-army-mechanic-to-entrepreneur-a-veterans-undiagnosed-adhd-story", destination: "/case-study/veteran-adhd-army-mechanic-entrepreneur/", statusCode: 301 },
       { source: "/case-study/army-mechanic-to-entrepreneur", destination: "/case-study/veteran-adhd-army-mechanic-entrepreneur/", statusCode: 301 },
       // Case studies live under /case-study/, not /blog/.
-      { source: "/blog/adult-adhd-treatment-plan-founder-case-study", destination: "/case-study/adult-adhd-treatment-plan-founder/", statusCode: 301 },
+      { source: "/blog/adult-adhd-treatment-plan-founder-case-study", destination: "/case-study/adult-adhd-treatment-plan-founders-journey/", statusCode: 301 },
+      { source: "/case-study/adult-adhd-treatment-plan-founder", destination: "/case-study/adult-adhd-treatment-plan-founders-journey/", statusCode: 301 },
       // Sitemap addresses the live (Yoast) site publishes; Search Console and crawlers may still request them.
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
