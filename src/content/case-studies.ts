@@ -36,7 +36,7 @@ export const caseStudies: CaseStudy[] = [
     category: "ADHD Adult",
     rawDate: "2026-12-16",
     localHref: "/case-study/adult-adhd-treatment-plan-founders-journey/",
-    image: { src: "/images/blog/case-study-adult-adhd-treatment-plan-founder-cover.webp", alt: "Adult ADHD Treatment Plan: A Founder's Year", width: 1672, height: 941 },
+    image: { src: "/images/blog/case-study-adult-adhd-treatment-plan-founders-journey-cover.webp", alt: "Adult ADHD Treatment Plan: A Founder's Year", width: 1672, height: 941 },
   },
   {
     slug: "diagnosed-in-days-after-20-years-of-waiting",

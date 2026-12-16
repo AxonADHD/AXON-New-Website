@@ -135,10 +135,10 @@
   object-position: center 30% !important;
 }
 
-/* This cover has its own lettering on the left. Wide screens: keep the top of the image, so the header doesn't cut the lettering off.
+/* This cover has its own lettering on the left. Wide screens: show the band of the image that holds all of the lettering, clear of the header.
    Smaller screens: the title card would cover it, so show only the illustration on the right. */
 .case-study__hero-media img[src*="treatment-plan-founder"] {
-  object-position: center top !important;
+  object-position: center 40% !important;
 }
 
 @media (max-width: 1199px) {
@@ -149,7 +149,7 @@
 
 @media (min-width: 600px) and (max-width: 1199px) {
   .case-study__hero-media img[src*="treatment-plan-founder"] {
-    transform: scale(1.9);
+    transform: scale(2.05);
     transform-origin: 100% 45%;
   }
 }

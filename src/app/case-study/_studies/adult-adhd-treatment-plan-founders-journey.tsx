@@ -10,7 +10,7 @@ const path = "/case-study/adult-adhd-treatment-plan-founders-journey/";
 const title = "Adult ADHD Treatment Plan: A Founder's Year";
 const description =
   "Follow one founder's first year after an adult ADHD diagnosis: evaluation, a coordinated treatment plan, setbacks, and what changed at work and at home.";
-const image = "/images/blog/case-study-adult-adhd-treatment-plan-founder-cover.webp";
+const image = "/images/blog/case-study-adult-adhd-treatment-plan-founders-journey-cover.webp";
 const published = "2026-12-16";
 
 export const metadata = pageMetadata({ title, description, path, image, type: "article", publishedTime: published });
@@ -98,7 +98,7 @@ export default function FounderCaseStudyPage() {
         description={description}
         heroImage={{
           src: image,
-          alt: "Adult ADHD Treatment Plan: A Founder's Year. Diagnosis. Treatment. Real Change. A tangled scribble leads to the title, beside a seedling growing in a mug labeled Plan, Treat, Thrive.",
+          alt: "Adult ADHD Treatment Plan: A Founder's Year. Diagnosis. Treatment. Real Change. A tangled scribble above crumpled paper leads to a seedling growing in a mug labeled Plan, Treat, Thrive.",
           width: 1672,
           height: 941,
         }}
