@@ -431,6 +431,11 @@
   margin-top: 0 !important;
 }
 
+/* An article that opens with a paragraph keeps the normal gap above its first heading. */
+.case-study__content > p:first-child ~ h2:first-of-type {
+  margin-top: var(--cs-h2-top) !important;
+}
+
 .case-study__content p {
   font-family: var(--cs-font-body);
   font-size: 16px;

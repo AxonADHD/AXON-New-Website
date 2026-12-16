@@ -106,14 +106,8 @@ export default function FounderCaseStudyPage() {
         downloadFileName="axon-adhd-founder-treatment-plan-case-study.txt"
         relatedCards={relatedCards}
       >
-        <h2>Introduction</h2>
         <p>
           An adult ADHD treatment plan works best as a coordinated set of supports, not a single fix. In this case study, a startup founder diagnosed at 37 combined a comprehensive evaluation, prescriber-led medical care, CBT, coaching, and changes to how his company ran. After 12 months, his deadlines, sleep, and working relationships were steadier, though not perfect.
-        </p>
-        <p>
-          <em>
-            This is a de-identified composite. &quot;Ryan&quot; combines patterns common among adults seeking ADHD evaluation, and identifying details have been changed. It is educational, not medical advice.
-          </em>
         </p>
 
         <h2>Before diagnosis: high output, high cost</h2>
