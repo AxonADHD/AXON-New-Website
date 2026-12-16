@@ -15,7 +15,7 @@ export type CaseStudy = {
 };
 
 /**
- * Detail pages for all 5 case studies are created locally in Next.js.
+ * Detail pages for all case studies are created locally in Next.js (`localHref`), newest first.
  */
 export const caseStudiesPage = {
   title: "ADHD Case Studies: Real Adult Diagnosis Stories",
@@ -26,6 +26,18 @@ export const caseStudiesPage = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "adult-adhd-treatment-plan-founder",
+    title: "Adult ADHD Treatment Plan: A Founder's Year",
+    date: "Dec 16, 2026",
+    time: "12:22 pm",
+    excerpt: "Follow one founder's first year after an adult ADHD diagnosis: evaluation, a coordinated treatment plan, setbacks, and what changed at work and at home.",
+    keywords: "adult ADHD treatment plan, ADHD treatment for adults, ADHD treatment results, ADHD entrepreneur, ADHD diagnosis one year later, founder, startup",
+    category: "ADHD Adult",
+    rawDate: "2026-12-16",
+    localHref: "/case-study/adult-adhd-treatment-plan-founder/",
+    image: { src: "/images/blog/case-study-adult-adhd-treatment-plan-founder-cover.webp", alt: "Adult ADHD Treatment Plan: A Founder's Year", width: 1672, height: 941 },
+  },
   {
     slug: "diagnosed-in-days-after-20-years-of-waiting",
     title: "Diagnosed in Days, After 20 Years of Waiting",

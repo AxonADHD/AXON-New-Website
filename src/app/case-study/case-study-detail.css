@@ -135,6 +135,25 @@
   object-position: center 30% !important;
 }
 
+/* This cover has its own lettering on the left. Wide screens: keep the top of the image, so the header doesn't cut the lettering off.
+   Smaller screens: the title card would cover it, so show only the illustration on the right. */
+.case-study__hero-media img[src*="treatment-plan-founder"] {
+  object-position: center top !important;
+}
+
+@media (max-width: 1199px) {
+  .case-study__hero-media img[src*="treatment-plan-founder"] {
+    object-position: right center !important;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1199px) {
+  .case-study__hero-media img[src*="treatment-plan-founder"] {
+    transform: scale(1.9);
+    transform-origin: 100% 45%;
+  }
+}
+
 .case-study__hero-shell {
   position: relative;
   z-index: 1;
@@ -450,6 +469,46 @@
   height: 5px;
   border-radius: 50%;
   background: currentColor;
+}
+
+/* Tables scroll sideways inside their own box on small screens. */
+.case-study__table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 var(--cs-stack);
+  border: 1px solid #dde6f0;
+  border-radius: 12px;
+}
+
+.case-study__table table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-family: var(--cs-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--cs-body);
+}
+
+.case-study__table :is(th, td) {
+  padding: 14px 18px;
+  border-bottom: 1px solid #dde6f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.case-study__table thead th {
+  background: #eaf2fb;
+  font-weight: 700;
+  color: var(--cs-navy);
+}
+
+.case-study__table tbody th {
+  font-weight: 600;
+}
+
+.case-study__table tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 .case-study__content strong {

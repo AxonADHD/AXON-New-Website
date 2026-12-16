@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import { caseStudies } from "./src/content/case-studies";
+
+/** Last part of every case study address, e.g. "undiagnosed-adult-adhd-diagnosis". */
+const caseStudySlugs = caseStudies.flatMap((c) => c.localHref?.match(/^\/case-study\/([^/]+)\/$/)?.[1] ?? []);
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -43,6 +47,15 @@ const nextConfig: NextConfig = {
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
     ];
   },
+  async rewrites() {
+    return {
+      // With Cache Components a dynamic route answers unknown slugs with status 200 ("soft 404"). Case study addresses that don't exist
+      // are sent to a path without a page instead, so they keep returning a real 404.
+      beforeFiles: [{ source: `/case-study/:slug((?!(?:${caseStudySlugs.join("|")})/?$)[^/]+)`, destination: "/case-study-not-found" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       { source: "/blog/author/:slug*", destination: "/blog/", permanent: true },
@@ -54,6 +67,8 @@ const nextConfig: NextConfig = {
       { source: "/case-study/diagnosed-in-days-after-20-years-of-waiting", destination: "/case-study/undiagnosed-adult-adhd-diagnosis/", statusCode: 301 },
       { source: "/case-study/from-army-mechanic-to-entrepreneur-a-veterans-undiagnosed-adhd-story", destination: "/case-study/veteran-adhd-army-mechanic-entrepreneur/", statusCode: 301 },
       { source: "/case-study/army-mechanic-to-entrepreneur", destination: "/case-study/veteran-adhd-army-mechanic-entrepreneur/", statusCode: 301 },
+      // Case studies live under /case-study/, not /blog/.
+      { source: "/blog/adult-adhd-treatment-plan-founder-case-study", destination: "/case-study/adult-adhd-treatment-plan-founder/", statusCode: 301 },
       // Sitemap addresses the live (Yoast) site publishes; Search Console and crawlers may still request them.
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
