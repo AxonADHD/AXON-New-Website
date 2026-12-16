@@ -2,6 +2,8 @@ import Script from "next/script";
 
 const GA_ID = "G-4NYJKSBPFT";
 const ADS_ID = "AW-10872032225";
+/** Visitors keep the same GA4/Ads identity when they go from the website to the booking portal (the portal has its own Google tag). */
+const LINKED_DOMAINS = ["axonadhd.com", "prp.axondigitalhealth.ai"];
 
 // Runs once per full page load. Page views for in-app navigation come from GA4's Enhanced measurement
 // ("page changes based on browser history events"), so none are sent from code: that would count them twice.
@@ -9,6 +11,8 @@ const SETUP = `
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 gtag('js', new Date());
+// Before the config calls: settings only apply to the configs that come after them.
+gtag('set', 'linker', { domains: ${JSON.stringify(LINKED_DOMAINS)} });
 gtag('config', '${GA_ID}');
 gtag('config', '${ADS_ID}');
 
