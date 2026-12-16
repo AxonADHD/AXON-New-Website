@@ -5,17 +5,15 @@ import { useEffect } from "react";
 import { addSeasonalHooks } from "./hooks";
 
 /**
- * Christmas decorations on every page (snow, aurora, fairy lights, bells, the snowy footer...), drawn over the site as it is: no content,
+ * Christmas decorations on every page (snow, pine boughs, lights, ribbons, the snowy footer...), drawn over the site as it is: no content,
  * link, form or script changes. Runs December 1–31 in the visitor's local time; the rest of the year nothing is downloaded.
  * SeasonalHead decides whether it is the season, shows the first decorations before the page is painted, and loads the files.
  *
  * Preview on any date with `?season=christmas`, hide with `?season=off` (kept while the visitor browses, until a full reload).
  * To remove the theme: delete `<SeasonalHead />` and `<SeasonalLayer />` from app/layout.tsx, this folder and public/images/seasonal.
  *
- * The files in public/images/seasonal are the "AXON Christmas kit", changed only where it clashed with this site: started from here instead of by
- * its own home-page-only loader, hooks on every matching section instead of the first, the site's own focus rings and card shadows kept,
- * the calm switch placed after the footer (so "Skip to content" stays the first tab stop), the footer hills no longer clipped, and the
- * Santa hat on the logo's round icon instead of its last letter.
+ * The files in public/images/seasonal are built from AXON's "Christmas Kit" (see docs/christmas-kit). Where the decorations go is in hooks.ts; the few style
+ * adjustments for this site are in SeasonalHead.tsx.
  */
 
 /** When to look whether the decorations are still there (React replaces markup if it ever has to render a part again). */

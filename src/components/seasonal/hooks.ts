@@ -1,12 +1,15 @@
 /**
- * Where the Christmas decorations go. The kit decorates elements that carry a `data-axon` attribute; these rules add the attributes to the
- * page that is on screen, so no section component has to know about the season. Anything that isn't found is simply not decorated.
+ * Where the Christmas decorations go. The kit (public/images/seasonal) looks for `data-axon` and `data-xm-*` attributes; these rules add them
+ * to the page that is on screen, so no section component has to know about the season. Anything that isn't found is simply not decorated.
  */
 
 const visible = (el: Element) => el.getClientRects().length > 0;
 /** Pages Next keeps in the document but hides (`<Activity>`) are skipped: only what is on screen counts. */
 const all = (root: ParentNode, selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(visible);
 const first = (root: ParentNode, selector: string) => all(root, selector)[0];
+
+/** Headings of the sections the kit dresses by itself. */
+const KIT_SECTIONS = ["symptoms", "services", "journey", "pricing", "myth", "see-you", "why", "trust", "testimonials", "blogs", "final-cta", "faq"].map((name) => `${name}-title`);
 
 /** Where an element ends on the page, leaving out the entrance animations' temporary offsets (unlike getBoundingClientRect). */
 function pageBottom(el: HTMLElement) {
@@ -16,7 +19,7 @@ function pageBottom(el: HTMLElement) {
 }
 
 /** The scene's height above the footer at normal size (see the kit's CSS), and the clear space kept under the content. */
-const SCENE_PX = { desktop: 82, phone: 52 };
+const SCENE_PX = { desktop: 82, phone: 66 };
 const CLEAR_PX = { desktop: 10, phone: 5 };
 
 /**
@@ -63,44 +66,48 @@ export function addSeasonalHooks() {
   hook(footer, "footer");
   hook(footer?.lastElementChild as HTMLElement | undefined, "footer-bottom");
 
-  /* Cards and banners */
+  /* Cards the kit looks for on any page */
   hook(first(main, ".form-3d"), "contact-card");
-  const plans = all(main, "article[aria-labelledby^='plan-']");
-  plans.forEach((card) => hook(card, "plan-card"));
-  hook(plans[0], "plan-first", "data-axon-bell");
-  if (plans.length > 1) hook(plans[plans.length - 1], "plan-last", "data-axon-bell");
-  hook(first(main, ".journey-card"), "journey");
-  const support = all(main, "section[aria-labelledby='services-title'] article");
-  support.forEach((card) => hook(card, "support-card"));
-  hook(support[0], "support", "data-axon-bell");
-  all(main, "section[aria-labelledby='blogs-title'] article, section[aria-label='Blog articles'] article").forEach((card) => hook(card, "blog-card"));
-  all(main, "div:has(> h3 > button[aria-expanded])").forEach((item) => hook(item, "faq-item"));
+  all(main, "section[aria-label='Blog articles'] article").forEach((card) => hook(card, "blog-card"));
 
-  /* Sections: the first one is the page's hero, the rest are matched by what they contain, or alternate between the two bough styles. */
-  const sections = all(main, "section").filter((s) => !s.parentElement?.closest("section, article"));
-  let side = 0;
-  sections.forEach((section, i) => {
-    const position = getComputedStyle(section).position;
-    // The kit makes sections `position: relative`; a pinned one has to stay as it is.
-    if (position !== "static" && position !== "relative") return;
-    const has = (selector: string) => section.matches(selector) || !!section.querySelector(selector);
-    if (i === 0 && has("h1")) hook(section, "hero");
-    else if (has("#final-cta-title")) hook(section, "cta-banner");
-    else if (has("[data-axon='plan-card']")) hook(section, "plans-section");
-    else if (has("[aria-labelledby='blogs-title']")) hook(section, "blog-section");
-    else if (has("[data-axon='faq-item']")) hook(section, "faq-section");
-    else if (has("[aria-roledescription='carousel'], [aria-labelledby='testimonials-title']")) hook(section, "testimonials-section");
-    else if (section.matches("[data-no-fx]:not([class])")) hook(section.firstElementChild as HTMLElement, "clarity-banner"); // full-width gradient banner
-    else if (section.offsetHeight > 240) hook(section, side++ % 2 ? "journey-section" : "support-section");
-  });
+  /*
+   * Sections. The first one is the page's hero. The kit itself dresses the sections it knows by their heading's id (all of the home page, and
+   * the shared blog, FAQ and testimonial sections); every other section gets one of the kit's dressings here, in turn, through its
+   * `data-xm-*` attributes.
+   */
+  const dressings = [{ boughs: "left" }, { drift: "true" }, { boughs: "right" }];
+  let turn = 0;
+  all(main, "section")
+    .filter((s) => !s.parentElement?.closest("section, article"))
+    .forEach((section, i, sections) => {
+      if (i === 0 && section.querySelector("h1")) return hook(section, "hero");
+      if (KIT_SECTIONS.some((id) => section.querySelector(`#${id}`))) return;
+      const position = getComputedStyle(section).position;
+      // The kit makes sections `position: relative`; a pinned one has to stay as it is. Short strips and the
+      // text cards of the legal pages are left plain.
+      if ((position !== "static" && position !== "relative") || section.offsetHeight < 240 || section.offsetWidth < main.clientWidth * 0.95) return;
 
-  /* Light or dark background? Told by the heading: white text means a dark section. The decorations are drawn darker on the light ones. */
-  added
-    .filter(([el, attribute]) => attribute === "data-axon" && /(-section|^hero)$/.test(el.dataset.axon ?? ""))
-    .forEach(([section]) => {
-      const heading = section.querySelector("h1, h2, h3") ?? section;
-      const [r, g, b] = (getComputedStyle(heading).color.match(/[\d.]+/g) ?? []).map(Number);
-      hook(section, r + g + b > 600 ? "dark" : "light", "data-axon-tone");
+      const heading = first(section, "h2");
+      const [r, g, b] = (getComputedStyle(heading ?? section).color.match(/[\d.]+/g) ?? []).map(Number);
+      if (r + g + b > 600) {
+        // White text: a dark banner. Its own background may be on an inner box.
+        const banner = section.matches("[data-no-fx]:not([class])") ? (section.firstElementChild as HTMLElement) : section;
+        return hook(banner, "top-right", "data-xm-sky");
+      }
+      hook(section, "", "data-xm-winter");
+      hook(section, "false", "data-xm-winter-wash"); // the section keeps its own background
+      hook(section, "0.5", "data-xm-winter-snow");
+      // The last section never gets the trees: the footer's winter scene starts right below it.
+      const dressing = i === sections.length - 1 ? dressings[2] : dressings[turn++ % dressings.length];
+      Object.entries(dressing).forEach(([option, value]) => hook(section, value, `data-xm-winter-${option}`));
+
+      // Holly above the heading, where nothing else stands there.
+      if (heading && getComputedStyle(heading).textAlign === "center" && !heading.previousElementSibling && heading.getBoundingClientRect().top - section.getBoundingClientRect().top >= 44)
+        hook(heading, "", "data-xm-title");
+      all(section, "div.group.isolate").forEach((card) => {
+        hook(card, "", "data-xm-charm");
+        hook(card, "false", "data-xm-charm-piece"); // the ribbon only: a charm could land on the card's text
+      });
     });
 
   const fit = () => footer && fitHills(main, footer);

@@ -9,7 +9,7 @@ const TO = "12-31";
 /** Under /images because CloudFront only serves known folders from S3; a new top-level folder in public/ is a 404 on the live site. */
 const FILES = "/images/seasonal/axon-christmas.min";
 /** Bump after changing the files in public/images/seasonal, so browsers fetch the new ones. */
-const VERSION = "10";
+const VERSION = "11";
 
 /** The kit's hat (same artwork, size and place on the logo's round icon), so nothing jumps when the kit's own takes over. */
 const hat = encodeURIComponent(
@@ -24,7 +24,21 @@ html:not(.xm-on) header a:has(>img)::after{content:"";position:absolute;z-index:
 html:not(.xm-on,.xm-seen) section[aria-labelledby="hero-title"]::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:${snow};background-size:290px 300px;-webkit-mask-image:linear-gradient(90deg,transparent 38%,#000 64%);mask-image:linear-gradient(90deg,transparent 38%,#000 64%);animation:axon-first-snow 12s linear infinite}
 @keyframes axon-first-snow{to{background-position:0 300px}}
 }
-@media (prefers-reduced-motion:reduce){html section[aria-labelledby="hero-title"]::before{animation:none!important}}`;
+/* From here on: the kit's own pieces, adjusted to this site (rather than in the kit files). */
+/* Hero snow, pines and star stay behind the copy and cards. */
+html.xm-on [data-axon="hero"]{isolation:isolate}
+html.xm-on [data-axon="hero"]>:is(.xm-hero-layer,.xm-forest){z-index:-1}
+/* The footer's winter scene is as large as the empty strip above the footer allows (measured in hooks.ts), or left out. */
+html.xm-on [data-axon="footer"]>.xm-horizon{zoom:var(--axon-hills,1);top:12px;transform:translateY(calc(-100% + 2px))}
+html.xm-on [data-axon-hills="none"]>.xm-horizon{display:none}
+html.xm-on [data-axon="footer"]:not([data-site-footer]){--xm-horizon-bg:linear-gradient(90deg,#104b95,#052755 30%,#032555 52%,#063270 80%,#0c4188)}
+/* Boughs on the inner pages stay clear of long headings; no charms on the blog photos. */
+html.xm-on [data-xm-winter]>.xm-winter .xm-bough-wrap{width:clamp(96px,15vw,240px)}
+html.xm-on article .axon-charm-inset .xm-charm-piece{display:none}
+/* Landing pages have a fixed booking bar on small screens: keep the calm switch and the toast above it. */
+@media (max-width:1024px){body:has(.alp-sticky,.axn-sticky) .xm-calm-toggle{bottom:104px}body:has(.alp-sticky,.axn-sticky) .xm-toast{bottom:160px}}
+@media print{.xm-calm-toggle,.xm-toast,[class^="xm-"][aria-hidden="true"],.axon-santa-hat{display:none!important}}
+@media (prefers-reduced-motion:reduce){html section[aria-labelledby="hero-title"]::before{animation:none!important}}`.replace(/\/\*.*?\*\//g, "");
 
 const SCRIPT = `(function(){try{
 var f=/[?&]season=(christmas|off)\\b/.exec(location.search),d=new Date(),t=("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);

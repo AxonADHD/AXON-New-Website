@@ -1,0 +1,187 @@
+--- christmas-kit/src/components/details.js
++++ christmas-kit/src/components/details.js
+@@ -25,7 +25,7 @@
+       el.innerHTML = render(w);
+     }
+   };
+-  draw();
++  // The observer reports the first size by itself.
+   const ro = new ResizeObserver(draw);
+   ro.observe(el);
+   return () => ro.disconnect();
+--- christmas-kit/src/components/festive.js
++++ christmas-kit/src/components/festive.js
+@@ -26,7 +26,7 @@
+       el.innerHTML = render(w);
+     }
+   };
+-  draw();
++  // The observer reports the first size by itself.
+   const ro = new ResizeObserver(draw);
+   ro.observe(el);
+   return () => ro.disconnect();
+@@ -94,8 +94,8 @@
+     };
+     undo(anchor(el));
+     el.prepend(t);
+-    place();
+-    undo(() => t.remove(), listen(window, 'resize', place), onceVisible(el, () => t.classList.add('is-in'), 0.4));
++    const placing = requestAnimationFrame(place); // together with the other headings, after everything in this step is added
++    undo(() => cancelAnimationFrame(placing), () => t.remove(), listen(window, 'resize', place), onceVisible(el, () => t.classList.add('is-in'), 0.4));
+     return undo.run;
+   },
+ };
+@@ -148,7 +148,6 @@
+         requestAnimationFrame(update);
+       }
+     };
+-    draw();
+     const ro = new ResizeObserver(draw);
+     ro.observe(v);
+     const io = new IntersectionObserver(([e]) => {
+--- christmas-kit/src/components/snowfall.js
++++ christmas-kit/src/components/snowfall.js
+@@ -102,7 +102,6 @@
+     }
+   };
+ 
+-  size();
+   const ro = new ResizeObserver(size);
+   ro.observe(host);
+   const io = new IntersectionObserver(([e]) => {
+--- christmas-kit/src/core/dom.js
++++ christmas-kit/src/core/dom.js
+@@ -13,9 +13,13 @@
+   return el;
+ }
+ 
++// Positions read in one go before anything is added (see index.js): reading them one by one while decorating forces a layout each time.
++const positions = new WeakMap();
++export const readPosition = (el) => positions.set(el, getComputedStyle(el).position);
++
+ /** Make `host` a containing block if it isn't one. Returns an undo function. */
+ export function anchor(host) {
+-  if (getComputedStyle(host).position !== 'static' || host.classList.contains('xm-anchor')) return () => {};
++  if ((positions.get(host) || getComputedStyle(host).position) !== 'static' || host.classList.contains('xm-anchor')) return () => {};
+   host.classList.add('xm-anchor');
+   return () => host.classList.remove('xm-anchor');
+ }
+--- christmas-kit/src/index.js
++++ christmas-kit/src/index.js
+@@ -10,7 +10,7 @@
+ // and kit.destroy() removes every element, class and listener it added.
+ 
+ import { applyTheme, createContext } from './core/context.js';
+-import { bag } from './core/dom.js';
++import { bag, readPosition } from './core/dom.js';
+ import { createCursor } from './components/cursor.js';
+ import { createCalmToggle, initialCalm } from './components/calm-toggle.js';
+ import { createHunt, ornament } from './components/ornament.js';
+@@ -116,15 +116,56 @@
+     }
+   }
+ 
++  // Work is queued: what is on screen is mounted at once, the rest in small steps while the browser is idle, nearest first, so the page
++  // never freezes. Elements that aren't rendered (pages a framework keeps hidden in the document) are skipped.
++  const STEP = 16;
++  let queue = [];
++  let waiting = 0;
++  const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 200 }) : (f) => setTimeout(f, 16);
++  const cancelIdle = window.cancelIdleCallback || clearTimeout;
++  undo(() => {
++    queue = [];
++    cancelIdle(waiting);
++  });
++
++  function add(jobs) {
++    jobs = jobs.filter((j) => j.el.getClientRects().length);
++    const y = scrollY;
++    const h = innerHeight;
++    for (const j of jobs) {
++      const r = j.el.getBoundingClientRect();
++      j.top = r.top + y;
++      j.end = r.bottom + y;
++      readPosition(j.el);
++    }
++    for (const j of jobs) {
++      if (j.top < y + h && j.end > y) mountOne(j.name, j.el, j.opts);
++      else queue.push(j);
++    }
++    if (queue.length && !waiting) waiting = idle(step);
++  }
++
++  function step() {
++    const y = scrollY; // read once per step: each read forces a layout
++    const h = innerHeight;
++    const away = (j) => Math.max(0, j.top - y - h, y - j.end);
++    queue.sort((a, b) => away(a) - away(b));
++    queue.splice(0, STEP).forEach((j) => mountOne(j.name, j.el, j.opts));
++    waiting = queue.length ? idle(step) : 0;
++  }
++
+   function refresh(root = options.root || document) {
++    const jobs = [];
++    const find = (name, sel, opts) => root.querySelectorAll(sel).forEach((el) => jobs.push({ name, el, opts }));
+     for (const name of Object.keys(COMPONENTS)) {
+       const attr = `data-xm-${name}`;
+-      if (root.nodeType === 1 && root.hasAttribute(attr)) mountOne(name, root);
+-      root.querySelectorAll(`[${attr}]`).forEach((el) => mountOne(name, el));
++      if (root.nodeType === 1 && root.hasAttribute(attr)) jobs.push({ name, el: root });
++      find(name, `[${attr}]`);
+     }
+     for (const [name, spec] of Object.entries(options.mount || {})) {
+-      for (const [sel, opts] of normalizeSpec(spec)) root.querySelectorAll(sel).forEach((el) => mountOne(name, el, opts));
++      for (const [sel, opts] of normalizeSpec(spec)) find(name, sel, opts);
+     }
++    add(jobs);
+   }
+ 
+   refresh();
+@@ -134,7 +175,7 @@
+     refresh,
+     mount(name, target, opts) {
+       const els = typeof target === 'string' ? document.querySelectorAll(target) : [target];
+-      els.forEach((el) => el && mountOne(name, el, opts));
++      add([...els].filter(Boolean).map((el) => ({ name, el, opts })));
+     },
+     unmount(el, name) {
+       const per = mounted.get(el);
+--- nextjs/src/axon-christmas.js
++++ nextjs/src/axon-christmas.js
+@@ -177,6 +177,9 @@
+ let kit = null;
+ let cleanups = [];
+ 
++// Only what is rendered: Next keeps visited pages hidden in the document, and the landing pages hide the site-wide header.
++const shown = (sel) => [...document.querySelectorAll(sel)].find((el) => el.getClientRects().length);
++
+ function start() {
+   if (kit) return;
+   const k = init({
+@@ -185,6 +188,7 @@
+     cursor: { cta: CTA },
+     calmToggle: { after: 'a[href="#content"]', hideWhenVisible: '[data-axon="footer-bottom"]', storageKey: 'axon-xm-calm' },
+     hunt: {
++      total: 5, // they are mounted step by step, so counting them would end the hunt too early
+       storageKey: 'axon-xm-ornaments',
+       message: '<strong>You found all five ornaments.</strong> The tree at the bottom of the page is lit. Happy holidays.',
+     },
+@@ -243,15 +247,15 @@
+   if (!k.active) return;
+   kit = k;
+ 
+-  const hat = mountSantaHat(document.querySelector('[data-axon="logo"], header a:has(> img)'));
++  const hat = mountSantaHat(shown('[data-axon="logo"], header a:has(> img)'));
+   if (hat) cleanups.push(hat);
+ 
+   TITLES.forEach((id) => {
+-    const h = document.getElementById(id);
++    const h = shown(`#${id}`);
+     if (h) kit.mount('title', h);
+   });
+ 
+-  const form = document.querySelector('[data-axon="contact-card"], .form-3d');
++  const form = shown('[data-axon="contact-card"], .form-3d');
+   if (form) kit.mount('snowman', form, { message: 'Not peeking. Your details stay private.' });
+ 
+   cleanups.push(watchKeepClear());
