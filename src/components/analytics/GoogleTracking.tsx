@@ -12,7 +12,7 @@ window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 gtag('js', new Date());
 // Before the config calls: settings only apply to the configs that come after them.
-gtag('set', 'linker', { domains: ${JSON.stringify(LINKED_DOMAINS)} });
+gtag('set', 'linker', { domains: ${JSON.stringify(LINKED_DOMAINS)}, accept_incoming: true });
 gtag('config', '${GA_ID}');
 gtag('config', '${ADS_ID}');
 
