@@ -7,6 +7,7 @@ import { trustBar } from "@/content/trust";
 import { HeroVideo } from "@/components/sections/HeroVideo";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { HeroCaption } from "@/components/sections/HeroCaption";
 
 // Condensed face for the Psychology Today wordmark only; next/font preloads it just where this hero renders.
 const condensed = Oswald({ subsets: ["latin"], weight: "600", display: "swap" });
@@ -127,6 +128,7 @@ export function Hero() {
         </div>
       </div>
 
+      <HeroCaption />
     </section>
   );
 }
