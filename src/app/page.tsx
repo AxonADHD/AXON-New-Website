@@ -43,7 +43,7 @@ export default function HomePage() {
       <WhyAxon />
       <CareYouCanTrust />
       <TestimonialArc {...testimonialsSection} reviews={reviews} rating={googleRating} />
-      <LatestBlogs />
+      <LatestBlogs count={6} />
       <FinalCTA />
       {/* Background matches the Latest Blogs section. */}
       <FAQAccordion

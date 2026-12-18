@@ -21,7 +21,7 @@ export function VideoCardPlayer({ id, title, className, poster = "hq" }: { id: s
         ) : (
           <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`} className="group absolute inset-0 size-full cursor-pointer">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote YouTube poster; avoids adding an image host to next.config */}
-            <img src={`https://i.ytimg.com/vi/${id}/${poster}default.jpg`} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 ease-brand group-hover:scale-105" />
+            <img src={`https://i.ytimg.com/vi/${id}/${poster}default.jpg`} alt={`Video thumbnail: ${title}`} loading="lazy" className="size-full object-cover transition-transform duration-500 ease-brand group-hover:scale-105" />
             <span aria-hidden className="absolute inset-0 bg-navy/15" />
             <span aria-hidden className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-[0_6px_18px_rgba(6,22,46,.35)] transition-transform duration-300 ease-brand group-hover:scale-110">
               <Play className="ml-1 size-7 fill-current" />

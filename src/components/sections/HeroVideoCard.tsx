@@ -41,7 +41,7 @@ export function HeroVideoCard({
         <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`} className="group absolute inset-0 size-full cursor-pointer">
           {/* 1280×720 poster: sharp at card size and already 16:9, so nothing is letterboxed or blurred */}
           {/* eslint-disable-next-line @next/next/no-img-element -- remote YouTube poster; avoids adding an image host to next.config */}
-          <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 ease-brand group-hover:scale-105" />
+          <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt={`Video thumbnail: ${title}`} loading="lazy" className="size-full object-cover transition-transform duration-500 ease-brand group-hover:scale-105" />
           <span aria-hidden className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary shadow-[0_8px_22px_rgba(6,22,46,.4),0_0_0_6px_rgba(255,255,255,.25)] transition-transform duration-300 ease-brand group-hover:scale-110">
             <Play className="ml-0.5 size-7 fill-current" />
           </span>

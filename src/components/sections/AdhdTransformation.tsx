@@ -172,7 +172,7 @@ function LogoDisc({ setRef, setGlow }: { setRef: (el: HTMLDivElement | null) => 
       </span>
       <span className="relative grid size-full place-items-center rounded-full border border-[#CFE0F3] bg-[radial-gradient(70%_60%_at_50%_30%,#FFFFFF,#EEF4FB_70%,#E2ECF8)] shadow-[inset_0_1px_0_#fff,inset_0_-8px_14px_-10px_rgba(11,37,75,.25),0_16px_34px_-16px_rgba(11,37,75,.45)]">
         <span className="absolute inset-[6px] rounded-full border border-[#2578CA]/10" />
-        <Image src="/images/assessment/axon_logo.webp" alt="" width={131} height={140} unoptimized className="relative h-auto w-[60%]" />
+        <Image src="/images/assessment/axon_logo.webp" alt="AXON ADHD logo" width={131} height={140} unoptimized className="relative h-auto w-[60%]" />
       </span>
     </div>
   );

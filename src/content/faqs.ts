@@ -160,7 +160,7 @@ export const homeFaqs: Faq[] = [
     "a": [
       {
         "type": "p",
-        "text": "We are virtually everywhere! Our clinicians serve clients across most of the United States through a secure telehealth platform. We have licensed professionals in nearly every state so we can work with you virtually anywhere in the world as long as you have an internet connection."
+        "text": "We are a virtual practice. Our clinicians see clients through a secure telehealth platform in 43 states, Washington, DC and the Northern Mariana Islands. You need to be physically in one of these locations during your video session."
       }
     ]
   },
@@ -688,7 +688,7 @@ export const faqTabs: FaqTab[] = [
         "a": [
           {
             "type": "p",
-            "text": "We are virtually everywhere! Our clinicians serve clients across most of the United States through a secure telehealth platform. We have licensed professionals in nearly every state so we can work with you virtually anywhere in the world as long as you have an internet connection."
+            "text": "We are a virtual practice. Our clinicians see clients through a secure telehealth platform in 43 states, Washington, DC and the Northern Mariana Islands. You need to be physically in one of these locations during your video session."
           }
         ]
       },

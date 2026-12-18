@@ -10,7 +10,7 @@ export function BlogRowCard({ post, eager = false }: { post: BlogPost; /** Load 
   return (
     <article className="group flex flex-col overflow-hidden rounded-[12px] border border-[#E2E5E8] bg-white transition-shadow hover:shadow-soft md:flex-row">
       <Link href={href} tabIndex={-1} aria-hidden className="block overflow-hidden p-4 md:w-1/2 md:shrink-0">
-        <Image src={post.image.src} alt="" width={post.image.width} height={post.image.height} loading={eager ? "eager" : undefined} sizes="(max-width: 767px) 100vw, 560px" className="aspect-[16/9] h-auto w-full rounded-[6px] object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Image src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading={eager ? "eager" : undefined} sizes="(max-width: 767px) 100vw, 560px" className="aspect-[16/9] h-auto w-full rounded-[6px] object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       </Link>
       <div className="flex flex-1 flex-col justify-center gap-3.5 p-4 md:py-5 md:pr-6 md:pl-2">
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#70777D] sm:text-[14px]">
@@ -54,7 +54,7 @@ export function BlogCard({ post, headingLevel = "h3" }: { post: BlogPost; headin
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-white/80 bg-white shadow-[0_24px_60px_rgba(37,120,202,.13),inset_0_1px_0_rgba(255,255,255,.95)] transition-shadow hover:shadow-soft">
       <Link href={href} tabIndex={-1} aria-hidden className="block overflow-hidden">
-        <Image src={post.image.src} alt="" width={post.image.width} height={post.image.height} sizes="(max-width: 1024px) 100vw, 420px" className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Image src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} sizes="(max-width: 1024px) 100vw, 420px" className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       </Link>
       <div className="flex flex-1 flex-col items-start px-5 pt-5 pb-5 sm:px-6">
         <p className="type-small flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">

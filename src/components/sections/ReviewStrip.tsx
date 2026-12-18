@@ -48,7 +48,7 @@ export function ReviewStrip({ stat }: { stat: { value: string; label: string } }
               className={cn("flex flex-col rounded-[24px] bg-white p-5 shadow-[0_18px_44px_-26px_rgba(20,90,200,.45)]", i === 2 && "max-lg:hidden")}
             >
               <header className="flex items-center gap-3.5">
-                <Image src={r.avatar} alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
+                <Image src={r.avatar} alt={`${r.name}’s Google profile photo`} width={56} height={56} className="size-14 rounded-full object-cover" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[17px] font-bold text-[#0B1F4D]">{r.name}</p>
                   <ReviewDate iso={r.date} />

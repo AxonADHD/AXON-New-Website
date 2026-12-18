@@ -364,7 +364,7 @@ export function ADHDMythBuster() {
                     />
                     <Image
                       src={clarity.image.src}
-                      alt=""
+                      alt={clarity.image.alt}
                       width={clarity.image.width}
                       height={clarity.image.height}
                       sizes="96px"

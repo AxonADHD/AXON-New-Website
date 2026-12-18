@@ -23,7 +23,7 @@ export function Hero() {
       className="relative isolate -mt-[var(--header-height)] flex min-h-[600px] items-center overflow-hidden section-hero-py text-white sm:min-h-[660px] lg:min-h-[calc(100svh-41px)]"
     >
       {/* Media anchored right of centre so the person stays in frame; further right below lg, where more of the sides is cropped. */}
-      <Image src={hero.poster.src} alt="" fill priority sizes="100vw" className="-z-30 object-cover object-[90%_center] lg:object-[68%_center]" />
+      <Image src={hero.poster.src} alt={hero.poster.alt} fill priority sizes="100vw" className="-z-30 object-cover object-[90%_center] lg:object-[68%_center]" />
       <HeroVideo
         src={hero.video}
         mobileSrc={hero.mobileVideo}
@@ -104,7 +104,7 @@ export function Hero() {
             <li className="flex items-center gap-3 sm:flex-col sm:gap-2">
               <span className="flex shrink-0 -space-x-2.5">
                 {trustBar.avatars.map((a) => (
-                  <Image key={a.src} src={a.src} alt="" width={40} height={40} className="size-10 rounded-full border-2 border-white object-cover" />
+                  <Image key={a.src} src={a.src} alt={a.alt} width={40} height={40} className="size-10 rounded-full border-2 border-white object-cover" />
                 ))}
               </span>
               <span className="max-w-[170px] text-left text-[16px] leading-snug font-semibold sm:text-center">{trustBar.helped}</span>

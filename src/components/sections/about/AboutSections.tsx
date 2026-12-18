@@ -99,7 +99,7 @@ function Hero({ data }: { data: PageHero }) {
             <div className="flex items-center gap-4">
               <span className="flex -space-x-3">
                 {trustBar.avatars.map((a) => (
-                  <Image key={a.src} src={a.src} alt="" width={48} height={48} className="size-11 rounded-full border-2 border-white object-cover shadow-sm sm:size-12" />
+                  <Image key={a.src} src={a.src} alt={a.alt} width={48} height={48} className="size-11 rounded-full border-2 border-white object-cover shadow-sm sm:size-12" />
                 ))}
               </span>
               <p className="text-[15px] leading-snug sm:text-[17px]">

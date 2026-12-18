@@ -19,7 +19,7 @@ export default function TrustCenterPage() {
   return (
     <>
       <section className="relative -mt-[var(--header-height)] overflow-hidden bg-navy page-hero-pt pb-16 text-white sm:pb-20" aria-labelledby="page-title">
-        <Image src={tc.hero.image.src} alt="" fill priority sizes="100vw" className="object-cover opacity-25" />
+        <Image src={tc.hero.image.src} alt={tc.hero.image.alt} fill priority sizes="100vw" className="object-cover opacity-25" />
         <Container className="relative">
           <p className="mb-3 text-[13px] font-semibold tracking-[0.14em] text-primary-300 uppercase">{tc.hero.eyebrow}</p>
           <h1 id="page-title" className="type-h1">

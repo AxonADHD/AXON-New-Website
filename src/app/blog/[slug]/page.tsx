@@ -59,7 +59,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           <div className="mt-4 mb-5 flex items-center justify-between gap-5">
             <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#54595F] sm:text-[16px]">
               <span className="inline-flex items-center gap-2.5">
-                <Image src={author.image.src} alt="" width={40} height={40} className="size-[25px] rounded-full sm:size-10" />
+                <Image src={author.image.src} alt={author.image.alt} width={40} height={40} className="size-[25px] rounded-full sm:size-10" />
                 {post.author}
               </span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>

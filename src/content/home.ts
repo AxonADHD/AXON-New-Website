@@ -12,7 +12,7 @@ export const hero = {
   /** Smaller encode of `video` for phones. Re-create it whenever `video` changes. */
   mobileVideo: "/videos/axon_adhd_hero_section_video-mobile.mp4",
   /** First frame of `video`: shown while it loads and to visitors who prefer reduced motion. */
-  poster: { src: "/images/hero/home-hero-video-poster-v2.webp", alt: "", width: 1920, height: 1080 },
+  poster: { src: "/images/hero/home-hero-video-poster-v2.webp", alt: "Man at an office desk struggling to concentrate on his laptop", width: 1920, height: 1080 },
 };
 
 const signImage = (name: string, alt: string, width = 1672, height = 941) => ({ src: `/images/homepage/adhd-signs/home-adhd-signs-${name}.webp`, alt, width, height });
@@ -78,6 +78,7 @@ export const services = {
       icon: "screening",
       video: "/videos/home-support-behavioral-health-screening-intro.mp4",
       thumbnail: "/images/homepage/how-we-support-you/home-support-behavioral-health-screening-student.webp",
+      thumbnailAlt: "Smiling man in a blue shirt at his desk, resting his chin on his hand",
       /** Full-length YouTube video opened by "See Video" (the `video` file above is only the hover clip). */
       fullVideo: { id: "esUAxx-UXCM", title: "Could You Have Undiagnosed ADHD?" },
       tone: "blue",
@@ -90,6 +91,7 @@ export const services = {
       icon: "assessment",
       video: "/videos/home-support-comprehensive-assessment-intro.mp4",
       thumbnail: "/images/homepage/how-we-support-you/home-support-comprehensive-assessment.webp",
+      thumbnailAlt: "Man in a blue shirt explaining the assessment in a bright office",
       fullVideo: { id: "DY1l9JxNwms", title: "AXON ADHD Comprehensive Assessment Video" },
       tone: "teal",
     },
@@ -101,6 +103,7 @@ export const services = {
       icon: "care",
       video: "/videos/home-support-adhd-care.mp4",
       thumbnail: "/images/homepage/how-we-support-you/home-support-adhd-care.webp",
+      thumbnailAlt: "Man in a checked shirt talking about ongoing ADHD care in a bright office",
       fullVideo: { id: "go27SIWS4sQ", title: "How AXON ADHD supports adults with ADHD" },
       tone: "violet",
     },
@@ -197,7 +200,7 @@ export const mythBuster = {
   clarity: {
     label: "Diagnostic clarity",
     text: "A clearer understanding can help guide the next step.",
-    image: { src: "/images/homepage/adhd-understanding/home-understanding-diagnostic-clarity.webp", width: 1309, height: 1201 },
+    image: { src: "/images/homepage/adhd-understanding/home-understanding-diagnostic-clarity.webp", alt: "Blue shield with a white check mark", width: 1309, height: 1201 },
     relief: {
       src: "/images/homepage/adhd-understanding/home-understanding-relief.webp",
       alt: "Woman smiling calmly with her hands over her heart",

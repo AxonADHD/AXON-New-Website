@@ -35,7 +35,7 @@ export function LogoMarquee({ tall }: { /** Slightly more space above and below 
           >
             <Image
               src={logo.src}
-              alt={hidden ? "" : logo.alt}
+              alt={logo.alt}
               width={logo.width}
               height={logo.height}
               sizes="240px"

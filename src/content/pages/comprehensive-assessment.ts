@@ -22,7 +22,7 @@ export const comprehensiveAssessmentPage: PageContent = {
       ctas: [ctas.evaluation, ctas.screening],
       image: { src: "/images/hero/comprehensive-adhd-assessment-made-simple.webp", alt: "Adult ADHD assessment online: comprehensive ADHD evaluation with QbCheck testing", width: 1672, height: 941 },
       // Placeholder photo: swap for a woman-centred lifestyle image (see hero brief) by changing this src only.
-      background: { src: "/images/hero/comprehensive-assessment-hero-background.webp", alt: "", width: 2027, height: 776 },
+      background: { src: "/images/hero/comprehensive-assessment-hero-background.webp", alt: "Calm balcony with a sofa, plants and a city view at sunset", width: 2027, height: 776 },
       video: { id: "esUAxx-UXCM", title: "Could You Have Undiagnosed ADHD?" },
       videoFrame: false,
       videoAspect: "16 / 9.6",

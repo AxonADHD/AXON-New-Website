@@ -56,7 +56,7 @@ function Avatar({ review, size, active }: { review: Review; size: number; active
       )}
     >
       {review.avatar ? (
-        <Image src={review.avatar} alt="" width={160} height={160} className="size-full rounded-full object-cover" />
+        <Image src={review.avatar} alt={`${review.name}’s Google profile photo`} width={160} height={160} className="size-full rounded-full object-cover" />
       ) : (
         <span aria-hidden className="grid size-full place-items-center rounded-full bg-navy text-[13px] font-bold text-white">
           {initials}

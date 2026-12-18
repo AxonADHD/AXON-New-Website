@@ -73,7 +73,7 @@ export const universityReferralPage: PageContent = {
           { src: "/images/trust/partners/marymount-university-logo.svg", alt: "Marymount University logo", width: 349, height: 124 },
           { src: "/images/trust/partners/wgu-logo.svg", alt: "Western Governors University logo", width: 352, height: 123 },
           { src: "/images/referral-for-pcp/pcp-partner-logo-gw-medical-faculty-associates.webp", alt: "George Washington University Medical Faculty Associates logo", width: 289, height: 88 },
-          { src: "/images/trust/partners/northern-virginia-family-service-logo-referral.webp", alt: "Northern Virginia Family Service logo", width: 433, height: 204 },
+          { src: "/images/trust/partners/northern-virginia-family-service-logo-referral.webp", alt: "NVFP logo", width: 433, height: 204 },
         ],
       },
       text: ["Universities don’t have a visibility problem—they have a timing problem. Students are often identified too late, when they’re already behind and at risk. AXON ADHD catches early signals and connects them to support before issues escalate."],
@@ -237,13 +237,23 @@ export const pcpReferralPage: PageContent = {
           { src: "/images/referral-for-pcp/pcp-partner-logo-dc-primary-care.webp", alt: "DC Primary Care logo", width: 228, height: 150 },
           { src: "/images/referral-for-pcp/pcp-partner-logo-vhc-health.webp", alt: "VHC Health logo", width: 285, height: 100 },
           { src: "/images/referral-for-pcp/pcp-partner-logo-gw-medical-faculty-associates.webp", alt: "GW Medical Faculty Associates logo", width: 289, height: 88 },
-          { src: "/images/referral-for-pcp/pcp-partner-logo-northern-virginia-family-service.webp", alt: "Northern Virginia Family Service logo", width: 291, height: 108 },
+          { src: "/images/referral-for-pcp/pcp-partner-logo-northern-virginia-family-service.webp", alt: "NVFP logo", width: 291, height: 108 },
         ],
       },
       text: ["Partner with AXON ADHD through our ADHD Referral Partners Program to identify at-risk patients early and gain diagnostic clarity before visits at no cost. Our ADHD Referral Partners solution helps free up staff, reduce strain, and improve patient care and revenue."],
       ctas: [contact("Claim Your PCP Account"), howItWorks],
       image: { src: "/images/hero/axon-adhd-referral-program-banner.webp", alt: "ADHD assessment referral for primary care providers: objective adult ADHD testing partner", width: 1671, height: 941 },
       trust: true,
+    },
+    // Same video section as the ADHD Care page, without its icon cards.
+    {
+      type: "features",
+      title: "ADHD Diagnostic Certainty for Primary Care Groups",
+      accent: "Primary Care Groups",
+      video: { id: "_IuY6Geg48Y", title: "ADHD Diagnostic Certainty for Primary Care Groups" },
+      subtitle:
+        "AXON ADHD partners with primary care groups to provide free, proactive behavioral health screening for depression, anxiety, substance use, and ADHD. When appropriate, we follow that up with comprehensive, FDA-cleared objective testing, so medical providers can provide the right treatment.",
+      items: [],
     },
     // The partner count and all of the home page's Google reviews, in the same fanned-card section as the university page.
     { type: "testimonialCarousel", variant: "fan", accent: "100+", title: "100+ Providers and institutions\ncollaborating with AXON ADHD", items: reviews.map((r) => ({ quote: r.text, name: r.name, role: "Google review" })) },

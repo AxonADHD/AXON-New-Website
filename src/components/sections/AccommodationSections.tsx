@@ -161,7 +161,7 @@ export function AccommodationHero() {
             <li className="flex items-center gap-4">
               <span className="flex -space-x-3">
                 {trustBar.avatars.map((av) => (
-                  <Image key={av.src} src={av.src} alt="" width={44} height={44} className="size-11 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
+                  <Image key={av.src} src={av.src} alt={av.alt} width={44} height={44} className="size-11 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
                 ))}
               </span>
               <span className="leading-snug">

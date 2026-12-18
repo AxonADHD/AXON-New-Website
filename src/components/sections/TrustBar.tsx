@@ -31,7 +31,7 @@ export function TrustBar({ light, className }: { light?: boolean; className?: st
       <li className="flex flex-col items-center gap-1.5">
         <span className="flex -space-x-2.5">
           {trustBar.avatars.map((a) => (
-            <Image key={a.src} src={a.src} alt="" width={38} height={38} className="size-[38px] rounded-full border-2 border-white object-cover shadow-soft" />
+            <Image key={a.src} src={a.src} alt={a.alt} width={38} height={38} className="size-[38px] rounded-full border-2 border-white object-cover shadow-soft" />
           ))}
         </span>
         <span className={cn("type-small max-w-[140px] text-center font-semibold", light ? "text-white" : "text-ink-2")}>{trustBar.helped}</span>

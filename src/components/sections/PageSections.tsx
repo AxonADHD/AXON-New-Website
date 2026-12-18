@@ -222,7 +222,7 @@ function PhotoHero({ data }: { data: PageHeroData }) {
               <li className="flex items-center gap-3.5">
                 <span className="flex -space-x-2.5">
                   {trustBar.avatars.map((av) => (
-                    <Image key={av.src} src={av.src} alt="" width={44} height={44} className="size-11 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
+                    <Image key={av.src} src={av.src} alt={av.alt} width={44} height={44} className="size-11 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
                   ))}
                 </span>
                 <span className="leading-snug">
@@ -252,7 +252,7 @@ function PhotoHero({ data }: { data: PageHeroData }) {
               <li className="flex items-center gap-3.5">
                 <span className="flex -space-x-3">
                   {trustBar.avatars.map((av) => (
-                    <Image key={av.src} src={av.src} alt="" width={44} height={44} className="size-11 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
+                    <Image key={av.src} src={av.src} alt={av.alt} width={44} height={44} className="size-11 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
                   ))}
                 </span>
               </li>
@@ -362,7 +362,7 @@ function NetworkTrust() {
       <li className="flex items-center gap-3">
         <span className="flex shrink-0 -space-x-2.5">
           {trustBar.avatars.map((a) => (
-            <Image key={a.src} src={a.src} alt="" width={40} height={40} className="size-10 rounded-full border-2 border-white object-cover shadow-soft" />
+            <Image key={a.src} src={a.src} alt={a.alt} width={40} height={40} className="size-10 rounded-full border-2 border-white object-cover shadow-soft" />
           ))}
         </span>
         <span className="max-w-[190px] text-[16px] leading-snug font-bold text-navy">{trustBar.helped}</span>

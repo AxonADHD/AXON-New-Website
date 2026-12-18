@@ -46,7 +46,7 @@ function ReviewCard({ item, k, className, open, onToggle }: { item: Item; k: num
           ))}
         </div>
         {/* The official Google "G", as used in the hero's Google Reviews row */}
-        <Image src={trustBar.google.src} alt="" width={28} height={28} className="size-7" />
+        <Image src={trustBar.google.src} alt={trustBar.google.alt} width={28} height={28} className="size-7" />
       </div>
       <blockquote className="mt-4 flex-1">
         <p className={cn("text-[16px] leading-[1.65] text-pretty", !open && "line-clamp-7")}>“{item.quote}”</p>

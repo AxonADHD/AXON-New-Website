@@ -103,7 +103,7 @@ export function AdhdCareHero({ data, visual }: { data: PageHero; /** Replaces th
               <li className="flex items-center gap-3.5">
                 <span className="flex -space-x-2.5">
                   {trustBar.avatars.map((av) => (
-                    <Image key={av.src} src={av.src} alt="" width={44} height={44} className="size-10 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
+                    <Image key={av.src} src={av.src} alt={av.alt} width={44} height={44} className="size-10 rounded-full border-[3px] border-white object-cover shadow-[0_4px_12px_rgba(11,37,75,.15)]" />
                   ))}
                 </span>
                 <span className="leading-snug">
@@ -166,7 +166,7 @@ const careTones = ["blue", "green", "orange", "purple"] as const;
 /**
  * Same structure and styling as the Comprehensive ADHD Assessment page's second section (AssessmentOverview): centred heading with the
  * accent words in blue and a curved underline, a 20px intro, the plain explainer video (no frame, border or shadow, up to 1440px wide)
- * centred below, then four icon feature cards (the shared PathCard).
+ * centred below, then four icon feature cards (the shared PathCard). With no items it is the video alone (PCP referral page).
  */
 export function AdhdCareServices({ data }: { data: FeaturesSection }) {
   const [before, after] = data.accent ? data.title.split(data.accent) : [data.title];
@@ -203,17 +203,19 @@ export function AdhdCareServices({ data }: { data: FeaturesSection }) {
         </div>
       )}
 
-      <div className="relative mx-auto mt-12 max-w-[1372px] px-4 lg:mt-14">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {data.items.map((item, i) => (
-            <li key={item.title} className="flex">
-              <Reveal delay={i * 0.06} className="flex w-full">
-                <PathCard tone={careTones[i % careTones.length]} icon={item.icon && <FeatureIcon name={item.icon} className="size-7" />} title={item.title} text={item.text} />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {data.items.length > 0 && (
+        <div className="relative mx-auto mt-12 max-w-[1372px] px-4 lg:mt-14">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {data.items.map((item, i) => (
+              <li key={item.title} className="flex">
+                <Reveal delay={i * 0.06} className="flex w-full">
+                  <PathCard tone={careTones[i % careTones.length]} icon={item.icon && <FeatureIcon name={item.icon} className="size-7" />} title={item.title} text={item.text} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

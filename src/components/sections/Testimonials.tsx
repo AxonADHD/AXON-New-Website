@@ -127,7 +127,7 @@ function ReviewCard({ review, tone }: { review: Review; tone: string }) {
         {review.avatar ? (
           <Image
             src={review.avatar}
-            alt=""
+            alt={`${review.name}’s profile photo`}
             width={96}
             height={96}
             className="size-14 rounded-full object-cover shadow-[0_4px_12px_rgba(15,27,46,.12)] ring-[3px] ring-white xl:size-16"

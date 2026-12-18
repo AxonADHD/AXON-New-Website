@@ -120,7 +120,7 @@ export function ServicesOverview() {
           <p className="mx-auto mt-3 max-w-[900px] text-[16px] leading-[1.7] sm:text-[20px] text-pretty text-[#4B5B73]">{services.subtitle}</p>
         </div>
 
-        <ul className="mx-auto mt-10 grid max-w-[560px] gap-6 sm:mt-12 md:max-w-none md:grid-cols-3 md:gap-1">
+        <ul className="mx-auto mt-10 grid max-w-[560px] gap-6 sm:mt-12 md:max-w-none md:grid-cols-3 md:gap-3">
           {services.items.map((item, i) => {
             const broken = failed.includes(i);
             const showVideo = started === i && current === i;
@@ -128,7 +128,7 @@ export function ServicesOverview() {
             return (
               <li key={item.title} className="flex">
                 <Reveal delay={i * 0.08} className="flex w-full">
-                  <article className="group flex w-full flex-col gap-1">
+                  <article className="group flex w-full flex-col gap-3">
                     {/* Video panel: thumbnail until hovered (mouse only) or opened with "See Video". */}
                     <div
                       className={cn("relative overflow-hidden rounded-[20px] bg-[#E6E6E9]", "border border-white/80", t.card)}
@@ -151,8 +151,7 @@ export function ServicesOverview() {
                       />
                       <Image
                         src={item.thumbnail}
-                        alt=""
-                        aria-hidden
+                        alt={item.thumbnailAlt}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 560px) 560px, 100vw"
                         className={cn(

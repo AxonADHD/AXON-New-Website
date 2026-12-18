@@ -78,10 +78,10 @@ export const aboutPage: PageContent = {
       title: "Transforming ADHD Care with Science and Compassion",
       paragraphs: [
         "AXON Digital Health & Diagnosis is redefining how clinicians deliver ADHD care by combining science-backed, secure online assessments and accessible digital tools. Our platform seamlessly connects patients and their care teams with AXON ADHD experts, making collaborative care a reality.",
-        "Our HIPAA-compliant platform enables patients to receive personalized behavioral health care from anywhere.",
+        "Our HIPAA-compliant platform enables patients to receive personalized behavioral health care from home.",
         "With AXON, geographic and scheduling barriers are no longer obstacles. Patients can connect with licensed professionals safely, efficiently, and confidentially at their convenience.",
       ],
-      list: ["HIPAA-compliant and SOC 2 certified platform", "Secure, encrypted data and communication", "Continuity of care anytime, anywhere"],
+      list: ["HIPAA-compliant and SOC 2 certified platform", "Secure, encrypted data and communication", "Continuity of care through secure telehealth"],
       image: { src: "/images/about/overcoming-barriers-collaborative-care.webp", alt: "Transforming ADHD Care with Science and Compassion", width: 1536, height: 1024 },
     },
     {
