@@ -83,6 +83,7 @@ const nextConfig: NextConfig = {
       // Old WordPress URLs still linked from imported blog posts (they 404ed): send them to the matching pages.
       { source: "/adhd-in-adults", destination: "/blog/category/adhd-in-adults/", permanent: true },
       { source: "/adhd-in-women", destination: "/blog/adhd-in-women/", permanent: true },
+      { source: "/free-online-adhd-screening-for-adults", destination: "/blog/free-online-adhd-screening-for-adults/", permanent: true },
       { source: "/adhd-symptoms-in-adults-the-18-most-common-signs-to-know", destination: "/blog/adhd-symptoms-in-adults-the-18-most-common-signs-to-know/", permanent: true },
     ];
   },
