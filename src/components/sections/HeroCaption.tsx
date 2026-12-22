@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** Seconds into the hero video at which each step starts; the second scene begins at 9.7s. Re-time if the video changes. */
-const STEPS = [0.3, 0.55, 9.7, 10];
+/** Seconds into the hero video at which each step starts: the first man fades into the second from 5.7s to 6.0s (both encodes). Re-time if the video changes. */
+const STEPS = [0.3, 0.55, 5.8, 6.05];
 
 const PHRASES = [
   { lead: "From", word: "Confusion", leadStep: 1, wordStep: 2 },
