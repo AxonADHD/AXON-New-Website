@@ -39,7 +39,7 @@ export function HeroCaption() {
     );
 
   return (
-    <div ref={root} data-no-fx className="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-6 lg:bottom-12">
+    <div ref={root} data-no-fx className="pointer-events-none absolute inset-x-0 bottom-8 sm:bottom-10 lg:bottom-24">
       <p className="sr-only">From confusion to clarity</p>
       {/* Both phrases share one grid cell so they swap in the same spot, flush with the header's right edge. */}
       <div aria-hidden className="mx-auto grid w-full max-w-[1372px] justify-items-end px-4 lg:px-6">
@@ -47,7 +47,7 @@ export function HeroCaption() {
           <span
             key={p.word}
             className={cn(
-              "flex items-baseline gap-[0.3em] font-display text-[clamp(20px,2.65vw,44px)] leading-none font-semibold whitespace-nowrap text-[#70777D] [text-shadow:0_2px_14px_rgba(4,18,32,.7),0_1px_3px_rgba(4,18,32,.55)]",
+              "flex items-baseline gap-[0.3em] font-display text-[clamp(20px,2.65vw,44px)] leading-none font-semibold whitespace-nowrap text-white [text-shadow:0_2px_14px_rgba(4,18,32,.7),0_1px_3px_rgba(4,18,32,.55)]",
               "[grid-area:1/1] motion-reduce:[grid-area:auto]",
               i > 0 && "motion-reduce:mt-2",
             )}
