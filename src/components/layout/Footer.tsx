@@ -152,11 +152,16 @@ export function Footer() {
         style={{ borderWidth: "1px 0", borderStyle: "solid", borderImage: "linear-gradient(90deg, #17335B 0%, #1A3861 100%) 1" }}
       >
         <div className="type-body mx-auto flex w-full max-w-[1440px] flex-col items-center gap-4 px-4 py-8 sm:px-6 lg:flex-row lg:justify-between lg:px-12">
-          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-white/95">
-            {site.copyright}
-            <span aria-hidden className="hidden text-[#2F8CFF] sm:inline">|</span>
-            <span className="font-display font-bold text-[#2F8CFF]">{site.name}</span>
-          </p>
+          <div className="flex flex-col items-center gap-1 lg:items-start">
+            <p className="text-center text-white/95">{site.copyright}</p>
+            <p className="text-center text-white/95">
+              {site.credit.lead}{" "}
+              <a href={site.credit.href} target="_blank" rel="noopener" className="font-semibold text-[#2F8CFF] transition-colors hover:text-[#4FC3F7]">
+                {site.credit.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </div>
           <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             {footerNav.legal.map((l, i) => (
               <Fragment key={l.href}>

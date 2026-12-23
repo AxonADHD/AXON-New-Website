@@ -59,8 +59,13 @@ export function LpFooter() {
       <div className="border-t border-white/15">
         <p className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-6 text-center text-[15px] text-white sm:px-8 sm:text-[17px] lg:justify-start lg:py-8">
           {site.copyright}
-          <span aria-hidden className="hidden text-[#2F8CFF] sm:inline">|</span>
-          <span className="font-bold text-[#3B9BFF]">{site.name}</span>
+        </p>
+        <p className="mx-auto -mt-4 w-full max-w-[1320px] px-4 pb-6 text-center text-[15px] text-white sm:px-8 sm:text-[17px] lg:-mt-6 lg:pb-8 lg:text-left">
+          {site.credit.lead}{" "}
+          <a href={site.credit.href} target="_blank" rel="noopener" className="font-semibold text-[#3B9BFF] transition-colors hover:text-[#4FC3F7]">
+            {site.credit.name}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </p>
       </div>
     </footer>

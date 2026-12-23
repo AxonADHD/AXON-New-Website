@@ -24,7 +24,9 @@ export const site = {
   },
   blurb:
     "AXON ADHD has been helping adults overcome the struggles of ADHD through our signature, state-of-the-art approach of proactive screening, objective, data-driven diagnosis, and collaborative treatment with primary care. With AXON ADHD you can thrive with ADHD.",
-  copyright: "© Copyright 2026, All Rights Reserved",
+  copyright: "© 2026 Dr. Aaron Dodini. All Rights Reserved.",
+  /** Footer credit line: `lead` then `name` linked to `href`. */
+  credit: { lead: "Designed & Developed by", name: "Thinkitive Technologies", href: "https://www.thinkitive.com/" },
   psychologyTodayUrl: "https://www.psychologytoday.com/profile/55035",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/share/1Bpo7SY48B/?mibextid=wwXIfr" },
