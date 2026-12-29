@@ -10,7 +10,12 @@ import { slugify } from "@/lib/utils";
  * is unreachable the local posts in `content/blogs.ts` are served instead, so the blog never goes blank.
  */
 const API_URL = (process.env.WORDPRESS_API_URL || "https://www.axonadhd.com/blog/wp-json/wp/v2").replace(/\/$/, "");
-const TIMEOUT_MS = 10_000;
+/** Per attempt. A slow-but-healthy WordPress (5-9s for the full post list) fits; two attempts stay well inside a server request. */
+const TIMEOUT_MS = 12_000;
+/** One retry, after this pause, for a timeout, a dropped connection, a 5xx or a 429. Other answers (404, 400…) would not change. */
+const RETRY_DELAY_MS = 400;
+/** View counts are optional, so they get less time. */
+const VIEWS_TIMEOUT_MS = 5_000;
 const PER_PAGE = 100;
 /** WordPress's sample post; never shown on the site. */
 const PLACEHOLDER_SLUG = "hello-world";
@@ -240,9 +245,21 @@ function toPost(p: WpPost): BlogPost {
 async function wpFetch(path: string, params: Record<string, string>): Promise<{ data: unknown; totalPages: number }> {
   const url = new URL(`${API_URL}${path}`);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS), next: { revalidate: 300, tags: ["wordpress"] } });
-  if (!res.ok) throw new Error(`WordPress API ${res.status} for ${path}`);
-  return { data: await res.json(), totalPages: Number(res.headers.get("x-wp-totalpages")) || 1 };
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    let res: Response;
+    try {
+      res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS), next: { revalidate: 300, tags: ["wordpress"] } });
+    } catch (error) {
+      lastError = error; // timeout or network failure: worth one more try
+      continue;
+    }
+    if (res.ok) return { data: await res.json(), totalPages: Number(res.headers.get("x-wp-totalpages")) || 1 };
+    lastError = new Error(`WordPress API ${res.status} for ${path}`);
+    if (res.status < 500 && res.status !== 429) break;
+  }
+  throw lastError;
 }
 
 // Healthy responses are reused for 5 minutes. When WordPress cannot be reached the local content is cached instead, but only
@@ -259,19 +276,35 @@ function fallBack(what: string, error: unknown) {
   console.error(`[wordpress] ${what} unavailable, using local content:`, error instanceof Error ? error.message : error);
 }
 
-/** Read-only view counts (Post Views Counter plugin, GET). A failure just means no count is shown. */
+/** The plugin's route does not exist (plugin missing or inactive). */
+const NO_VIEWS_ROUTE = Symbol("no views route");
+
+/** One post's view count (Post Views Counter plugin, GET). A failure just means no count is shown. */
+async function viewCount(id: number | undefined): Promise<number | undefined | typeof NO_VIEWS_ROUTE> {
+  if (id === undefined) return undefined;
+  try {
+    const res = await fetch(`${API_URL.replace(/\/wp\/v2$/, "")}/post-views-counter/get-post-views/${id}`, { signal: AbortSignal.timeout(VIEWS_TIMEOUT_MS) });
+    if (res.status === 404) return NO_VIEWS_ROUTE;
+    const n = res.ok ? Number(await res.json()) : NaN;
+    return Number.isFinite(n) ? n : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Read-only view counts. The first post is asked alone: if the plugin's route is missing, the other posts are not asked
+ * (one request per refresh instead of one per post). With the plugin active, every post gets its count as before.
+ */
 async function withViews(posts: BlogPost[]): Promise<BlogPost[]> {
-  return Promise.all(
-    posts.map(async (post) => {
-      try {
-        const res = await fetch(`${API_URL.replace(/\/wp\/v2$/, "")}/post-views-counter/get-post-views/${post.id}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-        const n = res.ok ? Number(await res.json()) : NaN;
-        return Number.isFinite(n) ? { ...post, views: n } : post;
-      } catch {
-        return post;
-      }
-    }),
-  );
+  if (!posts.length) return posts;
+  const first = await viewCount(posts[0].id);
+  if (first === NO_VIEWS_ROUTE) return posts;
+  const counts = [first, ...(await Promise.all(posts.slice(1).map((p) => viewCount(p.id))))];
+  return posts.map((post, i) => {
+    const n = counts[i];
+    return typeof n === "number" ? { ...post, views: n } : post;
+  });
 }
 
 /** All published posts, newest first. Falls back to the local posts if WordPress is unreachable. */

@@ -83,8 +83,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             )}
             {tags.length > 0 && (
               <p className="axon-tags mt-[1.6rem] flex flex-wrap gap-2 border-t border-[#e3e8ee] pt-[1.2rem] sm:gap-2.5">
-                {tags.map((t) => (
-                  <span key={t} className="inline-block rounded-md border border-[#e2e6ea] bg-[#f7f8fa] px-[11px] py-1.5 text-[14px] leading-[1.2] font-medium text-[#0669ff] sm:px-3.5 sm:py-[7px] sm:text-[16px]">
+                {/* A tag can appear twice in the WordPress article (e.g. #ADHDAwareness), so the position keeps the keys unique. */}
+                {tags.map((t, i) => (
+                  <span key={`${i}-${t}`} className="inline-block rounded-md border border-[#e2e6ea] bg-[#f7f8fa] px-[11px] py-1.5 text-[14px] leading-[1.2] font-medium text-[#0669ff] sm:px-3.5 sm:py-[7px] sm:text-[16px]">
                     {t}
                   </span>
                 ))}

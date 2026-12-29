@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Minified, hand-shipped bundles in public/ (e.g. the seasonal theme): not source, so not linted.
+    "public/**/*.min.js",
   ]),
 ]);
 

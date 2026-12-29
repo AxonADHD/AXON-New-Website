@@ -131,6 +131,8 @@ export function AssessmentPath({
   const dot = useRef<SVGGElement>(null);
   const target = useRef(0);
   const smooth = useRef(0);
+  /** Restarts the easing loop after it has settled (set by the loop's effect). */
+  const kick = useRef(() => {});
   const activeRef = useRef(0);
 
   useEffect(() => {
@@ -168,6 +170,7 @@ export function AssessmentPath({
         Math.max(0, (top - o.getBoundingClientRect().top) / range),
       );
       target.current = p;
+      kick.current();
       setActive(Math.round(p * (n - 1)));
     };
     const onScroll = () => {
@@ -184,13 +187,17 @@ export function AssessmentPath({
   }, [n]);
 
   useEffect(() => {
-    if (!pinned) target.current = active / (n - 1);
+    if (!pinned) {
+      target.current = active / (n - 1);
+      kick.current();
+    }
   }, [pinned, active, n]);
 
   /* Progress line and dot ease towards the target each frame (written straight to the SVG). */
   useEffect(() => {
     let raf = 0;
     const tick = () => {
+      raf = 0;
       const t = target.current;
       const s = reduced ? t : smooth.current + (t - smooth.current) * FOLLOW;
       smooth.current = Math.abs(t - s) < 0.0005 ? t : s;
@@ -206,10 +213,17 @@ export function AssessmentPath({
           `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`,
         );
       }
-      raf = requestAnimationFrame(tick);
+      // Settled: stop until the target moves again (kick), so nothing runs while the section is idle or off-screen.
+      raf = smooth.current === target.current ? 0 : requestAnimationFrame(tick);
+    };
+    kick.current = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      kick.current = () => {};
+    };
   }, [reduced]);
 
   /* Step change: the card's content fades out, then the new step fades in. */

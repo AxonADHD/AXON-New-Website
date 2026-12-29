@@ -20,16 +20,43 @@ export function HeroCaption() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const video = root.current?.closest("section")?.querySelector("video");
-    if (!video) return;
+    const section = root.current?.closest("section");
+    const video = section?.querySelector("video");
+    if (!section || !video) return;
     let frame = 0;
-    // Read every frame: `timeupdate` only fires about four times a second, which would lag behind the scene change.
+    let onScreen = true;
+    const read = () => setStep(STEPS.filter((at) => video.currentTime >= at).length);
+    // Read every frame while it plays: `timeupdate` only fires about four times a second, which would lag behind the scene change.
     const tick = () => {
-      setStep(STEPS.filter((at) => video.currentTime >= at).length);
+      read();
       frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    // Nothing to follow while the video is paused (not loaded yet, autoplay refused, reduced motion) or scrolled out of view.
+    const start = () => {
+      if (!frame && onScreen && !video.paused) frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      read();
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
+    io.observe(section);
+    video.addEventListener("play", start);
+    video.addEventListener("pause", stop);
+    video.addEventListener("seeked", read);
+    start();
+    return () => {
+      cancelAnimationFrame(frame);
+      io.disconnect();
+      video.removeEventListener("play", start);
+      video.removeEventListener("pause", stop);
+      video.removeEventListener("seeked", read);
+    };
   }, []);
 
   const word = (shown: boolean) =>

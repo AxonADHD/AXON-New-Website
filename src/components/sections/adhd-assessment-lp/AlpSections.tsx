@@ -1,4 +1,4 @@
-import { Award, BadgeCheck, Brain, Check, CheckCircle2, Clock, GraduationCap, Laptop, Phone, Star, Timer, Users, Video, X } from "lucide-react";
+import { Award, Brain, Check, CheckCircle2, Clock, GraduationCap, Laptop, Phone, Star, Timer, Users, Video, X } from "lucide-react";
 import Image from "next/image";
 import {
   bookingHref,

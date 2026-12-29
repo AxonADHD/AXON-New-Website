@@ -1,11 +1,10 @@
-import { Award, BadgeCheck, Check, CheckCircle2, Clock, GraduationCap, Laptop, Phone, ShieldCheck, Users, Video, X } from "lucide-react";
+import { Award, Check, CheckCircle2, Clock, GraduationCap, Laptop, Phone, ShieldCheck, Users, Video, X } from "lucide-react";
 import Image from "next/image";
 import {
   bookingHref,
   doctor,
   evalCard,
   evaluationPlan,
-  faqs,
   flowSteps,
   onlineEval,
   packagePlan,

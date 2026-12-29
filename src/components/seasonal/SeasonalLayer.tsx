@@ -5,14 +5,14 @@ import { useEffect } from "react";
 import { addSeasonalHooks } from "./hooks";
 
 /**
- * Christmas decorations on every page (snow, pine boughs, lights, ribbons, the snowy footer...), drawn over the site as it is: no content,
- * link, form or script changes. Runs December 1–31 in the visitor's local time; the rest of the year nothing is downloaded.
+ * New Year decorations (party hat, gold balloons, confetti, streamers, the footer skyline...), drawn over the site as it is: no content,
+ * link, form or script changes. Runs December 27 to January 7 in the visitor's local time; the rest of the year nothing is downloaded.
  * SeasonalHead decides whether it is the season, shows the first decorations before the page is painted, and loads the files.
  *
- * Preview on any date with `?season=christmas`, hide with `?season=off` (kept while the visitor browses, until a full reload).
+ * Preview on any date with `?season=newyear`, hide with `?season=off` (kept while the visitor browses, until a full reload).
  * To remove the theme: delete `<SeasonalHead />` and `<SeasonalLayer />` from app/layout.tsx, this folder and public/images/seasonal.
  *
- * The files in public/images/seasonal are built from AXON's "Christmas Kit" (see docs/christmas-kit). Where the decorations go is in hooks.ts; the few style
+ * The files in public/images/seasonal are AXON's "New Year Kit" for this site (see docs/newyear-kit). Where the decorations go is in hooks.ts; the few style
  * adjustments for this site are in SeasonalHead.tsx.
  */
 
@@ -64,7 +64,6 @@ export function SeasonalLayer() {
         return;
       }
       window.AxonSeasonal?.start();
-      document.documentElement.classList.add("xm-seen");
       checks = CHECKS_MS.map((ms) => window.setTimeout(restoreIfLost, ms));
     };
     const undo = () => {
