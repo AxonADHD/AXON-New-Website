@@ -2,6 +2,12 @@ import Script from "next/script";
 
 const GA_ID = "G-4NYJKSBPFT";
 const ADS_ID = "AW-10872032225";
+/**
+ * Google Tag Manager container. It shares the dataLayer, gtag() and gtag('js') set up below, so only its loader is added (Google's
+ * snippet would repeat that setup). Version 1 is empty: if GA4 or Google Ads tags are ever added to it, remove the matching
+ * gtag('config') line below first, or every page view and conversion is counted twice.
+ */
+const GTM_ID = "GTM-P3TSXDQQ";
 /** Visitors keep the same GA4/Ads identity when they go from the website to the booking portal (the portal has its own Google tag). */
 const LINKED_DOMAINS = ["axonadhd.com", "prp.axondigitalhealth.ai"];
 
@@ -61,7 +67,7 @@ gtag('config', '${ADS_ID}');
 })();
 `;
 
-/** Google Analytics 4 and Google Ads. Production builds only, so local development is not counted. */
+/** Google Analytics 4, Google Ads and the Tag Manager container. Production builds only, so local development is not counted. */
 export function GoogleTracking() {
   if (process.env.NODE_ENV !== "production") return null;
   return (
@@ -70,6 +76,7 @@ export function GoogleTracking() {
         {SETUP}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+      <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
     </>
   );
 }
