@@ -45,7 +45,6 @@ export function VideoModal({ video, onClose }: { video: { id: string; title: str
               src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&controls=1&playsinline=1`}
               title={video.title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
               className="absolute inset-0 size-full border-0"
             />

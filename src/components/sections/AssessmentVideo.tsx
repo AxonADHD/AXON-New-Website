@@ -5,7 +5,7 @@ import { useCallback, useState } from "react";
 import { VideoModal } from "@/components/ui/VideoModal";
 
 const embedSrc = (id: string) => `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
-const iframeProps = { allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullScreen: true, referrerPolicy: "strict-origin-when-cross-origin" } as const;
+const iframeProps = { allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", referrerPolicy: "strict-origin-when-cross-origin" } as const;
 
 /**
  * 16:9 player card (also the screen of the CSS laptop in AssessmentOverview). Click-to-load, so nothing autoplays.

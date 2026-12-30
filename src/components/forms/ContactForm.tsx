@@ -28,22 +28,26 @@ export function ContactForm({ placeholders = false, submitArrow = true }: { plac
 
   const onSubmit = async (data: ContactInput) => {
     setServerError(null);
+    let res: Response;
     try {
-      const res = await fetch("/api/contact/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, pageUrl: window.location.href, pageName: document.title }) });
-      const json = (await res.json()) as { message?: string; fieldErrors?: Partial<Record<keyof ContactInput, string[]>> };
-      if (!res.ok) {
-        if (json.fieldErrors) {
-          for (const [field, msgs] of Object.entries(json.fieldErrors)) {
-            if (msgs?.[0]) setError(field as keyof ContactInput, { message: msgs[0] });
-          }
-        }
-        throw new Error(json.message ?? "Something went wrong. Please try again.");
-      }
-      reset(defaults);
-      setSuccess(true);
-    } catch (err) {
-      setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      res = await fetch("/api/contact/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, pageUrl: window.location.href, pageName: document.title }) });
+    } catch {
+      setServerError("We couldn't reach the server. Check your connection and try again.");
+      return;
     }
+    // An outage can return an HTML error page: never show the browser's raw parse error to the visitor.
+    const json = (await res.json().catch(() => null)) as { message?: string; fieldErrors?: Partial<Record<keyof ContactInput, string[]>> } | null;
+    if (!res.ok || !json) {
+      if (json?.fieldErrors) {
+        for (const [field, msgs] of Object.entries(json.fieldErrors)) {
+          if (msgs?.[0]) setError(field as keyof ContactInput, { message: msgs[0] });
+        }
+      }
+      setServerError(json?.message ?? "Something went wrong. Please try again.");
+      return;
+    }
+    reset(defaults);
+    setSuccess(true);
   };
 
   const closeModal = useCallback(() => setSuccess(false), []);

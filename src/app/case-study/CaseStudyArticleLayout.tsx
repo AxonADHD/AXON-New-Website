@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronsRight } from "lucide-react";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { useEffect, useRef, useState } from "react";
 
 export type RelatedCaseStudy = {
@@ -160,9 +160,9 @@ export function CaseStudyArticleLayout({
             <p className="case-study__desc">{description}</p>
 
             <div className="case-study__actions">
-              <ButtonLink href="#download-placeholder" download onClick={handleDownload}>
+              <Button onClick={handleDownload}>
                 Download Case Study
-              </ButtonLink>
+              </Button>
 
               {!isPlaying ? (
                 <Button
