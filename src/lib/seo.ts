@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { founder } from "@/content/pages/about";
+import { pricing } from "@/content/pricing";
 import { keywordsFor, pageSeo } from "@/content/seo";
 import { site } from "@/content/site";
 import type { Block, Faq } from "@/content/types";
@@ -71,6 +72,8 @@ export function organizationJsonLd() {
     email: site.email,
     telephone: "+1-703-909-5101",
     medicalSpecialty: "Psychiatric",
+    // From the price list, so it stays in step with the pricing cards (free screening up to the largest package's list price).
+    priceRange: `$${Math.min(...pricing.plans.map((p) => p.price))}–$${Math.max(...pricing.plans.map((p) => p.price))}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
